@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+sentence-transformers
+numpy
+supabase
+scikit-learn
+fastapi
+uvicorn
+python-dotenv
+google-genai
