@@ -1,5 +1,4 @@
 from sentence_transformers import SentenceTransformer
-from sklearn.metrics.pairwise import cosine_similarity
 from supabase import create_client
 import numpy as np
 from datasets import load_dataset
