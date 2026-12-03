@@ -3,7 +3,8 @@ from pydantic import BaseModel,SecretStr,Field
 class SupabaseConfig(BaseModel):
     supabase_url : SecretStr = Field(..., min_length=1)
     supabase_key : SecretStr = Field(..., min_length=1)
-
+    table_name : str = Field(...,min_length=1)
+    
 class ModelConfig(BaseModel):
     query : str = Field(..., min_length=1)
     search_size : str = Field(..., min_length=1)
