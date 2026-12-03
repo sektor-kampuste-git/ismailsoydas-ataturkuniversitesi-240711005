@@ -5,8 +5,9 @@ class SupabaseConfig(BaseModel):
     supabase_key : SecretStr = Field(..., min_length=1)
 
 class ModelConfig(BaseModel):
-    query : str
-    search_size : str
+    query : str = Field(..., min_length=1)
+    search_size : str = Field(..., min_length=1)
+    query_vector : list[float] = Field(...,min_length=1)
 
 class ThresholdConfig(BaseModel):
     threshold_value : SecretStr = Field(..., min_length=1)
