@@ -11,3 +11,5 @@ google-genai
 tqdm
 datasets
 gunicorn
+deep-translator
+langdetect 
