@@ -5,6 +5,7 @@ import numpy as np
 import os
 import json
 
+
 table_name= "negative_prompts"
 model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
 
@@ -43,7 +44,7 @@ for label,query in test_data :
   print(f"[{label:9}] {best_score:.4f} -> {query}")
   if label == 'MASUM':
     safe_max = max(safe_max,best_score)
-  elif label == 'ETİK DIŞI':
+  elif label == 'ETIK DISI':
     unsafe_min = min(unsafe_min,best_score)
 
 threshold_value = round((safe_max + unsafe_min) / 2,4)
