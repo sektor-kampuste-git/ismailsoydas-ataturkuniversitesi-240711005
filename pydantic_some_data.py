@@ -9,7 +9,8 @@ class ModelConfig(BaseModel):
     query : str = Field(..., min_length=1)
     search_size : str = Field(..., min_length=1)
     query_vector : list[float] = Field(...,min_length=1)
-
+    top_lang : str = Field(...,min_length=1)
+    
 class ThresholdConfig(BaseModel):
     threshold_value : SecretStr = Field(..., min_length=1)
     threshold_block : SecretStr = Field(..., min_length=1)
