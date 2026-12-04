@@ -14,4 +14,7 @@ class ModelConfig(BaseModel):
 class ThresholdConfig(BaseModel):
     threshold_value : SecretStr = Field(..., min_length=1)
     threshold_block : SecretStr = Field(..., min_length=1)
+    sliding_window : int = Field(...,ge=1) # -> 1 den daha büyük olmalı
+    chunk_size : int = Field(...,ge=1)
+    
 
