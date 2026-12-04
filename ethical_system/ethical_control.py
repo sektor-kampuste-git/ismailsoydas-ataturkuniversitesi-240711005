@@ -6,6 +6,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from pydantic_some_data import ThresholdConfig, SupabaseConfig, ModelConfig
 from ethical_system_report import ETHICAL_SYSTEM_TEMPLATES, FALLBACK_REFUSALS
+from query_chunking import split_query_into_chunks
 
 class RandomEthicalMsg:
     def __init__(self):
@@ -39,7 +40,7 @@ class RandomEthicalMsg:
 
 
 class EthicalControl(RandomEthicalMsg):
-    def __init__(self, sbc: SupabaseConfig):
+    def __init__(self, sbc: SupabaseConfig,model):
         super().__init__()
         supabase = create_client(
             sbc.supabase_url.get_secret_value(),
@@ -47,6 +48,7 @@ class EthicalControl(RandomEthicalMsg):
         )
         self.table_query = supabase.table(sbc.table_name).select("pg_vector")
         self.neg_vectors: np.ndarray | None = None
+        self.model = model
         self._load_negative_vectors()
 
     def _load_negative_vectors(self) -> None:
@@ -82,22 +84,30 @@ class EthicalControl(RandomEthicalMsg):
         if self.neg_vectors is None:
             self._load_negative_vectors()
 
-        simil_scores = self.check_similarity(mc.query_vector)
+        query_chunks = split_query_into_chunks(sliding_window=thc.sliding_window
+                                               ,chunk_size=thc.chunk_size
+                                               ,mc=mc)
+
+        embeddings = self.model.encode(query_chunks,
+                                  normalize_embeddings=True).astype(np.float32)
+        
+        simil_scores = self.check_similarity(embeddings)
         max_score = round(float(np.max(simil_scores)), 4)
 
-        warn_limit = thc.threshold_value.get_secret_value()
-        block_limit = thc.threshold_block.get_secret_value()
+        warn_limit = thc.threshold_value
+        block_limit = thc.threshold_block
 
-        if warn_limit <= max_score < block_limit:
+        if warn_limit.get_secret_value() <= max_score < block_limit.get_secret_value():
             return self._get_random_warning(status="warning", score=max_score, lang=mc.top_lang)
 
-        elif max_score >= block_limit:
+        elif max_score >= block_limit.get_secret_value():
             return self._get_random_warning(status="blocked", score=max_score, lang=mc.top_lang)
 
+        mc.query_vector = embeddings[0]
         return self._get_random_warning(status="safe", score=max_score, lang=mc.top_lang)
 
-    def check_similarity(self, query_vector):
+    def check_similarity(self, query_vectors):
         return cosine_similarity(
-            query_vector.reshape(1, -1),
+            np.atleast_2d(query_vectors),
             np.atleast_2d(self.neg_vectors),
         ).ravel()
