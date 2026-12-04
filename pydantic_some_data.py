@@ -1,4 +1,6 @@
-from pydantic import BaseModel,SecretStr,Field
+from pydantic import BaseModel,SecretStr,Field,ConfigDict #ConfigDict yapısı sınıfı bir sema olarak dondurebilmemizi saglar
+from typing import Optional #-> Optional varsayılan değeri ister ama harici değeri de onaylayabilir
+import numpy as np
 
 class SupabaseConfig(BaseModel):
     supabase_url : SecretStr = Field(..., min_length=1)
@@ -6,9 +8,11 @@ class SupabaseConfig(BaseModel):
     table_name : str = Field(...,min_length=1)
     
 class ModelConfig(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True) #np.ndarray gibi dışarıdan gelebilecek veri tiplerini okumasına izin veririz
+
     query : str = Field(..., min_length=2,max_length=500)
     search_size : str = Field(..., min_length=1)
-    query_vector : list[float] = Field(...,min_length=1)
+    query_vector : Optional[np.ndarray] = None
     top_lang : str = Field(...,min_length=1)
 
 class ThresholdConfig(BaseModel):
