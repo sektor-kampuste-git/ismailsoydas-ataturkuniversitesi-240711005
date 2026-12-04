@@ -11,6 +11,7 @@ class ModelConfig(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True) #np.ndarray gibi dışarıdan gelebilecek veri tiplerini okumasına izin veririz
 
     query : str = Field(..., min_length=2,max_length=500)
+    instruction : Optional[str] = ""
     search_size : str = Field(..., min_length=1)
     query_vector : Optional[np.ndarray] = None
     top_lang : str = Field(...,min_length=1)
@@ -20,5 +21,17 @@ class ThresholdConfig(BaseModel):
     threshold_block : SecretStr = Field(..., min_length=1)
     sliding_window : int = Field(...,ge=1) # -> 1 den daha büyük olmalı
     chunk_size : int = Field(...,ge=1)
+
+class GeminiConfig(BaseModel):
+    model_name: str = Field(default="gemini-2.5-flash", min_length=1)
+    instructions: str = Field(
+        default=(
+            "Sen elektronik komponent ve donanım konusunda uzman bir ürün danışmanısın. "
+            "Yalnızca sana verilen ürün listesindeki ürünleri teknik özellikleriyle öner; "
+            "liste dışından asla ürün uydurma ve yanıtı kullanıcının dilinde üret."
+        ),
+        min_length=10,
+        description="Ana modelin davranış sınırlarını ve RAG kurallarını belirleyen sistem talimatı."
+    )
     
 
