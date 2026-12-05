@@ -6,12 +6,11 @@ class SupabaseConfig(BaseModel):
     supabase_url : SecretStr = Field(..., min_length=1)
     supabase_key : SecretStr = Field(..., min_length=1)
     table_name : str = Field(...,min_length=1)
-    
+
 class ModelConfig(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True) #np.ndarray gibi dışarıdan gelebilecek veri tiplerini okumasına izin veririz
 
     query : str = Field(..., min_length=2,max_length=500)
-    instruction : Optional[str] = ""
     search_size : str = Field(..., min_length=1)
     query_vector : Optional[np.ndarray] = None
     top_lang : str = Field(...,min_length=1)
