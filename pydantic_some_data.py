@@ -17,6 +17,7 @@ class ModelConfig(BaseModel):
     top_lang : str = Field(...,min_length=1)
 
 class ThresholdConfig(BaseModel):
+    main_threshold_value : SecretStr = Field(...,min_length=1)
     threshold_value : SecretStr = Field(..., min_length=1)
     threshold_block : SecretStr = Field(..., min_length=1)
     sliding_window : int = Field(...,ge=1) # -> 1 den daha büyük olmalı
