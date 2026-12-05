@@ -91,7 +91,7 @@ class EthicalControl(RandomEthicalMsg):
         embeddings = self.model.encode(query_chunks,
                                   normalize_embeddings=True).astype(np.float32)
         
-        simil_scores = self.check_similarity(self,embeddings)
+        simil_scores = self.check_similarity(embeddings)
         max_score = round(float(np.max(simil_scores)), 4)
 
         warn_limit = thc.threshold_value
@@ -106,7 +106,6 @@ class EthicalControl(RandomEthicalMsg):
         mc.query_vector = embeddings[0]
         return self._get_random_warning(status="safe", score=max_score, lang=mc.top_lang)
 
-    @staticmethod
     def check_similarity(self, query_vectors):
         return cosine_similarity(
             np.atleast_2d(query_vectors),
