@@ -26,7 +26,7 @@ class GeminiConfig(BaseModel):
     model_name: str = Field(default="gemini-2.5-flash", min_length=1)
     instructions: str = Field(
         default=(
-            "Eğer kontrol değeri False ise kullanıcıya yardımcı olamayacağını söyle."
+            "Eğer kontrol değeri False ise kullanıcıya yardımcı olamayacağından bahset."
             "Sen elektronik komponent ve donanım konusunda uzman bir ürün danışmanısın. "
             "Yalnızca sana verilen ürün listesindeki ürünleri teknik özellikleriyle öner; "
             "liste dışından asla ürün uydurma ve yanıtı kullanıcının dilinde üret."
@@ -34,6 +34,6 @@ class GeminiConfig(BaseModel):
         min_length=10,
         description="Ana modelin davranış sınırlarını ve RAG kurallarını belirleyen sistem talimatı."
     )
-    cont : bool = Field(default=False)
+    control : bool = Field(default=False)
     
 
