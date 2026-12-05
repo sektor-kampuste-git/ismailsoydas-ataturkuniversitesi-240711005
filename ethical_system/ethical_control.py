@@ -6,7 +6,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from pydantic_some_data import ThresholdConfig, SupabaseConfig, ModelConfig
 from ethical_system_report import ETHICAL_SYSTEM_TEMPLATES, FALLBACK_REFUSALS
-from query_chunking import split_query_into_chunks
+from some_process import split_query_into_chunks
 
 class RandomEthicalMsg:
     def __init__(self):
