@@ -63,10 +63,10 @@ class EthicalControl(RandomEthicalMsg):
                 all_rows.extend(resp.data)
 
         except ValueError as ve:
-            raise RuntimeError(f"Veri doğrulama hatası: {ve}") from ve
+            raise RuntimeError(f"Veri doğrulama hatası: {ve}")
         
         except Exception as e:
-            raise RuntimeError(f"Supabase bağlantı hatası: {e}") from e
+            raise RuntimeError(f"Supabase bağlantı hatası: {e}")
         
         if not all_rows:
             raise RuntimeError("'negative_prompts' tablosu boş döndü.")
