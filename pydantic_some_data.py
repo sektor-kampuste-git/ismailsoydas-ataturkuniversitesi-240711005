@@ -34,6 +34,22 @@ class GeminiConfig(BaseModel):
         min_length=10,
         description="Ana modelin davranış sınırlarını ve RAG kurallarını belirleyen sistem talimatı."
     )
+
     control : bool = Field(default=False)
+
+class GeminiPayload(BaseModel):
+    user_query: str = Field(..., min_length=1, description="Kullanıcının girdiği ham sorgu")
+    best_prompt: str | None = Field(
+        default=None,
+        description="Vektör aramasından seçilen en yüksek skorlu referans prompt değeri"
+    )
+    similarity_score: float = Field(..., ge=-1.0, le=1.0, description="En yüksek kosinüs benzerlik skoru")
+    gemini_config: GeminiConfig
+
+
+class UserResponseSchema(BaseModel):
+    control: bool = Field(..., description="Eşik kontrolü sonucu ")
+    answer: str = Field(..., description="Referans prompta göre Gemini'den üretilen nihai sonuç")
+    score: float = Field(..., description="Eşleşme benzerlik skoru")
     
 
