@@ -80,6 +80,7 @@ class EthicalControl(RandomEthicalMsg):
         )
         del all_rows #del komutu ile bellekten temizleme (Yeni öğrendiğim için ekledim)
 
+        return 
     def check_query(self, mc: ModelConfig, thc: ThresholdConfig) -> dict:
         if self.neg_vectors is None:
             self._load_negative_vectors()
