@@ -20,7 +20,7 @@ class API_GEMINI(object):
     def generate_response(self,payload:GeminiPayload):
         gc = payload.gemini_config
         prompt = self._build_prompt(payload=payload)
-
+        
         try:
             response = self.client.models.generate_content(
                 model=gc.model_name,
