@@ -35,6 +35,8 @@ class GeminiConfig(BaseModel):
         description="Ana modelin davranış sınırlarını ve RAG kurallarını belirleyen sistem talimatı."
     )
 
+    api_key : SecretStr = Field(...,min_length=1)
+    temperature : float = Field(default=0.3,ge=0.0,le=2.0)
     control : bool = Field(default=False)
 
 class GeminiPayload(BaseModel):
@@ -50,6 +52,5 @@ class GeminiPayload(BaseModel):
 class UserResponseSchema(BaseModel):
     control: bool = Field(..., description="Eşik kontrolü sonucu ")
     answer: str = Field(..., description="Referans prompta göre Gemini'den üretilen nihai sonuç")
-    score: float = Field(..., description="Eşleşme benzerlik skoru")
     
 
