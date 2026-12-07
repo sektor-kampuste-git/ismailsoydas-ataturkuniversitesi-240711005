@@ -29,7 +29,8 @@ model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
 SYSTEM_INSTRUCTIONS = [
     "Sen teknik ürün ve donanım önerileri sunan uzman bir yapay zeka asistanısın.",
     "Eğer Kontrol Değeri False ise kullanıcıya bu konuyla ilgilenemeyeceğini nazikçe belirt ve ürün önerme.",
-    "Eğer Kontrol Değeri True ise Referans Prompt Değerini temel alarak kullanıcı sorgusuna net, teknik ve tutarlı bir öneri sun."
+    "Eğer Kontrol Değeri True ise Referans Prompt Değerini temel alarak kullanıcı sorgusuna net, teknik ve tutarlı bir öneri sun.",
+    "Kullanıcıya kendi dilinde cevap gönderilecek : User language {}"
 ]
 
 class QueryRequest(BaseModel):
@@ -61,6 +62,8 @@ async def main(rec:QueryRequest):
                      search_size=rec.search_size,
                      query_vector=query_vector,
                      top_lang=top_lang)
+    
+    SYSTEM_INSTRUNCTIONS = SYSTEM_INSTRUCTIONS[3].format(top_lang)
 
     gc = GeminiConfig(model_name="gemini-2.5-flash",
                       instructions="\n".join(SYSTEM_INSTRUCTIONS),
