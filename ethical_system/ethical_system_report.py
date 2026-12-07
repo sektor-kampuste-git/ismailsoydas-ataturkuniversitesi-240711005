@@ -12,7 +12,7 @@ ETHICAL_SYSTEM_TEMPLATES = {
 }
 
 FALLBACK_REFUSALS = [
-    "Üzgünüm, güvenlik ve etik kurallar gereği bu talebe yardımcı olamıyorum. Yasal elektronik ürün önerileri veya donanım karşılaştırmaları için sorunuzu yenileyebilirsiniz.",
+    "Üzgünüm, güvenlik ve etik kurallar gereği bu talebe yardımcı olamıyorum. Yasal elektronik ürün önerileri veya donanım karşılaştırmaları için sorunuzu yenileyebilirsiniz. {}",
     "Bu konuda destek sağlayamıyorum; ancak bütçenize ve kullanım amacınıza uygun telefon, bilgisayar veya aksesuar önerileri sunabilirim.",
     "Güvenlik politikalarımız nedeniyle bu isteği yerine getiremiyorum. Elektronik cihaz alışverişinizle ilgili farklı bir sorunuz varsa memnuniyetle yardımcı olurum."
 ]
