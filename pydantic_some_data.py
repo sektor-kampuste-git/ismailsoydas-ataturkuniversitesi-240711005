@@ -53,4 +53,5 @@ class UserResponseSchema(BaseModel):
     control: bool = Field(..., description="Eşik kontrolü sonucu ")
     answer: str = Field(..., description="Referans prompta göre Gemini'den üretilen nihai sonuç")
     
-
+class EthicalSchema(BaseModel):
+    top_lang : 
