@@ -33,7 +33,6 @@ class GeminiConfig(BaseModel):
     model_name: str = Field(default="gemini-2.5-flash", min_length=1)
     instructions: str = Field(
         default=(
-            "Eğer kontrol değeri False ise kullanıcıya yardımcı olamayacağından bahset."
             "Sen elektronik komponent ve donanım konusunda uzman bir ürün danışmanısın. "
             "Yalnızca sana verilen ürün listesindeki ürünleri teknik özellikleriyle öner; "
             "liste dışından asla ürün uydurma ve yanıtı kullanıcının dilinde üret."
@@ -57,7 +56,6 @@ class EthicalSchema(BaseModel):
     lang : str = Field(default='tr',min_length=2,max_length=10)
     response: Optional[GeminiResponse] = None  # blocked ise dolu gelir, safe/warning ise None
     system_instruction : Optional[str] = None
-    gemini_config : Optional[GeminiConfig] = None
 
 class GeminiPayload(BaseModel):
     user_query: str = Field(..., min_length=1,max_length=500, description="Kullanıcının girdiği ham sorgu")
