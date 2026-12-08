@@ -1,5 +1,5 @@
 from pydantic import BaseModel,SecretStr,Field,ConfigDict #ConfigDict yapısı sınıfı bir sema olarak dondurebilmemizi saglar
-from typing import Optional #-> Optional varsayılan değeri ister ama harici değeri de onaylayabilir
+from typing import Optional,Literal #-> Optional varsayılan değeri ister ama harici değeri de onaylayabilir
 import numpy as np
 
 class SupabaseConfig(BaseModel):
@@ -11,7 +11,12 @@ class ModelConfig(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True) #np.ndarray gibi dışarıdan gelebilecek veri tiplerini okumasına izin veririz
 
     query : str = Field(..., min_length=2,max_length=500)
-    search_size : str = Field(..., min_length=1)
+    search_size : Literal["kucuk", "orta", "buyuk"] = "orta"
+    model : Literal[
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-2.5-pro",
+    ] = "gemini-2.5-flash"
     query_vector : Optional[np.ndarray] = None
     top_lang : str = Field(...,min_length=1)
 
