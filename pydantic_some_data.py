@@ -17,8 +17,10 @@ class ModelConfig(BaseModel):
         "gemini-2.5-flash",
         "gemini-2.5-pro",
     ] = "gemini-2.5-flash"
+    
     query_vector : Optional[np.ndarray] = None
     top_lang : str = Field(...,min_length=1)
+    history : list[dict[str,str]] = Field(default_factory=list) #Degistirilebilir degerler icin kullaniriz (Ornegin list,dict ve set gibi)
 
 class ThresholdConfig(BaseModel):
     main_threshold_value : SecretStr = Field(...,min_length=1)
