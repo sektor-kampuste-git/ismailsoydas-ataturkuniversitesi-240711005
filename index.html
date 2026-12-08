@@ -8,11 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-/* VOICE: sakin, teknolojik bir kontrol odası
-   IDEA: mavi ekran camı; arkasında cihazların gri tel çerçeveleri
-   PICTURE: cihaz silüetleri, ara tonda sohbet bandı, sağda dikey yansımalı Techno Agent
-   COLOUR and TYPE: RAL 5017 (parlak) / RAL 5022 (koyu), ara ton sohbet; Orbitron + Exo 2
-   LAYOUT: üst çubuk, alta yaslı sohbet bandı + oval mesaj çubuğu, sağda dikey marka */
+
 :root{--ral5017:#0e518d;--ral5022:#222d5a;--mid:rgba(24,63,116,.9);--bg:var(--ral5022);--line:rgba(190,198,212,.2);--pb:rgba(255,255,255,.22);--soft:rgba(255,255,255,.74);--sendBg:linear-gradient(180deg,#f3f7fd,#cddcf1);--sendInk:#222d5a}
 :root.light{--bg:var(--ral5017);--line:rgba(200,208,220,.26);--sendBg:#222d5a;--sendInk:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -175,7 +171,7 @@ header{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:cla
 <footer>
   <form class="box" id="form">
     <label for="inp" class="vh">Mesaj</label>
-    <textarea id="inp" rows="1" ></textarea>
+    <textarea id="inp" rows="1" placeholder="Bir ürün veya donanım sor..."></textarea>
     <div class="tier" id="tierBox">
       <button type="button" class="tbtn" id="tierBtn" aria-haspopup="true" aria-expanded="false" aria-label="Model ve düşünme düzeyi"><span id="tierLbl">Fast · Orta</span><i></i></button>
       <div class="tmenu" id="tierMenu" hidden>
@@ -195,7 +191,7 @@ header{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:cla
 {
 const $=id=>document.getElementById(id);
 const chat=$('chat'),inp=$('inp'),send=$('send'),form=$('form');
-const history=[];let busy=false,ctrl=null,sampleP=null;
+const history=[];let busy=false,ctrl=null;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 const themeBtn=$('themeBtn');
@@ -206,11 +202,11 @@ themeBtn.onclick=()=>setTheme(!document.documentElement.classList.contains('ligh
 /* Backend adresi: boşsa sayfa test modunda (claude.ai bağlantısı) çalışır.
    Doluysa her mesaj buraya POST edilir: {model, level, message, history}
    Beklenen yanıt: {text, usage:{input_tokens, output_tokens}} ya da Gemini usageMetadata {promptTokenCount, candidatesTokenCount} */
-const BACKEND_URL='';
+const BACKEND_URL='http://127.0.0.1:8000/recommend';
 const MODELS=[
   {id:'gemini-2.5-flash-lite',n:'2.5 Flash Lite',d:'Gemini 2.5 Flash-Lite',i:0.10,o:0.40,tier:'quick'},
-  {id:'gemini-2.5-flash',n:'2.5 Flash',d:'Gemini 4 Hydrogen',i:1.50,o:7.50,tier:'default'},
-  {id:'gemini-2.5-pro',n:'2.5 Pro',d:'Gemini 4 Neon',i:3.00,o:15.00,tier:'complex'}];
+  {id:'gemini-2.5-flash',n:'2.5 Flash',d:'Gemini 2.5 Flash',i:1.50,o:7.50,tier:'default'},
+  {id:'gemini-2.5-pro',n:'2.5 Pro',d:'Gemini 2.5 Pro',i:3.00,o:15.00,tier:'complex'}];
 const LEVELS=[{v:'kucuk',n:'Küçük',d:'Kısa ve hızlı yanıt'},{v:'orta',n:'Orta',d:'Dengeli yanıt'},{v:'buyuk',n:'Büyük',d:'Kapsamlı yanıt'}];
 const sel={m:MODELS[0].id,l:'orta'};
 try{const v=JSON.parse(store.get('ta-sel'));if(v&&MODELS.some(m=>m.id===v.m))sel.m=v.m;if(v&&LEVELS.some(l=>l.v===v.l))sel.l=v.l}catch(e){}
@@ -282,48 +278,90 @@ const grow=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeig
 inp.addEventListener('input',grow);
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}});
 
-const SYS='Sen "Techno Agent" adlı yardımsever bir yapay zekâ asistanısın. Kullanıcının dilinde (varsayılan Türkçe), açık ve öz yanıt ver. Düz metin kullan; markdown başlıkları ve tablo kullanma.';
+async function askBackend(payload, signal) {
+  const response = await fetch(BACKEND_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal
+  });
 
-async function askBackend(payload,signal){
-  const res=await fetch(BACKEND_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal});
-  if(!res.ok)throw{message:'Sunucu '+res.status+' döndürdü'};
-  const j=await res.json(),u=j.usage||{},g=j.usageMetadata||{};
-  return{text:String(j.text??''),usage:{input_tokens:u.input_tokens??g.promptTokenCount,output_tokens:u.output_tokens??g.candidatesTokenCount}}}
-  
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(busy){ctrl?.abort();return}
-  const text=inp.value.trim();if(!text)return;
-  inp.value='';grow();
-  addMsg('user',text);history.push({role:'user',content:text});
-  const out=addMsg('assistant','');out.classList.add('cursor');
-  busy=true;send.textContent='Durdur';
-  try{
-    let r,msgs;ctrl=new AbortController();
-    if(BACKEND_URL){
-      msgs=history;
-      r=await askBackend({model:sel.m,search_size:sel.l,query:text,history:history.slice(0,-1)},ctrl.signal);
-    }else{
-      sampleP=sampleP||claude.use('sample');
-      const sample=await sampleP;
-      if(!sample)throw{code:'not_granted'};
-      const sys=SYS+' Yanıt uzunluğu: '+{kucuk:'kısa', orta:'orta', buyuk:'ayrıntılı'}[sel.l]+'.';
-      msgs=history.map((m,i)=>i===0?{role:'user',content:sys+'\n\n'+m.content}:m);
-      r=await sample(msgs,{modelTier:curM().tier,cache:false,signal:ctrl.signal,onText:({text})=>{out.textContent=text;chat.scrollTop=chat.scrollHeight}});
+  if (!response.ok) {
+    let errorMessage = `Sunucu ${response.status} döndürdü`;
+    try {
+      const errorData = await response.json();
+      if (typeof errorData.detail === 'string') {
+        errorMessage = errorData.detail;
+      } else if (Array.isArray(errorData.detail)) {
+        errorMessage = errorData.detail.map(e => e.msg).join(', ');
+      }
+    } catch (_) {}
+    throw new Error(errorMessage);
+  }
+
+  const data = await response.json();
+  const usage = data.usage || {};
+  const geminiMeta = data.usageMetadata || {};
+
+  return {
+    text: String(data.text ?? ''),
+    usage: {
+      input_tokens: usage.input_tokens ?? geminiMeta.promptTokenCount,
+      output_tokens: usage.output_tokens ?? geminiMeta.candidatesTokenCount
     }
-    out.textContent=r.text;history.push({role:'assistant',content:r.text});
-    const u=r.usage;
-    if(u&&Number.isFinite(+u.input_tokens))record(+u.input_tokens,+(u.output_tokens||0),true);
-    else record(msgs.reduce((a,m)=>a+est(m.content),0),est(r.text),false);
-  }catch(err){
-    const partial=err&&err.text;
-    if(partial){out.textContent=partial;history.push({role:'assistant',content:partial});record(history.slice(0,-1).reduce((a,m)=>a+est(m.content),est(SYS)),est(partial),false)}
-    else{history.pop();out.parentElement.classList.add('err');
-      const noAccess=(err&&err.code==='not_granted')||/confirm|consent|grant|permission/i.test((err&&err.message)||'');
-      if(noAccess||err&&err.code!=='rate_limited')sampleP=null;
-      out.textContent=noAccess?'Yapay zekâ erişimi henüz onaylanmadı. Sayfayı kendi bağlantısından tam sayfa açıp çıkan izin isteğini onayla, sonra mesajını yeniden gönder.':err&&err.code==='rate_limited'?'Çok fazla istek gönderildi; biraz bekleyip yeniden dene.':err&&err.name==='AbortError'?'Durduruldu.':'Yanıt alınamadı: '+((err&&err.message)||'bilinmeyen hata')}
-  }finally{
-    out.classList.remove('cursor');busy=false;ctrl=null;send.textContent='Gönder';
+  };
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (busy) { ctrl?.abort(); return; }
+
+  const text = inp.value.trim();
+  if (!text) return;
+
+  inp.value = '';
+  grow();
+  addMsg('user', text);
+  history.push({ role: 'user', content: text });
+
+  const out = addMsg('assistant', '');
+  out.classList.add('cursor');
+  busy = true;
+  send.textContent = 'Durdur';
+
+  try {
+    ctrl = new AbortController();
+    const result = await askBackend(
+      {
+        model: sel.m,
+        search_size: sel.l,
+        query: text,
+        history: history.slice(0, -1)
+      },
+      ctrl.signal
+    );
+
+    out.textContent = result.text;
+    history.push({ role: 'assistant', content: result.text });
+
+    const usage = result.usage;
+    if (usage && Number.isFinite(+usage.input_tokens)) {
+      record(+usage.input_tokens, +(usage.output_tokens || 0), true);
+    } else {
+      const estInput = history.slice(0, -1).reduce((sum, m) => sum + est(m.content), 0);
+      record(estInput, est(result.text), false);
+    }
+  } catch (err) {
+    history.pop();
+    out.parentElement.classList.add('err');
+    out.textContent = err?.name === 'AbortError'
+      ? 'Durduruldu.'
+      : 'Yanıt alınamadı: ' + (err?.message || 'bilinmeyen hata');
+  } finally {
+    out.classList.remove('cursor');
+    busy = false;
+    ctrl = null;
+    send.textContent = 'Gönder';
     inp.focus();
   }
 });
