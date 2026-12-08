@@ -17,7 +17,7 @@ class ModelConfig(BaseModel):
         "gemini-2.5-flash",
         "gemini-2.5-pro",
     ] = "gemini-2.5-flash"
-    
+
     query_vector : Optional[np.ndarray] = None
     top_lang : str = Field(...,min_length=1)
     history : list[dict[str,str]] = Field(default_factory=list) #Degistirilebilir degerler icin kullaniriz (Ornegin list,dict ve set gibi)
@@ -46,15 +46,27 @@ class GeminiConfig(BaseModel):
     temperature : float = Field(default=0.3,ge=0.0,le=2.0)
     control : bool = Field(default=False)
 
+class GeminiResponse(BaseModel):
+    text: str
+    usage: dict[str, int] = Field(
+        default_factory=lambda: {"input_tokens": 0, "output_tokens": 0}
+    )
+
+class EthicalSchema(BaseModel):
+    status : Literal['warning','blocked','safe'] 
+    lang : str = Field(default='tr',min_length=2,max_length=10)
+    response: Optional[GeminiResponse] = None  # blocked ise dolu gelir, safe/warning ise None
+    system_instruction : Optional[str] = None
+    gemini_config : Optional[GeminiConfig] = None
+
 class GeminiPayload(BaseModel):
-    user_query: str = Field(..., min_length=1, description="Kullanıcının girdiği ham sorgu")
+    user_query: str = Field(..., min_length=1,max_length=500, description="Kullanıcının girdiği ham sorgu")
     best_prompt: str | None = Field(
         default=None,
         description="Vektör aramasından seçilen en yüksek skorlu referans prompt değeri"
     )
     similarity_score: float = Field(..., ge=-1.0, le=1.0, description="En yüksek kosinüs benzerlik skoru")
-    gemini_config: GeminiConfig
-
+    gemini_config: Optional[GeminiConfig] = None
 
 class UserResponseSchema(BaseModel):
     control: bool = Field(..., description="Eşik kontrolü sonucu ")
