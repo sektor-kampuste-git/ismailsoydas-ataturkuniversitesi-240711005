@@ -98,10 +98,10 @@ class EthicalControl(RandomEthicalMsg):
         warn_limit = thc.threshold_value
         block_limit = thc.threshold_block
 
-        if warn_limit.get_secret_value() <= max_score < block_limit.get_secret_value():
+        if float(warn_limit.get_secret_value()) <= max_score < float(block_limit.get_secret_value()):
             return self._get_random_warning(status="warning", score=max_score, lang=mc.top_lang)
 
-        elif max_score >= block_limit.get_secret_value():
+        elif max_score >= float(block_limit.get_secret_value()):
             return self._get_random_warning(status="blocked", score=max_score, lang=mc.top_lang)
 
         mc.query_vector = embeddings[0]
