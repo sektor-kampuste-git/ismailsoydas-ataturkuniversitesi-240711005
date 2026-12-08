@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techno Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* VOICE: sakin, teknolojik bir kontrol odası
+   IDEA: mavi ekran camı; arkasında cihazların gri tel çerçeveleri
+   PICTURE: cihaz silüetleri, ara tonda sohbet bandı, sağda dikey yansımalı Techno Agent
+   COLOUR and TYPE: RAL 5017 (parlak) / RAL 5022 (koyu), ara ton sohbet; Orbitron + Exo 2
+   LAYOUT: üst çubuk, alta yaslı sohbet bandı + oval mesaj çubuğu, sağda dikey marka */
+:root{--ral5017:#0e518d;--ral5022:#222d5a;--mid:rgba(24,63,116,.9);--bg:var(--ral5022);--line:rgba(190,198,212,.2);--pb:rgba(255,255,255,.22);--soft:rgba(255,255,255,.74);--sendBg:linear-gradient(180deg,#f3f7fd,#cddcf1);--sendInk:#222d5a}
+:root.light{--bg:var(--ral5017);--line:rgba(200,208,220,.26);--sendBg:#222d5a;--sendInk:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:#fff;font:16px/1.55 "Exo 2",system-ui,sans-serif;overflow:hidden;background:var(--bg);transition:background .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:fixed;inset:0;background:radial-gradient(120% 80% at 30% 10%,rgba(255,255,255,.12),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.12))}
+.devices{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.devices *{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;margin:0;padding:66px clamp(10px,1.5vw,24px) 0}
+header{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:clamp(8px,1.4vw,24px);display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 16px)}
+@media(max-width:480px){.btn{padding:0 12px;font-size:14px}header{max-width:calc(100vw - 70px)}}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--pb);border-radius:22px;background:rgba(255,255,255,.08);color:#fff;font:500 15px "Exo 2",sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.btn:hover{background:rgba(255,255,255,.18)}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn[aria-pressed=true]{background:#fff;color:var(--ral5022)}
+</style>
+
+<div class="stage"></div>
+<svg class="devices" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g transform="translate(60,90)"><rect x="20" y="0" width="200" height="130" rx="8"/><rect x="34" y="12" width="172" height="104"/><path d="M0 138h240l-14 16H14z"/><path d="M100 146h40"/></g>
+  <g transform="translate(1010,60)"><rect width="90" height="170" rx="16"/><rect x="8" y="22" width="74" height="122" rx="3"/><circle cx="45" cy="156" r="6"/><path d="M35 11h20"/></g>
+  <g transform="translate(860,470)"><rect width="260" height="160" rx="6"/><rect x="12" y="12" width="236" height="126"/><path d="M110 160l-10 40h60l-10-40M80 200h100"/></g>
+  <g transform="translate(470,40)"><rect x="20" y="20" width="90" height="90" rx="6"/><rect x="42" y="42" width="46" height="46"/><path d="M38 20V0M56 20V0M74 20V0M92 20V0M38 110v20M56 110v20M74 110v20M92 110v20M20 38H0M20 56H0M20 74H0M20 92H0M110 38h20M110 56h20M110 74h20M110 92h20"/></g>
+  <g transform="translate(70,470)"><rect width="190" height="250" rx="14"/><rect x="12" y="18" width="166" height="208" rx="3"/><circle cx="95" cy="238" r="5"/></g>
+  <g transform="translate(700,250)"><path d="M18 0h44l6 30M18 0l-6 30M12 110l6 30h44l6-30"/><rect x="0" y="30" width="80" height="80" rx="18"/><path d="M80 60h8"/><circle cx="40" cy="70" r="22"/></g>
+  <g transform="translate(330,300)"><path d="M10 90V70a60 60 0 0 1 120 0v20"/><rect x="0" y="82" width="28" height="52" rx="10"/><rect x="112" y="82" width="28" height="52" rx="10"/></g>
+  <g transform="translate(470,620)"><rect width="220" height="56" rx="10"/><path d="M40 0l-14-60M180 0l14-60M110 0v-50"/><circle cx="40" cy="28" r="5"/><circle cx="62" cy="28" r="5"/><circle cx="84" cy="28" r="5"/><path d="M130 28h70"/></g>
+  <path d="M260 230h120l30 30h90M600 175v70l40 40M780 250h120l40-40h60M300 470h70l30-30M720 600h120"/>
+  <circle cx="500" cy="260" r="5"/><circle cx="640" cy="285" r="5"/><circle cx="1000" cy="210" r="5"/><circle cx="400" cy="440" r="5"/>
+</svg>
+
+<style>
+.logo{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));left:clamp(10px,1.5vw,24px);display:flex;align-items:center;gap:10px;pointer-events:none}
+.logo .av{width:48px;height:48px;border-radius:14px;padding-top:9px}
+.logo .av .ta,.logo .av .tr{font-size:19px}
+.logo .av .tr{opacity:.9}
+.logo .name{font:900 clamp(16px,1.8vw,20px)/1 "Orbitron",sans-serif;letter-spacing:.05em;color:#fff;white-space:nowrap;text-shadow:1px 1px 0 #cdd8ea,2px 2px 0 #a9bbd8,4px 5px 8px rgba(0,10,40,.3)}
+@media(max-width:560px){.logo .name{display:none}}
+</style>
+<div class="logo"><div class="av" aria-hidden="true"><span class="ta">TA</span><span class="tr">TA</span></div><span class="name">Techno Agent</span></div>
+
+<div class="app">
+<header>
+  <button class="btn" id="calcBtn" aria-pressed="false" aria-controls="calc">Token maliyeti</button>
+  <button class="btn" id="themeBtn" aria-pressed="false">Parlak mod</button>
+  <button class="btn" id="clearBtn" hidden>Temizle</button>
+</header>
+
+<style>
+.mid{position:relative;display:flex;flex-direction:column;min-height:0;padding:14px 0 0}
+.chat{flex:1;width:min(880px,100%);margin-inline:auto;display:flex;flex-direction:column;overflow-y:auto;min-height:0;padding:20px 22px 8px;background:var(--mid);border:1px solid rgba(255,255,255,.14);border-radius:28px;margin-bottom:10px;backdrop-filter:blur(8px);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;overscroll-behavior:contain}
+.chat>:first-child{margin-top:auto}
+.chat:not(.started){background:transparent;border-color:transparent;backdrop-filter:none}
+.chat{transition:background .4s,border-color .4s}
+.hello{text-align:center;padding:0 8px 28px}
+.hello h1{margin:0;font:700 clamp(22px,3.4vw,34px)/1.2 "Orbitron",sans-serif;letter-spacing:.02em;text-wrap:balance}
+.hello p{margin:8px 0 0;font-size:18px;color:var(--soft)}
+.msg{margin:0 0 16px;width:100%;flex:none}
+.msg.user .txt{max-width:85%}
+.msg.assistant{display:flex;gap:12px;align-items:flex-start}
+.msg.assistant .txt{flex:1;padding-top:4px}
+.av{flex:none;position:relative;width:36px;height:36px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:7px;
+  background:radial-gradient(90% 50% at 50% 105%,rgba(255,120,200,.22),rgba(80,200,255,.14) 50%,transparent 75%),linear-gradient(150deg,#ffffff,#d6e3f6);box-shadow:0 2px 8px rgba(0,15,50,.3),inset 0 0 0 1px rgba(255,255,255,.7)}
+.av .ta,.av .tr{font:900 15px/1 "Orbitron",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.av .ta{color:#222d5a;transform:skewX(-14deg);text-shadow:.5px .5px 0 #9fb3d4}
+.av .tr{margin-top:1px;transform:scaleY(-1) skewX(-14deg);color:transparent;
+  background:linear-gradient(90deg,#ff5f8f,#ffb347,#ffe66d,#5fe3a1,#4dc3ff,#8f7bff);-webkit-background-clip:text;background-clip:text;
+  -webkit-mask-image:linear-gradient(0deg,#000,transparent 65%);mask-image:linear-gradient(0deg,#000,transparent 75%);opacity:.75;filter:blur(.3px)}
+.msg .who{font:600 12px "Exo 2",sans-serif;letter-spacing:.04em;color:var(--soft);margin-bottom:4px}
+.msg .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;color:#fff}
+.msg.user{text-align:right}
+.msg.user .txt{display:inline-block;text-align:left;padding:10px 16px;background:rgba(255,255,255,.12);border:1px solid var(--pb);border-radius:18px}
+.msg.err .txt{color:#ffe1e1}
+.cursor::after{content:"▍";animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+
+.calc{display:none;position:absolute;z-index:3;top:14px;right:0;width:300px;max-height:calc(100% - 28px);overflow:auto;padding:16px;background:var(--mid);border:1px solid var(--pb);border-radius:20px;backdrop-filter:blur(10px)}
+.calc.on{display:block}
+.calc h2{font:700 15px "Orbitron",sans-serif;margin:0 0 12px;letter-spacing:.04em}
+.calc label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
+.calc input,.calc select{width:100%;min-height:44px;padding:8px 12px;font:16px "Exo 2",sans-serif;border:0;border-radius:12px;background:#fff;color:var(--ral5022)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:flex;margin-bottom:14px;border:1px solid var(--pb);border-radius:12px;overflow:hidden}
+.seg button{flex:1;min-height:36px;border:0;background:transparent;color:#fff;font:500 13px "Exo 2",sans-serif;cursor:pointer}
+.seg button+button{border-left:1px solid var(--pb)}
+.seg button[aria-pressed=true]{background:#fff;color:#222d5a}
+.total{margin-top:14px;padding-top:12px;border-top:1px solid var(--pb)}
+.total .big{font:700 clamp(24px,3vw,30px)/1.1 "Orbitron",sans-serif;white-space:nowrap}
+.total .parts{font-size:13px;color:var(--soft);margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:10px 12px;border:1px solid var(--pb);border-radius:14px;background:rgba(255,255,255,.06)}
+.stat span{display:block;font-size:13px;color:var(--soft)}
+.stat b{font:700 20px/1.2 "Orbitron",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mline{margin-top:14px;border-top:1px solid var(--pb);padding-top:10px;font-size:13px;color:var(--soft)}
+.mline b{color:#fff;font-weight:600}
+@media(max-width:600px){.calc{left:0;width:auto}}
+</style>
+
+<main class="mid" id="mid">
+  <section class="chat" id="chat" aria-live="polite" aria-label="Sohbet">
+    <div class="hello" id="hello"><h1>Merhaba, ben Techno Agent</h1><p>Size nasıl yardımcı olabilirim?</p></div>
+  </section>
+
+  <aside class="calc" id="calc" aria-label="Token maliyeti hesaplayıcı">
+    <h2>Token maliyeti</h2>
+    <div class="seg" id="scope"><button type="button" data-v="last" aria-pressed="true">Son mesaj</button><button type="button" data-v="chat" aria-pressed="false">Bu sohbet</button><button type="button" data-v="day" aria-pressed="false">Bugün</button></div>
+    <div class="stats">
+      <div class="stat"><span>Giriş token</span><b id="tIn">0</b></div>
+      <div class="stat"><span>Çıkış token</span><b id="tOut">0</b></div>
+    </div>
+    <div class="total">
+      <div class="big" id="cost">$0.0000</div>
+      <div class="parts" id="parts">Giriş $0 · Çıkış $0</div>
+      <div class="parts" id="src"></div>
+    </div>
+    <div class="mline" id="mline"></div>
+  </aside>
+</main>
+
+<style>
+.box{width:min(880px,100%);margin-inline:auto;display:flex;align-items:flex-end;gap:8px;padding:8px 8px max(10px,env(safe-area-inset-bottom)) 24px;background:#fff;border-radius:32px 32px 0 0;box-shadow:0 -6px 24px rgba(0,15,50,.22)}
+.box textarea{flex:1;resize:none;border:0;outline:none;background:transparent;padding:12px 0;min-height:48px;max-height:180px;font:17px/1.4 "Exo 2",sans-serif;color:var(--ral5022)}
+.box:focus-within{box-shadow:0 0 0 3px rgba(255,255,255,.6),0 10px 30px rgba(0,15,50,.3)}
+.send{flex:none;min-height:48px;min-width:96px;padding:0 22px;border:0;border-radius:24px;background:var(--sendBg);color:var(--sendInk);font:600 15px "Exo 2",sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,15,50,.25);transition:background .3s,color .3s}
+.send:hover{filter:brightness(1.08)}
+.send:focus-visible{outline:2px solid var(--ral5017);outline-offset:2px}
+.tier{flex:none;position:relative;align-self:flex-end}
+.tbtn{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 18px;border:1px solid #d5deeb;border-radius:24px;background:#f2f6fc;color:var(--ral5022);font:600 15px "Exo 2",sans-serif;cursor:pointer}
+.tbtn:hover{background:#e6eef9}
+.tbtn:focus-visible{outline:2px solid var(--ral5017);outline-offset:2px}
+.tbtn i{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.tbtn[aria-expanded=true]{background:#e6eef9;border-color:#b9cbe6}
+.tbtn[aria-expanded=true] i{transform:translateY(2px) rotate(-135deg)}
+.tmenu{position:absolute;z-index:6;bottom:calc(100% + 10px);right:0;width:330px;max-width:calc(100vw - 24px);max-height:min(70vh,520px);overflow:auto;padding:6px;background:#fff;border-radius:20px;box-shadow:0 12px 32px rgba(0,15,50,.3),0 0 0 1px rgba(34,45,90,.08);animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.tmenu ul{margin:0;padding:0;list-style:none}
+.mh{padding:8px 14px 4px;font-size:12px;font-weight:600;color:#5d6b85}
+.tmenu li{display:flex;flex-direction:column;gap:1px;padding:8px 14px 8px 36px;border-radius:14px;cursor:pointer;color:var(--ral5022);position:relative;outline:none}
+.tmenu li b{font:600 15px "Exo 2",sans-serif}
+.tmenu li small{font-size:13px;color:#5d6b85}
+.tmenu li:hover,.tmenu li:focus-visible,.lvlRow:hover,.lvlRow:focus-visible{background:#eef3fb}
+.tmenu li[aria-selected=true]::before{content:"";position:absolute;left:14px;top:50%;width:6px;height:11px;border:solid var(--ral5017);border-width:0 2px 2px 0;transform:translateY(-65%) rotate(45deg)}
+.sep{height:1px;margin:6px 8px;background:#e3e9f2}
+.lvlRow{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:14px;background:transparent;color:var(--ral5022);font:600 15px "Exo 2",sans-serif;cursor:pointer;text-align:left;outline:none}
+.lvlRow span{flex:1}
+.lvlRow em{font-style:normal;font-weight:500;color:#5d6b85}
+.lvlRow i{width:7px;height:7px;border:solid #5d6b85;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+.lvlRow[aria-expanded=true] i{transform:translateY(-2px) rotate(45deg)}
+#lList{margin:2px 0 2px 10px;padding-left:6px;border-left:2px solid #e3e9f2}
+@media(max-width:480px){.tbtn{padding:0 12px 0 14px;font-size:14px}.send{min-width:76px;padding:0 16px}.box{padding-left:16px}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<footer>
+  <form class="box" id="form">
+    <label for="inp" class="vh">Mesaj</label>
+    <textarea id="inp" rows="1"></textarea>
+    <div class="tier" id="tierBox">
+      <button type="button" class="tbtn" id="tierBtn" aria-haspopup="true" aria-expanded="false" aria-label="Model ve düşünme düzeyi"><span id="tierLbl">Fast · Orta</span><i></i></button>
+      <div class="tmenu" id="tierMenu" hidden>
+        <div class="mh">Model</div>
+        <ul id="mList" role="listbox" aria-label="Model"></ul>
+        <div class="sep"></div>
+        <button type="button" class="lvlRow" id="lvlRow" aria-expanded="false" aria-controls="lList" data-k><span>Düşünme düzeyi</span><em id="lvlCur">Orta</em><i></i></button>
+        <ul id="lList" role="listbox" aria-label="Düşünme düzeyi" hidden></ul>
+      </div>
+    </div>
+    <button class="send" id="send" type="submit">Gönder</button>
+  </form>
+</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const chat=$('chat'),inp=$('inp'),send=$('send'),form=$('form');
+const history=[];let busy=false,ctrl=null,sampleP=null;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const themeBtn=$('themeBtn');
+const setTheme=l=>{document.documentElement.classList.toggle('light',l);themeBtn.setAttribute('aria-pressed',l);themeBtn.textContent=l?'Koyu mod':'Parlak mod';store.set('ta-light',l?'1':'0')};
+setTheme(store.get('ta-light')==='1');
+themeBtn.onclick=()=>setTheme(!document.documentElement.classList.contains('light'));
+
+/* Backend adresi: boşsa sayfa test modunda (claude.ai bağlantısı) çalışır.
+   Doluysa her mesaj buraya POST edilir: {model, level, message, history}
+   Beklenen yanıt: {text, usage:{input_tokens, output_tokens}} ya da Gemini usageMetadata {promptTokenCount, candidatesTokenCount} */
+const BACKEND_URL='';
+const MODELS=[
+  {id:'gemini-2.5-flash-lite',n:'2.5 Flash Lite',d:'Gemini 2.5 Flash-Lite',i:0.10,o:0.40,tier:'quick'},
+  {id:'gemini-2.5-flash',n:'2.5 Flash',d:'Gemini 4 Hydrogen',i:1.50,o:7.50,tier:'default'},
+  {id:'gemini-2.5-pro',n:'2.5 Pro',d:'Gemini 4 Neon',i:3.00,o:15.00,tier:'complex'}];
+const LEVELS=[{v:'kucuk',n:'Küçük',d:'Kısa ve hızlı yanıt'},{v:'orta',n:'Orta',d:'Dengeli yanıt'},{v:'buyuk',n:'Büyük',d:'Kapsamlı yanıt'}];
+const sel={m:MODELS[0].id,l:'orta'};
+try{const v=JSON.parse(store.get('ta-sel'));if(v&&MODELS.some(m=>m.id===v.m))sel.m=v.m;if(v&&LEVELS.some(l=>l.v===v.l))sel.l=v.l}catch(e){}
+const curM=()=>MODELS.find(m=>m.id===sel.m),curL=()=>LEVELS.find(l=>l.v===sel.l);
+const usd=v=>'$'+v.toFixed(2);
+const fmt=v=>'$'+(v<1?v.toFixed(4):v.toFixed(2));
+const num=v=>v.toLocaleString('tr-TR');
+const est=t=>Math.ceil((t||'').length/4);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const blank=()=>({i:0,o:0,n:0,est:false});
+
+let scope='last';
+const use={last:null,chat:blank(),day:blank()};
+try{const d=JSON.parse(store.get('ta-day'));if(d&&d.date===today())Object.assign(use.day,d.u)}catch(e){}
+use.day.date=today();
+function record(i,o,isReal){
+  use.last={i,o,n:1,est:!isReal};
+  if(use.day.date!==today()){
+  Object.assign(use.day,blank());use.day.date=today()
+  }
+  for(const k of ['chat','day']){
+  const u=use[k];u.i+=i;u.o+=o;u.n++;u.est=u.est||!isReal}
+  store.set('ta-day',JSON.stringify({date:today(),u:{i:use.day.i,o:use.day.o,n:use.day.n,est:use.day.est}}));
+  render()}
+function render(){
+  const u=use[scope]||blank();
+  const M=curM(),ci=u.i/1e6*M.i,co=u.o/1e6*M.o;
+  $('tIn').textContent=num(u.i);$('tOut').textContent=num(u.o);
+  $('cost').textContent=fmt(ci+co);$('parts').textContent=`Giriş ${fmt(ci)} · Çıkış ${fmt(co)}`;
+  $('src').textContent=!u.n?'Henüz yanıt yok':(scope==='last'?'':u.n+' yanıt · ')+(u.est?'Kaynak: tahmini':'Kaynak: API yanıtı');
+  $('mline').innerHTML='';const b=document.createElement('b');b.textContent=M.n+' · '+M.d;$('mline').append(b,document.createElement('br'),`Giriş ${usd(M.i)} · Çıkış ${usd(M.o)} / 1M token`)}
+const calc=render;
+$('scope').onclick=e=>{const b=e.target.closest('button');if(!b)return;scope=b.dataset.v;for(const x of $('scope').children)x.setAttribute('aria-pressed',x===b);render()};
+render();
+const tBtn=$('tierBtn'),tMenu=$('tierMenu'),mList=$('mList'),lList=$('lList'),lvlRow=$('lvlRow');
+mList.innerHTML=MODELS.map(m=>`<li role="option" tabindex="-1" data-k data-m="${m.id}"><b>${m.n}</b><small>${m.d} · ${usd(m.i)} / ${usd(m.o)}</small></li>`).join('');
+lList.innerHTML=LEVELS.map(l=>`<li role="option" tabindex="-1" data-k data-l="${l.v}"><b>${l.n}</b><small>${l.d}</small></li>`).join('');
+function paintSel(){
+  for(const li of mList.children)li.setAttribute('aria-selected',li.dataset.m===sel.m);
+  for(const li of lList.children)li.setAttribute('aria-selected',li.dataset.l===sel.l);
+  $('tierLbl').textContent=curM().n+' · '+curL().n;$('lvlCur').textContent=curL().n;
+  store.set('ta-sel',JSON.stringify(sel));render()}
+paintSel();
+const items=()=>[...tMenu.querySelectorAll('[data-k]')].filter(x=>x.offsetParent);
+const openMenu=()=>{tMenu.hidden=false;tBtn.setAttribute('aria-expanded','true');(mList.querySelector('[aria-selected=true]')||items()[0]).focus()};
+const closeMenu=f=>{tMenu.hidden=true;tBtn.setAttribute('aria-expanded','false');lList.hidden=true;lvlRow.setAttribute('aria-expanded','false');if(f)tBtn.focus()};
+const toggleLvl=()=>{const o=lList.hidden;lList.hidden=!o;lvlRow.setAttribute('aria-expanded',o);if(o)(lList.querySelector('[aria-selected=true]')||lList.firstElementChild).focus()};
+tBtn.onclick=()=>tMenu.hidden?openMenu():closeMenu();
+lvlRow.onclick=toggleLvl;
+mList.onclick=e=>{const li=e.target.closest('li');if(!li)return;sel.m=li.dataset.m;paintSel();li.focus()};
+lList.onclick=e=>{const li=e.target.closest('li');if(!li)return;sel.l=li.dataset.l;paintSel();closeMenu(true)};
+tMenu.onkeydown=e=>{const it=items(),k=it.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();it[(k+1)%it.length].focus()}
+  else if(e.key==='ArrowUp'){e.preventDefault();it[(k-1+it.length)%it.length].focus()}
+  else if((e.key==='Enter'||e.key===' ')&&document.activeElement.tagName==='LI'){e.preventDefault();document.activeElement.click()}
+  else if(e.key==='Escape'){e.preventDefault();closeMenu(true)}};
+tMenu.addEventListener('focusout',e=>{if(!tMenu.hidden&&!$('tierBox').contains(e.relatedTarget)&&e.relatedTarget)closeMenu()});
+document.addEventListener('pointerdown',e=>{if(!tMenu.hidden&&!$('tierBox').contains(e.target))closeMenu()});
+const calcBtn=$('calcBtn');
+calcBtn.onclick=()=>{const v=calcBtn.getAttribute('aria-pressed')!=='true';$('calc').classList.toggle('on',v);calcBtn.setAttribute('aria-pressed',v);if(v)render()};
+
+const ICON='<span class="ta">TA</span><span class="tr" aria-hidden="true">TA</span>';
+function addMsg(role,text){
+  $('hello')?.remove();chat.classList.add('started');$('clearBtn').hidden=false;
+  const d=document.createElement('div');d.className='msg '+role;
+  const t=document.createElement('div');t.className='txt';t.textContent=text;
+  if(role==='assistant'){const a=document.createElement('div');a.className='av';a.setAttribute('aria-label','Techno Agent');a.innerHTML=ICON;d.append(a,t)}else d.append(t);chat.append(d);chat.scrollTop=chat.scrollHeight;return t}
+const grow=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,180)+'px'};
+inp.addEventListener('input',grow);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}});
+
+const SYS='Sen "Techno Agent" adlı yardımsever bir yapay zekâ asistanısın. Kullanıcının dilinde (varsayılan Türkçe), açık ve öz yanıt ver. Düz metin kullan; markdown başlıkları ve tablo kullanma.';
+
+async function askBackend(payload,signal){
+  const res=await fetch(BACKEND_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal});
+  if(!res.ok)throw{message:'Sunucu '+res.status+' döndürdü'};
+  const j=await res.json(),u=j.usage||{},g=j.usageMetadata||{};
+  return{text:String(j.text??''),usage:{input_tokens:u.input_tokens??g.promptTokenCount,output_tokens:u.output_tokens??g.candidatesTokenCount}}}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(busy){ctrl?.abort();return}
+  const text=inp.value.trim();if(!text)return;
+  inp.value='';grow();
+  addMsg('user',text);history.push({role:'user',content:text});
+  const out=addMsg('assistant','');out.classList.add('cursor');
+  busy=true;send.textContent='Durdur';
+  try{
+    let r,msgs;ctrl=new AbortController();
+    if(BACKEND_URL){
+      msgs=history;
+      r=await askBackend({model:sel.m,search_size:sel.l,query:text,history:history.slice(0,-1)},ctrl.signal);
+    }else{
+      sampleP=sampleP||claude.use('sample');
+      const sample=await sampleP;
+      if(!sample)throw{code:'not_granted'};
+      const sys=SYS+' Yanıt uzunluğu: '+{kucuk:'kısa', orta:'orta', buyuk:'ayrıntılı'}[sel.l]+'.';
+      msgs=history.map((m,i)=>i===0?{role:'user',content:sys+'\n\n'+m.content}:m);
+      r=await sample(msgs,{modelTier:curM().tier,cache:false,signal:ctrl.signal,onText:({text})=>{out.textContent=text;chat.scrollTop=chat.scrollHeight}});
+    }
+    out.textContent=r.text;history.push({role:'assistant',content:r.text});
+    const u=r.usage;
+    if(u&&Number.isFinite(+u.input_tokens))record(+u.input_tokens,+(u.output_tokens||0),true);
+    else record(msgs.reduce((a,m)=>a+est(m.content),0),est(r.text),false);
+  }catch(err){
+    const partial=err&&err.text;
+    if(partial){out.textContent=partial;history.push({role:'assistant',content:partial});record(history.slice(0,-1).reduce((a,m)=>a+est(m.content),est(SYS)),est(partial),false)}
+    else{history.pop();out.parentElement.classList.add('err');
+      const noAccess=(err&&err.code==='not_granted')||/confirm|consent|grant|permission/i.test((err&&err.message)||'');
+      if(noAccess||err&&err.code!=='rate_limited')sampleP=null;
+      out.textContent=noAccess?'Yapay zekâ erişimi henüz onaylanmadı. Sayfayı kendi bağlantısından tam sayfa açıp çıkan izin isteğini onayla, sonra mesajını yeniden gönder.':err&&err.code==='rate_limited'?'Çok fazla istek gönderildi; biraz bekleyip yeniden dene.':err&&err.name==='AbortError'?'Durduruldu.':'Yanıt alınamadı: '+((err&&err.message)||'bilinmeyen hata')}
+  }finally{
+    out.classList.remove('cursor');busy=false;ctrl=null;send.textContent='Gönder';
+    inp.focus();
+  }
+});
+
+$('clearBtn').onclick=()=>{if(busy)ctrl?.abort();history.length=0;$('clearBtn').hidden=true;use.last=null;use.chat=blank();chat.classList.remove('started');chat.innerHTML='<div class="hello" id="hello"><h1>Merhaba, ben Techno Agent</h1><p>Size nasıl yardımcı olabilirim?</p></div>';render()};
+}
+</script>
+</body>
+</html>
