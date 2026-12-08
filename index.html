@@ -175,7 +175,7 @@ header{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:cla
 <footer>
   <form class="box" id="form">
     <label for="inp" class="vh">Mesaj</label>
-    <textarea id="inp" rows="1"></textarea>
+    <textarea id="inp" rows="1" ></textarea>
     <div class="tier" id="tierBox">
       <button type="button" class="tbtn" id="tierBtn" aria-haspopup="true" aria-expanded="false" aria-label="Model ve düşünme düzeyi"><span id="tierLbl">Fast · Orta</span><i></i></button>
       <div class="tmenu" id="tierMenu" hidden>
@@ -289,6 +289,7 @@ async function askBackend(payload,signal){
   if(!res.ok)throw{message:'Sunucu '+res.status+' döndürdü'};
   const j=await res.json(),u=j.usage||{},g=j.usageMetadata||{};
   return{text:String(j.text??''),usage:{input_tokens:u.input_tokens??g.promptTokenCount,output_tokens:u.output_tokens??g.candidatesTokenCount}}}
+  
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(busy){ctrl?.abort();return}
