@@ -68,7 +68,7 @@ class UserResponseSchema(BaseModel):
     answer: str = Field(..., description="Referans prompta göre Gemini'den üretilen nihai sonuç")
 
 class EthicalSchema(BaseModel):
-    status : Literal['warning','blocked','safe','no_match'] 
+    status : Literal['warning','blocked','safe']
     lang : str = Field(default='tr',min_length=2,max_length=10)
     response: Optional[UserResponseSchema] = None  # blocked ise dolu gelir, safe/warning ise None
     system_instruction : Optional[str] = None
