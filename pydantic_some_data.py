@@ -26,6 +26,7 @@ class ThresholdConfig(BaseModel):
     main_threshold_value : SecretStr = Field(...,min_length=1)
     threshold_value : SecretStr = Field(..., min_length=1)
     threshold_block : SecretStr = Field(..., min_length=1)
+    ethical_threshold : SecretStr = Field(...,min_length=1)
     sliding_window : int = Field(...,ge=1) # -> 1 den daha büyük olmalı
     chunk_size : int = Field(...,ge=1)
 
@@ -43,7 +44,6 @@ class GeminiConfig(BaseModel):
 
     api_key : SecretStr = Field(...,min_length=1)
     temperature : float = Field(default=0.3,ge=0.0,le=2.0)
-    control : bool = Field(default=False)
 
 class GeminiResponse(BaseModel):
     text: str
