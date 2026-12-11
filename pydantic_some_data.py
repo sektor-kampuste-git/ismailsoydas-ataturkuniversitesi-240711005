@@ -50,6 +50,7 @@ class GeminiConfig(BaseModel):
     instructions: str = Field(
 
         default=(
+            "{}"
             "Sen elektronik komponent ve donanım konusunda uzman bir ürün danışmanısın. "
             "Yalnızca sana verilen ürün listesindeki ürünleri teknik özellikleriyle öner; "
             "liste dışından asla ürün uydurma ve yanıtı kullanıcının dilinde üret."
@@ -58,20 +59,18 @@ class GeminiConfig(BaseModel):
         description="Ana modelin davranış sınırlarını ve RAG kurallarını belirleyen sistem talimatı."
     )
 
-
     api_key : SecretStr = Field(...,min_length=1)
     temperature : float = Field(default=0.3,ge=0.0,le=2.0)
 
-class GeminiResponse(BaseModel):
-    text: str
-    usage: dict[str, int] = Field(
-        default_factory=lambda: {"input_tokens": 0, "output_tokens": 0}
-    )
+
+class UserResponseSchema(BaseModel):
+    status: Literal["safe", "warning", "blocked", "no_match"]
+    answer: str = Field(..., description="Referans prompta göre Gemini'den üretilen nihai sonuç")
 
 class EthicalSchema(BaseModel):
     status : Literal['warning','blocked','safe'] 
     lang : str = Field(default='tr',min_length=2,max_length=10)
-    response: Optional[GeminiResponse] = None  # blocked ise dolu gelir, safe/warning ise None
+    response: Optional[UserResponseSchema] = None  # blocked ise dolu gelir, safe/warning ise None
     system_instruction : Optional[str] = None
 
 class GeminiPayload(BaseModel):
@@ -82,8 +81,3 @@ class GeminiPayload(BaseModel):
     )
     similarity_score: float = Field(..., ge=-1.0, le=1.0, description="En yüksek kosinüs benzerlik skoru")
     gemini_config: Optional[GeminiConfig] = None
-
-class UserResponseSchema(BaseModel):
-    control: bool = Field(..., description="Eşik kontrolü sonucu ")
-    answer: str = Field(..., description="Referans prompta göre Gemini'den üretilen nihai sonuç")
-    
