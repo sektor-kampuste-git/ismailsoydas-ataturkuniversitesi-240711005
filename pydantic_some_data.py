@@ -1,4 +1,4 @@
-from pydantic import BaseModel,SecretStr,Field,ConfigDict #ConfigDict yapısı sınıfı bir sema olarak dondurebilmemizi saglar
+from pydantic import BaseModel,SecretStr,Field,ConfigDict,field_validator #ConfigDict yapısı sınıfı bir sema olarak dondurebilmemizi saglar
 from typing import Optional,Literal #-> Optional varsayılan değeri ister ama harici değeri de onaylayabilir
 import numpy as np
 
@@ -23,13 +23,22 @@ class ModelConfig(BaseModel):
     history : list[dict[str,str]] = Field(default_factory=list) #Degistirilebilir degerler icin kullaniriz (Ornegin list,dict ve set gibi)
 
 class ThresholdConfig(BaseModel):
+    threshold_addr : Optional[str] = None
     main_threshold_value : SecretStr = Field(...,min_length=1)
     threshold_value : SecretStr = Field(..., min_length=1)
     threshold_block : SecretStr = Field(..., min_length=1)
     ethical_threshold : SecretStr = Field(...,min_length=1)
+
+    @field_validator(threshold_addr) # belirtilen değişken isminine göre veri ataması yapar
+    @classmethod # class içindeki değerlerin değiştirilmesini sağlar
+    def get_threshold (cls,v:SecretStr):
+        thresh_hold = float(v.get_secret_value())
+        if not ( .3 < thresh_hold < .9):
+            raise ValueError("ethical_threshold 0.3 ile 0.9 arasında olmalı")
+        return v
+    
     sliding_window : int = Field(...,ge=1) # -> 1 den daha büyük olmalı
     chunk_size : int = Field(...,ge=1)
-
 class GeminiConfig(BaseModel):
     model_name: str = Field(default="gemini-2.5-flash", min_length=1)
     instructions: str = Field(
@@ -41,6 +50,7 @@ class GeminiConfig(BaseModel):
         min_length=10,
         description="Ana modelin davranış sınırlarını ve RAG kurallarını belirleyen sistem talimatı."
     )
+
 
     api_key : SecretStr = Field(...,min_length=1)
     temperature : float = Field(default=0.3,ge=0.0,le=2.0)
