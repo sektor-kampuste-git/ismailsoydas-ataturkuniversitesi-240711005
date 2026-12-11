@@ -1,7 +1,6 @@
 from sentence_transformers import SentenceTransformer
 from supabase import create_client
 import numpy as np
-from datasets import load_dataset
 from tqdm import tqdm
 import torch
 import os
