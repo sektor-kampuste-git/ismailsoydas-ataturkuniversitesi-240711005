@@ -11,11 +11,12 @@ class ProductRetriever(object):
 
         self.search_size = self.search_size_as_int(search_size=search_size)
 
+        self.batch_size = 1000
         self.funct = (
             lambda table_name: self.supabase.rpc(
                 "get_random_records",
-                {"target_table": table_name, "sample_limit": self.search_size}
-            ).range(0, self.search_size - 1)
+                {"target_table": table_name, "sample_limit": self.batch_size}
+            )
         )
 
         self.user_query = mc.query
@@ -28,32 +29,46 @@ class ProductRetriever(object):
         self.threshold = tc.main_threshold_value
 
     def search_size_as_int(self,search_size) -> int:
-        if search_size == 'kucuk':
-            return 2000
+        sizes = {"kucuk": 2000, "orta": 8000, "buyuk": 15000}
+        if search_size not in sizes:
+            raise ValueError(f"Geçersiz search_size değeri: {search_size}")
         
-        if search_size == 'orta':
-            return 8000
-
-        if search_size == 'buyuk':
-            return 15000
-
+        return sizes[search_size]
+    
     def compare_the_vectors(self,gc:GeminiConfig):
 
         query_inf = None
-        fetching_queries= self.fetch_records()
-        similarity_scores = check_similarity(self.query_vector,self.vectors)
-        best_indx = np.argmax(similarity_scores) 
-        top_scores = similarity_scores[best_indx]
+        top_scores = float("-inf") #- sonsuzu ifade eder
 
-        if top_scores < self.threshold.get_secret_value():
+        for batch in self.fetch_records():
+            records = [row for row in batch if row.get("pg_vector") is not None]
+
+            if not records:
+                continue
+
+            vectors = np.array(
+                [
+                    json.loads(row["pg_vector"]) if isinstance(row["pg_vector"], str) else row["pg_vector"] for row in records
+                ],
+                dtype=np.float32
+                )
+            
+            similarity_scores = check_similarity(self.query_vector,vectors)
+            best_indx = int(np.argmax(similarity_scores) )
+            current_score = round(float(similarity_scores[best_indx]),4)
+
+            if current_score > top_scores:
+                top_scores = current_score
+                query_inf = records[best_indx]["query"]
+                
+            del similarity_scores, vectors
+
+        if top_scores < float(self.threshold.get_secret_value()):
             gc.control = False
             query_inf = None
 
         else:
             gc.control = True
-            query_inf = fetching_queries[best_indx]['query']
-
-        del similarity_scores , self.vectors
 
         return GeminiPayload(
             user_query=self.user_query,
@@ -62,11 +77,19 @@ class ProductRetriever(object):
             gemini_config= gc
         )
 
-    def fetch_records(self) -> list[dict]:
+    def fetch_records(self):
+        iterations = self.search_size // self.batch_size
+        has_data = False
 
         try:
-            queries = self.funct(table_name=self.table_name).execute()
-            if not queries.data:
+            for i in range(1, iterations + 1):
+                resp = self.funct(table_name=self.table_name).execute()
+
+                if resp.data :
+                    has_data = True
+                    yield resp.data
+
+            if not has_data:
                 raise ValueError("Supabase tablosundan veri dönmedi.")
             
         except ValueError as err:
@@ -74,17 +97,3 @@ class ProductRetriever(object):
         
         except Exception as err:
             raise RuntimeError(f"Supabase bağlantı hatası: {err}")
-
-        self.records = [row for row in queries.data if row.get("pg_vector") is not None]
-        del queries
-
-        if self.records:
-            self.vectors = np.array(
-                [
-                    json.loads(row["pg_vector"]) if isinstance(row["pg_vector"], str) else row["pg_vector"]
-                    for row in self.records
-                ],
-                dtype=np.float32
-            )
-
-        return self.records
