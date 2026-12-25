@@ -71,11 +71,11 @@ def main(rec:QueryRequest):
     base_instructions = GeminiConfig.model_fields["instructions"].default
 
     gc = GeminiConfig(
-        model_name="gemini-3.5-flash-lite",
+        model_name=os.getenv("LLM_MODEL", "gemini-2.5-flash-lite"),
         instructions=base_instructions.format(sys_instructions, top_lang),
-        api_key=SecretStr(os.getenv('GOOGLE_API_KEY', '')),
+        api_key=SecretStr(os.getenv('LLM_API_KEY') or os.getenv('GOOGLE_API_KEY')),
         temperature=0.3,
-        base_url=SecretStr(os.getenv('LLM_BASE_URL','')))
+        base_url=SecretStr(os.getenv('LLM_BASE_URL','GOOGLE_API_URL')))
     
     obj = EthicalControl(sbc=sc,model=model)
     result = obj.check_query(mc=mc,thc=tc)
