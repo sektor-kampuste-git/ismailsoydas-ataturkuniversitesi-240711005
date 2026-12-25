@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Techno Agent</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;500;600&display=swap" rel="stylesheet">
 
@@ -30,6 +31,23 @@ header{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:cla
 .btn:hover{background:rgba(255,255,255,.18)}
 .btn:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .btn[aria-pressed=true]{background:#fff;color:var(--ral5022)}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 </style>
 
 <div class="stage"></div>
@@ -76,6 +94,11 @@ header{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:cla
 .msg.user .txt{max-width:85%}
 .msg.assistant{display:flex;gap:12px;align-items:flex-start}
 .msg.assistant .txt{flex:1;padding-top:4px}
+.msg.assistant .txt{white-space:normal}
+.msg.assistant .txt h3{margin:12px 0 6px;font-size:18px}
+.msg.assistant .txt p{margin:0 0 8px}
+.msg.assistant .txt ul{margin:0 0 10px;padding-left:20px}
+
 .av{flex:none;position:relative;width:36px;height:36px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:7px;
   background:radial-gradient(90% 50% at 50% 105%,rgba(255,120,200,.22),rgba(80,200,255,.14) 50%,transparent 75%),linear-gradient(150deg,#ffffff,#d6e3f6);box-shadow:0 2px 8px rgba(0,15,50,.3),inset 0 0 0 1px rgba(255,255,255,.7)}
 .av .ta,.av .tr{font:900 15px/1 "Orbitron",sans-serif;letter-spacing:-.01em;white-space:nowrap}
@@ -204,8 +227,8 @@ themeBtn.onclick=()=>setTheme(!document.documentElement.classList.contains('ligh
    Beklenen yanıt: {text, usage:{input_tokens, output_tokens}} ya da Gemini usageMetadata {promptTokenCount, candidatesTokenCount} */
 const BACKEND_URL='http://127.0.0.1:8000/recommend';
 const MODELS=[
-  {id:'gemini-2.5-flash-lite',n:'2.5 Flash Lite',d:'Gemini 2.5 Flash-Lite',i:0.10,o:0.40,tier:'quick'},
   {id:'gemini-3.5-flash-lite',n:'3.5 Flash lite',d:'Gemini 3.5 Flash-Lite',i:1.50,o:7.50,tier:'default'},
+  {id:'gemini-2.5-flash-lite',n:'2.5 Flash Lite',d:'Gemini 2.5 Flash-Lite',i:0.10,o:0.40,tier:'quick'},
   {id:'gemini-2.5-pro',n:'2.5 Pro',d:'Gemini 2.5 Pro',i:3.00,o:15.00,tier:'complex'}];
 const LEVELS=[{v:'kucuk',n:'Küçük',d:'Kısa ve hızlı yanıt'},{v:'orta',n:'Orta',d:'Dengeli yanıt'},{v:'buyuk',n:'Büyük',d:'Kapsamlı yanıt'}];
 const sel={m:MODELS[0].id,l:'orta'};
@@ -325,7 +348,7 @@ form.addEventListener('submit', async e => {
   history.push({ role: 'user', content: text });
 
   const out = addMsg('assistant', '');
-  out.classList.add('cursor');
+  out.innerHTML = '<span style="display:inline-flex;align-items:center;gap:10px;opacity:.85"><span class="spinner"></span>Ürünler taranıyor...</span>';
   busy = true;
   send.textContent = 'Durdur';
 
@@ -341,7 +364,7 @@ form.addEventListener('submit', async e => {
       ctrl.signal
     );
 
-    out.textContent = result.text;
+    out.innerHTML = marked.parse(result.text);
     history.push({ role: 'assistant', content: result.text });
 
     const usage = result.usage;
