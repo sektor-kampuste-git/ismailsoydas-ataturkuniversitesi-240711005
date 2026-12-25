@@ -29,7 +29,7 @@ class ProductRetriever(object):
         self.threshold = tc.main_threshold_value
 
     def search_size_as_int(self,search_size) -> int:
-        sizes = {"kucuk": 2000, "orta": 8000, "buyuk": 15000}
+        sizes = {"kucuk": 1000, "orta": 3000, "buyuk": 5000}
         if search_size not in sizes:
             raise ValueError(f"Geçersiz search_size değeri: {search_size}")
         
@@ -37,44 +37,34 @@ class ProductRetriever(object):
     
     def compare_the_vectors(self,gc:GeminiConfig):
 
-        query_inf = None
-        top_scores = float("-inf") #- sonsuzu ifade eder
+        threshold_val = float(self.threshold.get_secret_value())
+        query_list = self.query_vector.tolist()
 
-        for batch in self.fetch_records():
-            records = [row for row in batch if row.get("pg_vector") is not None]
+        try:
+            resp = self.supabase.rpc(
+                "match_products",
+                {
+                    "query_embedding": query_list,
+                    "match_threshold": threshold_val,
+                    "match_count": 1
+                }
+            ).execute()
+        except Exception as err:
+            raise RuntimeError(f"Supabase vektör arama hatası: {err}")
 
-            if not records:
-                continue
-
-            vectors = np.array(
-                [
-                    json.loads(row["pg_vector"]) if isinstance(row["pg_vector"], str) else row["pg_vector"] for row in records
-                ],
-                dtype=np.float32
-                )
-            
-            similarity_scores = check_similarity(self.query_vector,vectors)
-            best_indx = int(np.argmax(similarity_scores) )
-            current_score = round(float(similarity_scores[best_indx]),4)
-
-            if current_score > top_scores:
-                top_scores = current_score
-                query_inf = records[best_indx]["query"]
-                
-            del similarity_scores, vectors
-
-        if top_scores < float(self.threshold.get_secret_value()):
-            gc.control = False
-            query_inf = None
-
+        if resp.data and len(resp.data) > 0:
+            best_row = resp.data[0]
+            query_inf = best_row["query"]
+            top_scores = round(float(best_row["similarity"]), 4)
         else:
-            gc.control = True
+            query_inf = None
+            top_scores = 0.0
 
         return GeminiPayload(
             user_query=self.user_query,
             best_prompt=query_inf,
             similarity_score=top_scores,
-            gemini_config= gc
+            gemini_config=gc
         )
 
     def fetch_records(self):
