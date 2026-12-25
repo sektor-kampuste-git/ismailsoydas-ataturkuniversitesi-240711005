@@ -205,7 +205,7 @@ themeBtn.onclick=()=>setTheme(!document.documentElement.classList.contains('ligh
 const BACKEND_URL='http://127.0.0.1:8000/recommend';
 const MODELS=[
   {id:'gemini-2.5-flash-lite',n:'2.5 Flash Lite',d:'Gemini 2.5 Flash-Lite',i:0.10,o:0.40,tier:'quick'},
-  {id:'gemini-2.5-flash',n:'2.5 Flash',d:'Gemini 2.5 Flash',i:1.50,o:7.50,tier:'default'},
+  {id:'gemini-3.5-flash-lite',n:'3.5 Flash lite',d:'Gemini 3.5 Flash-Lite',i:1.50,o:7.50,tier:'default'},
   {id:'gemini-2.5-pro',n:'2.5 Pro',d:'Gemini 2.5 Pro',i:3.00,o:15.00,tier:'complex'}];
 const LEVELS=[{v:'kucuk',n:'Küçük',d:'Kısa ve hızlı yanıt'},{v:'orta',n:'Orta',d:'Dengeli yanıt'},{v:'buyuk',n:'Büyük',d:'Kapsamlı yanıt'}];
 const sel={m:MODELS[0].id,l:'orta'};
@@ -304,7 +304,7 @@ async function askBackend(payload, signal) {
   const geminiMeta = data.usageMetadata || {};
 
   return {
-    text: String(data.text ?? ''),
+    text: String(data.answer ?? data.text ?? ''),
     usage: {
       input_tokens: usage.input_tokens ?? geminiMeta.promptTokenCount,
       output_tokens: usage.output_tokens ?? geminiMeta.candidatesTokenCount
