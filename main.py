@@ -56,7 +56,7 @@ def main(rec:QueryRequest):
         threshold_block=SecretStr(os.getenv('THRESHOLD_BLOCK')),
         ethical_threshold=SecretStr(os.getenv('THRESHOLD_VALUE_NEG')),
         sliding_window = 30,
-        chunk_size = 100
+        chunk_size = 1000
     )
 
     lang_object = Translate_Prompt(None)
@@ -74,7 +74,8 @@ def main(rec:QueryRequest):
         model_name="gemini-3.5-flash-lite",
         instructions=base_instructions.format(sys_instructions, top_lang),
         api_key=SecretStr(os.getenv('GOOGLE_API_KEY', '')),
-        temperature=0.3)
+        temperature=0.3,
+        base_url=SecretStr(os.getenv('LLM_BASE_URL','')))
     
     obj = EthicalControl(sbc=sc,model=model)
     result = obj.check_query(mc=mc,thc=tc)
@@ -102,7 +103,7 @@ def main(rec:QueryRequest):
     t4 = time.perf_counter()
 
     print(f"Çeviri: {t1-t0:.2f}s | Etik: {t2-t1:.2f}s | Retriever: {t3-t2:.2f}s | Gemini: {t4-t3:.2f}s")
-    
+
     return gemini.generate_response(payload=payload, ethic_schm=result)
 
     
