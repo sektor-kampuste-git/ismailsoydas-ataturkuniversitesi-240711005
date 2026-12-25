@@ -60,9 +60,10 @@ class GeminiConfig(BaseModel):
         description="Ana modelin davranış sınırlarını ve RAG kurallarını belirleyen sistem talimatı."
     )
 
+
     api_key : SecretStr = Field(...,min_length=1)
     temperature : float = Field(default=0.3,ge=0.0,le=2.0)
-    base_url : str = Field(...,min_length=1)
+    base_url : SecretStr = Field(...,min_length=1)
 
 class UserResponseSchema(BaseModel):
     status: Literal["safe", "warning", "blocked", "no_match"]
