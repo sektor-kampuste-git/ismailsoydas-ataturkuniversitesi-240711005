@@ -1,13 +1,14 @@
 from google import genai
 from google.genai import types
-from google.genai.errors import APIError
+from openai import OpenAI , APIError
 
 from pydantic_some_data import GeminiConfig,GeminiPayload,UserResponseSchema,EthicalSchema
 from typing import Optional
 
 class API_GEMINI(object):
     def __init__(self,gc:GeminiConfig):
-        self.client = genai.Client(api_key=gc.api_key.get_secret_value())
+        self.client = OpenAI(api_key=gc.api_key.get_secret_value(),
+                             base_url=gc.base_url.get_secret_value())
         self.temperature = gc.temperature
 
     def _build_prompt(self,payload:GeminiPayload | None):
@@ -37,16 +38,18 @@ class API_GEMINI(object):
             instructions = instructions.format(warning_inst)
 
         try:
-            response = self.client.models.generate_content(
+            response = self.client.chat.completions.create(
                 model=gc.model_name,
-                contents= prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=instructions,
-                    temperature=self.temperature
-                )
+                temperature= self.temperature,
+                messages=[
+                    {"role": "system", "content": instructions},
+                    {"role": "user", "content": prompt},
+                ]
             )
+            answer_text = response.choices[0].message.content
+            
             if response.text is None:
-                raise ValueError("Gemini API boş yanıt döndürdü.") 
+                raise ValueError("LLM API boş yanıt döndürdü.") 
 
         except APIError as err:
             raise RuntimeError(f"Gemini API hatası: {err}")
