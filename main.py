@@ -12,7 +12,7 @@ from ethical_system.ethical_control import EthicalControl
 from retrival.product_retriever import ProductRetriever
 from schemas.api_schemas import API_GEMINI
 
-load_dotenv()
+load_dotenv(".env")
 
 app =FastAPI(title="Techno Agent AI")
 
@@ -28,8 +28,6 @@ model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
 
 SYSTEM_INSTRUCTIONS = [
     "Sen teknik ürün ve donanım önerileri sunan uzman bir yapay zeka asistanısın.",
-    "Eğer Kontrol Değeri False ise kullanıcıya bu konuyla ilgilenemeyeceğini nazikçe belirt ve ürün önerme.",
-    "Eğer Kontrol Değeri True ise Referans Prompt Değerini temel alarak kullanıcı sorgusuna net, teknik ve tutarlı bir öneri sun.",
     "Kullanıcıya kendi dilinde cevap gönderilecek : User language {}"
 ]
 
@@ -48,30 +46,36 @@ def main(rec:QueryRequest):
 
     sc = SupabaseConfig(
         supabase_url=SecretStr(os.getenv('SUPABASE_URL','')),
-        supabase_key=SecretStr(os.getenv('SUPABASE_KEY',''))
+        supabase_key=SecretStr(os.getenv('SUPABASE_KEY','')),
+        table_name='Electronic_Tools_Table'
     )
 
     tc = ThresholdConfig(
         main_threshold_value=SecretStr(os.getenv('MAIN_THRESHOLD_VALUE')),
         threshold_value=SecretStr(os.getenv('THRESHOLD_VALUE_NEG')),
         threshold_block=SecretStr(os.getenv('THRESHOLD_BLOCK')),
+        ethical_threshold=SecretStr(os.getenv('THRESHOLD_VALUE_NEG')),
         sliding_window = 30,
         chunk_size = 100
     )
 
-    top_lang = Translate_Prompt(rec.query)
+    lang_object = Translate_Prompt(None)
+    top_lang,translated_prompt = lang_object.translate_query(rec.query)
 
-    mc = ModelConfig(query=rec.query,
+    mc = ModelConfig(query=translated_prompt,
                      search_size=rec.search_size,
                      query_vector=query_vector,
                      top_lang=top_lang)
-    
-    gc = GeminiConfig(model_name="gemini-2.5-flash",
-                      instructions="\n".join(SYSTEM_INSTRUCTIONS).format(top_lang),
-                      api_key=SecretStr(os.getenv('GOOGLE_API_KEY','')),
-                      temperature=0.3,
-                      control=False)
 
+    sys_instructions = "\n".join(SYSTEM_INSTRUCTIONS).format(top_lang)
+    base_instructions = GeminiConfig.model_fields["instructions"].default
+
+    gc = GeminiConfig(
+        model_name="gemini-3.5-flash-lite",
+        instructions=base_instructions.format(sys_instructions, top_lang),
+        api_key=SecretStr(os.getenv('GOOGLE_API_KEY', '')),
+        temperature=0.3)
+    
     obj = EthicalControl(sbc=sc,model=model)
     result = obj.check_query(mc=mc,thc=tc)
     gemini = API_GEMINI(gc=gc)
@@ -82,6 +86,23 @@ def main(rec:QueryRequest):
     retriever = ProductRetriever(sc=sc, mc=mc, tc=tc, search_size=rec.search_size)
     payload = retriever.compare_the_vectors(gc=gc)
 
+    import time
+    # main() içine ekle:
+    t0 = time.perf_counter()
+    top_lang, translated_prompt = lang_object.translate_query(rec.query)
+    t1 = time.perf_counter()
+
+    result = obj.check_query(mc=mc, thc=tc)
+    t2 = time.perf_counter()
+
+    payload = retriever.compare_the_vectors(gc=gc)
+    t3 = time.perf_counter()
+
+    resp = gemini.generate_response(payload=payload, ethic_schm=result)
+    t4 = time.perf_counter()
+
+    print(f"Çeviri: {t1-t0:.2f}s | Etik: {t2-t1:.2f}s | Retriever: {t3-t2:.2f}s | Gemini: {t4-t3:.2f}s")
+    
     return gemini.generate_response(payload=payload, ethic_schm=result)
 
     
