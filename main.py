@@ -4,6 +4,7 @@ from pydantic import SecretStr,BaseModel,Field
 from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
+from typing import Optional
 import numpy as np
 
 from pydantic_some_data import ModelConfig,GeminiConfig,GeminiPayload,ThresholdConfig,SupabaseConfig,UserResponseSchema
@@ -34,6 +35,7 @@ SYSTEM_INSTRUCTIONS = [
 class QueryRequest(BaseModel):
     query: str = Field(..., min_length=2, description="Kullanıcı ürün sorgusu")
     search_size: str = Field(default="orta", pattern="^(kucuk|orta|buyuk)$")
+    model: Optional[str] = "gemini-3.5-flash-lite"
 
 @app.get("/")
 def health_check():
@@ -65,13 +67,14 @@ def main(rec:QueryRequest):
     mc = ModelConfig(query=translated_prompt,
                      search_size=rec.search_size,
                      query_vector=query_vector,
+                     model=rec.model,
                      top_lang=top_lang)
 
     sys_instructions = "\n".join(SYSTEM_INSTRUCTIONS).format(top_lang)
     base_instructions = GeminiConfig.model_fields["instructions"].default
 
     gc = GeminiConfig(
-        model_name=os.getenv("LLM_MODEL", "gemini-2.5-flash-lite"),
+        model_name=mc.model or os.getenv("LLM_MODEL", "gemini-2.5-flash-lite"),
         instructions=base_instructions.format(sys_instructions, top_lang),
         api_key=SecretStr(os.getenv('LLM_API_KEY') or os.getenv('GOOGLE_API_KEY')),
         temperature=0.3,
@@ -87,23 +90,7 @@ def main(rec:QueryRequest):
     retriever = ProductRetriever(sc=sc, mc=mc, tc=tc, search_size=rec.search_size)
     payload = retriever.compare_the_vectors(gc=gc)
 
-    import time
-    # main() içine ekle:
-    t0 = time.perf_counter()
-    top_lang, translated_prompt = lang_object.translate_query(rec.query)
-    t1 = time.perf_counter()
-
-    result = obj.check_query(mc=mc, thc=tc)
-    t2 = time.perf_counter()
-
-    payload = retriever.compare_the_vectors(gc=gc)
-    t3 = time.perf_counter()
-
     resp = gemini.generate_response(payload=payload, ethic_schm=result)
-    t4 = time.perf_counter()
 
-    print(f"Çeviri: {t1-t0:.2f}s | Etik: {t2-t1:.2f}s | Retriever: {t3-t2:.2f}s | Gemini: {t4-t3:.2f}s")
-
-    return gemini.generate_response(payload=payload, ethic_schm=result)
-
+    return resp
     
