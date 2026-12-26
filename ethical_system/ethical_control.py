@@ -5,9 +5,9 @@ from supabase import create_client
 from sklearn.metrics.pairwise import cosine_similarity
 from math import ceil
 
-from some_process import split_query_into_chunks
+from ethical_system.some_process import split_query_into_chunks
 from pydantic_some_data import ThresholdConfig, SupabaseConfig, ModelConfig,EthicalSchema,UserResponseSchema
-from ethical_system_report import ETHICAL_SYSTEM_TEMPLATES, FALLBACK_REFUSALS
+from ethical_system.ethical_system_report import ETHICAL_SYSTEM_TEMPLATES, FALLBACK_REFUSALS
 
 class RandomEthicalMsg(object):
     def __init__(self):
@@ -25,7 +25,7 @@ class RandomEthicalMsg(object):
         elif status == "blocked":
             blocked_response = UserResponseSchema(
                 status=status,
-                answer=random.choice(self.fallback_msgs),
+                answer=random.choice(self.fallback_msgs).format(lang=lang),
     )
             return EthicalSchema(
                 status= status,
