@@ -227,9 +227,10 @@ themeBtn.onclick=()=>setTheme(!document.documentElement.classList.contains('ligh
    Beklenen yanıt: {text, usage:{input_tokens, output_tokens}} ya da Gemini usageMetadata {promptTokenCount, candidatesTokenCount} */
 const BACKEND_URL='http://127.0.0.1:8000/recommend';
 const MODELS=[
-  {id:'gemini-3.5-flash-lite',n:'3.5 Flash lite',d:'Gemini 3.5 Flash-Lite',i:1.50,o:7.50,tier:'default'},
-  {id:'gemini-2.5-flash-lite',n:'2.5 Flash Lite',d:'Gemini 2.5 Flash-Lite',i:0.10,o:0.40,tier:'quick'},
-  {id:'gemini-2.5-pro',n:'2.5 Pro',d:'Gemini 2.5 Pro',i:3.00,o:15.00,tier:'complex'}];
+  {id:'gemini-3.5-flash', n:'3.5 Flash', d:'Gemini 3.5 Flash', i:1.50, o:7.50, tier:'default'},
+  {id:'gemini-3.5-flash-lite', n:'3.5 Flash Lite', d:'Gemini 3.5 Flash-Lite', i:0.10, o:0.40, tier:'quick'},
+  {id:'gemini-pro-latest', n:'Pro Latest', d:'Gemini Pro Latest', i:3.00, o:15.00, tier:'complex'}];
+
 const LEVELS=[{v:'kucuk',n:'Küçük',d:'Kısa ve hızlı yanıt'},{v:'orta',n:'Orta',d:'Dengeli yanıt'},{v:'buyuk',n:'Büyük',d:'Kapsamlı yanıt'}];
 const sel={m:MODELS[0].id,l:'orta'};
 try{const v=JSON.parse(store.get('ta-sel'));if(v&&MODELS.some(m=>m.id===v.m))sel.m=v.m;if(v&&LEVELS.some(l=>l.v===v.l))sel.l=v.l}catch(e){}
