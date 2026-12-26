@@ -6,22 +6,38 @@ class SupabaseConfig(BaseModel):
     supabase_url : SecretStr = Field(..., min_length=1)
     supabase_key : SecretStr = Field(..., min_length=1)
     table_name : str = Field(...,min_length=1)
+    @field_validator("supabase_url", mode="before") #mode=before değeri türüne göre eşleştirmeyi sağlar
+    @classmethod
+    def get_supa_url(cls, v):
+        if isinstance(v, SecretStr):
+            v = v.get_secret_value()
 
+        v = str(v).strip()
+        if len(v) < 1 or not v.startswith("https://"):
+            raise ValueError("Supabase URL 'https://' ile başlamalıdır.")
+        
+        return v
+    
 class ModelConfig(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True) #np.ndarray gibi dışarıdan gelebilecek veri tiplerini okumasına izin veririz
 
     query : str = Field(..., min_length=2,max_length=500)
     search_size : Literal["kucuk", "orta", "buyuk"] = "orta"
-    model: Literal[
-        "gemini-3.5-flash-lite",
-        "gemini-2.5-flash-lite",
-        "gemini-2.5-pro"
-    ] = "gemini-3.5-flash-lite"
+    model: str
 
     query_vector : Optional[np.ndarray] = None
     top_lang : str = Field(...,min_length=1)
     history : list[dict[str,str]] = Field(default_factory=list) #Degistirilebilir degerler icin kullaniriz (Ornegin list,dict ve set gibi)
 
+    @field_validator('query')
+    @classmethod
+    def check_response(cls,v:str):
+        v = v.strip()
+        if  not (2 <= len(v) <= 500):
+            raise ValueError("Sorgu en az 2 en fazla 500 karakter olmalıdır.")
+
+        return v
+            
 class ThresholdConfig(BaseModel):
     main_threshold_value : SecretStr = Field(...,min_length=1)
     threshold_value : SecretStr = Field(..., min_length=1)
@@ -77,6 +93,7 @@ class EthicalSchema(BaseModel):
 
 class GeminiPayload(BaseModel):
     user_query: str = Field(..., min_length=1,max_length=500, description="Kullanıcının girdiği ham sorgu")
+    products_context: Optional[str] = None
     best_prompt: str | None = Field(
         default=None,
         description="Vektör aramasından seçilen en yüksek skorlu referans prompt değeri"
