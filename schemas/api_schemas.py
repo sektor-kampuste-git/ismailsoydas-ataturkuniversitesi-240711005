@@ -20,15 +20,18 @@ class API_GEMINI(object):
         self.temperature = gc.temperature
 
     def _build_prompt(self,payload:GeminiPayload | None):
-        return (
-
+        base = (
             f"Kullanıcı Sorgusu: {payload.user_query}\n"
             f"Referans Prompt Değeri: {payload.best_prompt}"
-            )
+        )
+        if payload.products_context:
+            base += f"\n\nUygun Ürünler:\n{payload.products_context}"
+            
+        return base
         
     def generate_response(self,payload:Optional[GeminiPayload]=None
                           ,ethic_schm:Optional[EthicalSchema] = None):
-        
+
         prompt = None
         if ethic_schm and ethic_schm.status == 'blocked' and ethic_schm.response:
             return ethic_schm.response
@@ -74,7 +77,10 @@ class API_GEMINI(object):
                     {"role": "user", "content": prompt},
                 ],
             )
-
+            answer_text = response.choices[0].message.content
+            if not answer_text:
+                raise ValueError("Fallback LLM API boş yanıt döndürdü.")         
+               
         except APIError as err:
             raise RuntimeError(f"Gemini API hatası: {err}")
 
