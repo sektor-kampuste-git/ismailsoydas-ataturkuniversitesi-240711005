@@ -74,7 +74,7 @@ def main(rec:QueryRequest):
     base_instructions = GeminiConfig.model_fields["instructions"].default
 
     gc = GeminiConfig(
-        model_name=mc.model or os.getenv("LLM_MODEL", "gemini-2.5-flash-lite"),
+        model_name=mc.model or os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"),
         instructions=base_instructions.format(sys_instructions, top_lang),
         api_key=SecretStr(os.getenv('LLM_API_KEY') or os.getenv('GOOGLE_API_KEY')),
         temperature=0.3,
