@@ -14,3 +14,4 @@ pydantic
 deep-translator
 langdetect
 tqdm
+gradio
