@@ -6,11 +6,11 @@ supabase
 scikit-learn
 fastapi
 uvicorn
+gunicorn
 python-dotenv
 google-genai
-tqdm
-datasets
-gunicorn
+openai
+pydantic
 deep-translator
 langdetect
-google-genai 
+tqdm
