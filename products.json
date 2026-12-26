@@ -1,0 +1,17 @@
+[
+  {"id": "P001", "ad": "Lenovo IdeaPad Slim 3 i5-12450H", "kategori": "Laptop", "fiyat": 18999, "ozellikler": "16GB RAM, 512GB SSD, 15.6 FHD ekran, ofis ve öğrenci kullanımı, hafif kasa"},
+  {"id": "P002", "ad": "ASUS Vivobook 15 Ryzen 5 7520U", "kategori": "Laptop", "fiyat": 16499, "ozellikler": "8GB RAM, 512GB SSD, 15.6 FHD, uzun pil ömrü, günlük kullanım"},
+  {"id": "P003", "ad": "HP Victus 16 RTX 4050", "kategori": "Laptop", "fiyat": 34999, "ozellikler": "i5-13500H, 16GB RAM, 512GB SSD, 144Hz ekran, oyun ve yapay zeka geliştirme"},
+  {"id": "P004", "ad": "Apple MacBook Air M2 13.6", "kategori": "Laptop", "fiyat": 38500, "ozellikler": "8GB birleşik bellek, 256GB SSD, fansız sessiz tasarım, 18 saat pil ömrü"},
+  {"id": "P005", "ad": "Monster Abra A5 V20.4", "kategori": "Laptop", "fiyat": 32499, "ozellikler": "i5-12450H, RTX 4050 6GB, 16GB RAM, 500GB SSD, 144Hz FHD ekran"},
+  {"id": "P006", "ad": "Samsung Galaxy S24 FE 128GB", "kategori": "Telefon", "fiyat": 24999, "ozellikler": "6.7 inç AMOLED 120Hz, Exynos 2400e, 50MP kamera, IP68 suya dayanıklı"},
+  {"id": "P007", "ad": "Xiaomi Redmi Note 13 Pro 256GB", "kategori": "Telefon", "fiyat": 14999, "ozellikler": "8GB RAM, 200MP kamera, 67W hızlı şarj, 120Hz AMOLED ekran"},
+  {"id": "P008", "ad": "iPhone 13 128GB", "kategori": "Telefon", "fiyat": 34999, "ozellikler": "6.1 inç Super Retina XDR, A15 Bionic işlemci, çift 12MP kamera"},
+  {"id": "P009", "ad": "Sony WH-CH720N", "kategori": "Kulaklık", "fiyat": 3799, "ozellikler": "Aktif gürültü engelleme (ANC), Bluetooth 5.2, 35 saat pil ömrü, hafif kulak üstü"},
+  {"id": "P010", "ad": "Anker Soundcore Q30", "kategori": "Kulaklık", "fiyat": 2499, "ozellikler": "Hibrit ANC, 40 saat pil ömrü, çift cihaz desteği, fiyat performans"},
+  {"id": "P011", "ad": "Apple AirPods 4", "kategori": "Kulaklık", "fiyat": 6799, "ozellikler": "H2 çip, uzamsal ses, USB-C şarj kutusu, ter ve suya dayanıklı"},
+  {"id": "P012", "ad": "JBL Tune 520BT", "kategori": "Kulaklık", "fiyat": 1599, "ozellikler": "57 saat pil ömrü, Bluetooth 5.3, hızlı şarj, katlanabilir tasarım"},
+  {"id": "P013", "ad": "Samsung Odyssey G3 24 inç", "kategori": "Monitör", "fiyat": 4299, "ozellikler": "165Hz yenileme hızı, 1ms tepki süresi, VA panel, pivot ayak, FHD"},
+  {"id": "P014", "ad": "LG UltraGear 24GN60R-B 23.8 inç", "kategori": "Monitör", "fiyat": 4799, "ozellikler": "144Hz, 1ms GtG, IPS panel, HDR10, AMD FreeSync Premium"},
+  {"id": "P015", "ad": "Logitech MX Master 3S", "kategori": "Aksesuar", "fiyat": 3999, "ozellikler": "8000 DPI sensör, sessiz tıklama, Bluetooth ve Logi Bolt, ergonomik yazılım geliştirici faresi"}
+]
