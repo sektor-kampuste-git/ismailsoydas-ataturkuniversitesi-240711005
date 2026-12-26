@@ -1,17 +1,3502 @@
 [
-  {"id": "P001", "ad": "Lenovo IdeaPad Slim 3 i5-12450H", "kategori": "Laptop", "fiyat": 18999, "ozellikler": "16GB RAM, 512GB SSD, 15.6 FHD ekran, ofis ve öğrenci kullanımı, hafif kasa"},
-  {"id": "P002", "ad": "ASUS Vivobook 15 Ryzen 5 7520U", "kategori": "Laptop", "fiyat": 16499, "ozellikler": "8GB RAM, 512GB SSD, 15.6 FHD, uzun pil ömrü, günlük kullanım"},
-  {"id": "P003", "ad": "HP Victus 16 RTX 4050", "kategori": "Laptop", "fiyat": 34999, "ozellikler": "i5-13500H, 16GB RAM, 512GB SSD, 144Hz ekran, oyun ve yapay zeka geliştirme"},
-  {"id": "P004", "ad": "Apple MacBook Air M2 13.6", "kategori": "Laptop", "fiyat": 38500, "ozellikler": "8GB birleşik bellek, 256GB SSD, fansız sessiz tasarım, 18 saat pil ömrü"},
-  {"id": "P005", "ad": "Monster Abra A5 V20.4", "kategori": "Laptop", "fiyat": 32499, "ozellikler": "i5-12450H, RTX 4050 6GB, 16GB RAM, 500GB SSD, 144Hz FHD ekran"},
-  {"id": "P006", "ad": "Samsung Galaxy S24 FE 128GB", "kategori": "Telefon", "fiyat": 24999, "ozellikler": "6.7 inç AMOLED 120Hz, Exynos 2400e, 50MP kamera, IP68 suya dayanıklı"},
-  {"id": "P007", "ad": "Xiaomi Redmi Note 13 Pro 256GB", "kategori": "Telefon", "fiyat": 14999, "ozellikler": "8GB RAM, 200MP kamera, 67W hızlı şarj, 120Hz AMOLED ekran"},
-  {"id": "P008", "ad": "iPhone 13 128GB", "kategori": "Telefon", "fiyat": 34999, "ozellikler": "6.1 inç Super Retina XDR, A15 Bionic işlemci, çift 12MP kamera"},
-  {"id": "P009", "ad": "Sony WH-CH720N", "kategori": "Kulaklık", "fiyat": 3799, "ozellikler": "Aktif gürültü engelleme (ANC), Bluetooth 5.2, 35 saat pil ömrü, hafif kulak üstü"},
-  {"id": "P010", "ad": "Anker Soundcore Q30", "kategori": "Kulaklık", "fiyat": 2499, "ozellikler": "Hibrit ANC, 40 saat pil ömrü, çift cihaz desteği, fiyat performans"},
-  {"id": "P011", "ad": "Apple AirPods 4", "kategori": "Kulaklık", "fiyat": 6799, "ozellikler": "H2 çip, uzamsal ses, USB-C şarj kutusu, ter ve suya dayanıklı"},
-  {"id": "P012", "ad": "JBL Tune 520BT", "kategori": "Kulaklık", "fiyat": 1599, "ozellikler": "57 saat pil ömrü, Bluetooth 5.3, hızlı şarj, katlanabilir tasarım"},
-  {"id": "P013", "ad": "Samsung Odyssey G3 24 inç", "kategori": "Monitör", "fiyat": 4299, "ozellikler": "165Hz yenileme hızı, 1ms tepki süresi, VA panel, pivot ayak, FHD"},
-  {"id": "P014", "ad": "LG UltraGear 24GN60R-B 23.8 inç", "kategori": "Monitör", "fiyat": 4799, "ozellikler": "144Hz, 1ms GtG, IPS panel, HDR10, AMD FreeSync Premium"},
-  {"id": "P015", "ad": "Logitech MX Master 3S", "kategori": "Aksesuar", "fiyat": 3999, "ozellikler": "8000 DPI sensör, sessiz tıklama, Bluetooth ve Logi Bolt, ergonomik yazılım geliştirici faresi"}
+  {
+    "id": "P001",
+    "ad": "HP Omen 16 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 55599,
+    "ozellikler": "i5-12450H, RTX 4060 8GB, 32GB RAM, 1024GB SSD, 144Hz FHD ekran, rekabetçi oyun"
+  },
+  {
+    "id": "P002",
+    "ad": "TCL 40 SE 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 7999,
+    "ozellikler": "6.7 inç AMOLED 120Hz, 8GB RAM, 64MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P003",
+    "ad": "Acer Aspire 5 Core Ultra 5 125H",
+    "kategori": "Laptop",
+    "fiyat": 24599,
+    "ozellikler": "Core Ultra 5 125H, 16GB RAM, 512GB SSD, 15.6 FHD ekran, günlük kullanım"
+  },
+  {
+    "id": "P004",
+    "ad": "Realme GT 6 128GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 23099,
+    "ozellikler": "6.7 inç OLED 144Hz, 8GB RAM, 50MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P005",
+    "ad": "Samsung Galaxy Watch FE 40mm Gece Yarısı Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 5599,
+    "ozellikler": "AMOLED ekran, uyku koçu, vücut kompozisyonu analizi, Bluetooth"
+  },
+  {
+    "id": "P006",
+    "ad": "Apple AirPods Pro 2 Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 9599,
+    "ozellikler": "Aktif gürültü engelleme, şeffaf mod, MagSafe kutu, kişiselleştirilmiş uzamsal ses"
+  },
+  {
+    "id": "P007",
+    "ad": "Logitech MX Keys S Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 4399,
+    "ozellikler": "Arkadan aydınlatmalı akıllı tuşlar, çoklu cihaz, USB-C şarj, sessiz yazım"
+  },
+  {
+    "id": "P008",
+    "ad": "JBL Tune 770NC Siyah",
+    "kategori": "Kulaklık",
+    "fiyat": 2899,
+    "ozellikler": "Uyarlanabilir ANC, 70 saat pil ömrü, JBL Pure Bass, çoklu bağlantı"
+  },
+  {
+    "id": "P009",
+    "ad": "Apple iPad 10. Nesil 64GB Wi-Fi Mavi",
+    "kategori": "Tablet",
+    "fiyat": 18699,
+    "ozellikler": "10.9 inç Liquid Retina, A14 Bionic, USB-C, Apple Pencil desteği"
+  },
+  {
+    "id": "P010",
+    "ad": "Sony WH-CH720N Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 3499,
+    "ozellikler": "Aktif gürültü engelleme (ANC), Bluetooth 5.2, 35 saat pil ömrü, hafif kulak üstü"
+  },
+  {
+    "id": "P011",
+    "ad": "Bose QuietComfort Ultra Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 15299,
+    "ozellikler": "Birinci sınıf ANC, Immersive Audio, 24 saat pil, premium konfor"
+  },
+  {
+    "id": "P012",
+    "ad": "Apple iPad Pro M4 256GB LTE Mavi",
+    "kategori": "Tablet",
+    "fiyat": 59899,
+    "ozellikler": "11 inç Ultra Retina XDR OLED, M4 çip, Face ID, ultra ince tasarım"
+  },
+  {
+    "id": "P013",
+    "ad": "Apple iPhone 15 Pro 128GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 61799,
+    "ozellikler": "6.7 inç Super Retina XDR, A15 Bionic işlemci, üçlü 48MP kamera sistemi, MagSafe şarj"
+  },
+  {
+    "id": "P014",
+    "ad": "Xiaomi Poco X6 Pro 512GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 27699,
+    "ozellikler": "6.6 inç Dynamic AMOLED 2X, 12GB RAM, 64MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P015",
+    "ad": "Xiaomi Redmi Watch 4 Titanyum Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 2199,
+    "ozellikler": "1.97 inç AMOLED, Bluetooth arama, GNSS, 20 gün pil ömrü"
+  },
+  {
+    "id": "P016",
+    "ad": "Samsung T7 Taşınabilir SSD 1TB Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 4119,
+    "ozellikler": "1050 MB/s okuma, USB 3.2 Gen2, alüminyum kasa, şifre koruması"
+  },
+  {
+    "id": "P017",
+    "ad": "TCL 50 5G 256GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 10699,
+    "ozellikler": "6.8 inç AMOLED 120Hz, 6GB RAM, 50MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P018",
+    "ad": "SteelSeries Apex 3 TKL Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 2389,
+    "ozellikler": "IP32 suya dayanıklı, sessiz whisper switch, RGB, TKL tasarım"
+  },
+  {
+    "id": "P019",
+    "ad": "ASUS Zenbook 14 OLED Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 21799,
+    "ozellikler": "Core Ultra 7 155H, 8GB RAM, 512GB SSD, 15.6 FHD IPS ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P020",
+    "ad": "Garmin Venu Sq 2 Gece Yarısı Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 8499,
+    "ozellikler": "AMOLED, Body Battery, uyku skoru, 11 gün pil ömrü"
+  },
+  {
+    "id": "P021",
+    "ad": "Apple iPhone 15 256GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 50599,
+    "ozellikler": "6.3 inç Super Retina XDR, A15 Bionic işlemci, çift 12MP kamera, USB-C bağlantı"
+  },
+  {
+    "id": "P022",
+    "ad": "Honor 200 Lite 64GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 7699,
+    "ozellikler": "6.5 inç IPS LCD 90Hz, 8GB RAM, 64MP kamera, NFC desteği"
+  },
+  {
+    "id": "P023",
+    "ad": "TCL 50 5G 64GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 4599,
+    "ozellikler": "6.6 inç OLED 144Hz, 6GB RAM, 200MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P024",
+    "ad": "Xiaomi Mi 2K Gaming 27 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 5899,
+    "ozellikler": "165Hz yenileme hızı, 0.5ms tepki süresi, VA panel, FHD, AMD FreeSync Premium, oyun için ideal"
+  },
+  {
+    "id": "P025",
+    "ad": "Dell G15 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 44799,
+    "ozellikler": "i5-13420H, RTX 4050 6GB, 32GB RAM, 1024GB SSD, 144Hz FHD ekran, gelişmiş soğutma sistemi"
+  },
+  {
+    "id": "P026",
+    "ad": "ASUS TUF Gaming F15 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 40899,
+    "ozellikler": "i7-13700H, RTX 4050 6GB, 16GB RAM, 512GB SSD, 165Hz FHD ekran, rekabetçi oyun"
+  },
+  {
+    "id": "P027",
+    "ad": "Samsung Galaxy Tab S10+ 256GB Wi-Fi + Cellular Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 35399,
+    "ozellikler": "12.4 inç Dynamic AMOLED 2X, S Pen dahil, Galaxy AI, IP68"
+  },
+  {
+    "id": "P028",
+    "ad": "Samsung Galaxy A15 64GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 3699,
+    "ozellikler": "6.7 inç AMOLED 120Hz, 6GB RAM, 50MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P029",
+    "ad": "JBL Tune 770NC Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 3099,
+    "ozellikler": "Uyarlanabilir ANC, 70 saat pil ömrü, JBL Pure Bass, çoklu bağlantı"
+  },
+  {
+    "id": "P030",
+    "ad": "Apple MacBook Air M3 13.6 16GB/1024GB",
+    "kategori": "Laptop",
+    "fiyat": 75999,
+    "ozellikler": "16GB birleşik bellek, 1024GB SSD, fansız sessiz tasarım, 22 saat pil ömrü"
+  },
+  {
+    "id": "P031",
+    "ad": "Apple AirPods Pro 2 Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 10099,
+    "ozellikler": "Aktif gürültü engelleme, şeffaf mod, MagSafe kutu, kişiselleştirilmiş uzamsal ses"
+  },
+  {
+    "id": "P032",
+    "ad": "MSI Cyborg 15 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 46299,
+    "ozellikler": "i7-13700H, RTX 4060 8GB, 16GB RAM, 1024GB SSD, 240Hz FHD ekran, gelişmiş soğutma sistemi"
+  },
+  {
+    "id": "P033",
+    "ad": "AOC C27G2ZE 31.5 inç",
+    "kategori": "Monitör",
+    "fiyat": 11699,
+    "ozellikler": "144Hz yenileme hızı, 1ms tepki süresi, Fast IPS panel, QHD, USB-C 65W, oyun için ideal"
+  },
+  {
+    "id": "P034",
+    "ad": "Xiaomi 20000mAh Powerbank Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 839,
+    "ozellikler": "22.5W hızlı şarj, çift USB çıkış, USB-C giriş, kompakt tasarım"
+  },
+  {
+    "id": "P035",
+    "ad": "Lenovo LOQ 15 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 52799,
+    "ozellikler": "Ryzen 5 7520U, RTX 4060 8GB, 32GB RAM, 256GB SSD, 165Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P036",
+    "ad": "ASUS ROG Strix G16 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 44199,
+    "ozellikler": "Ryzen 5 7520U, RTX 4060 8GB, 16GB RAM, 512GB SSD, 144Hz FHD ekran, rekabetçi oyun"
+  },
+  {
+    "id": "P037",
+    "ad": "AOC 24G4X 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 8199,
+    "ozellikler": "75Hz yenileme hızı, 4ms tepki süresi, VA panel, QHD, HDR10, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P038",
+    "ad": "Google Pixel 9 512GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 49299,
+    "ozellikler": "6.7 inç AMOLED 120Hz, 6GB RAM, 64MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P039",
+    "ad": "Logitech MX Keys S Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 4199,
+    "ozellikler": "Arkadan aydınlatmalı akıllı tuşlar, çoklu cihaz, USB-C şarj, sessiz yazım"
+  },
+  {
+    "id": "P040",
+    "ad": "Xiaomi Mi 2K Gaming 27 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 3899,
+    "ozellikler": "100Hz yenileme hızı, 1ms GtG tepki süresi, Fast IPS panel, FHD, USB-C 65W, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P041",
+    "ad": "Dell G2724D 34 inç",
+    "kategori": "Monitör",
+    "fiyat": 18399,
+    "ozellikler": "165Hz yenileme hızı, 1ms GtG tepki süresi, VA panel, UWQHD, göz koruma teknolojisi, oyun için ideal"
+  },
+  {
+    "id": "P042",
+    "ad": "HyperX QuadCast S Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 4719,
+    "ozellikler": "USB kondenser mikrofon, RGB, 4 kutup deseni, titreşim önleyici"
+  },
+  {
+    "id": "P043",
+    "ad": "Apple AirPods Pro 2 Siyah",
+    "kategori": "Kulaklık",
+    "fiyat": 10099,
+    "ozellikler": "Aktif gürültü engelleme, şeffaf mod, MagSafe kutu, kişiselleştirilmiş uzamsal ses"
+  },
+  {
+    "id": "P044",
+    "ad": "Honor 200 Lite 128GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 11799,
+    "ozellikler": "6.8 inç AMOLED 120Hz, 8GB RAM, 108MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P045",
+    "ad": "Apple MacBook Pro M4 14 8GB/1024GB",
+    "kategori": "Laptop",
+    "fiyat": 67999,
+    "ozellikler": "8GB birleşik bellek, 1024GB SSD, Liquid Retina XDR ekran, 18 saat pil ömrü"
+  },
+  {
+    "id": "P046",
+    "ad": "Apple iPhone 16 128GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 54599,
+    "ozellikler": "6.7 inç Super Retina XDR, A15 Bionic işlemci, üçlü 48MP kamera sistemi, USB-C bağlantı"
+  },
+  {
+    "id": "P047",
+    "ad": "Laptop Soğutucu Stand 6 Fanlı Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 759,
+    "ozellikler": "6 sessiz fan, ayarlanabilir yükseklik, LED aydınlatma, 17 inçe kadar"
+  },
+  {
+    "id": "P048",
+    "ad": "Google Pixel 9 512GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 53699,
+    "ozellikler": "6.6 inç AMOLED 120Hz, 8GB RAM, 50MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P049",
+    "ad": "Apple MacBook Air M3 15 16GB/512GB",
+    "kategori": "Laptop",
+    "fiyat": 38999,
+    "ozellikler": "16GB birleşik bellek, 512GB SSD, Liquid Retina XDR ekran, 15 saat pil ömrü"
+  },
+  {
+    "id": "P050",
+    "ad": "Razer Kiyo X Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 2259,
+    "ozellikler": "1080p 30fps / 720p 60fps, otomatik odak, yayıncılar için ideal"
+  },
+  {
+    "id": "P051",
+    "ad": "LG UltraGear 24GN60R 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 14599,
+    "ozellikler": "144Hz yenileme hızı, 4ms tepki süresi, IPS panel, 4K UHD, HDR10, oyun için ideal"
+  },
+  {
+    "id": "P052",
+    "ad": "Dell G15 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 50699,
+    "ozellikler": "Ryzen 5 7535HS, RTX 4060 8GB, 32GB RAM, 512GB SSD, 165Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P053",
+    "ad": "BenQ GW2490 34 inç",
+    "kategori": "Monitör",
+    "fiyat": 18699,
+    "ozellikler": "180Hz yenileme hızı, 1ms tepki süresi, IPS panel, UWQHD, göz koruma teknolojisi, oyun için ideal"
+  },
+  {
+    "id": "P054",
+    "ad": "Honor Magic6 Lite 256GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 20199,
+    "ozellikler": "6.7 inç IPS LCD 90Hz, 12GB RAM, 108MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P055",
+    "ad": "Xiaomi Xiaomi 14T 128GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 27199,
+    "ozellikler": "6.7 inç IPS LCD 90Hz, 6GB RAM, 108MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P056",
+    "ad": "Apple Watch Series 10 46mm Siyah Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 19299,
+    "ozellikler": "Geniş açılı OLED, uyku apnesi bildirimi, EKG, hızlı şarj"
+  },
+  {
+    "id": "P057",
+    "ad": "Apple AirPods Pro 2 Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 9099,
+    "ozellikler": "Aktif gürültü engelleme, şeffaf mod, MagSafe kutu, kişiselleştirilmiş uzamsal ses"
+  },
+  {
+    "id": "P058",
+    "ad": "Apple AirPods 4 Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 6599,
+    "ozellikler": "H2 çip, uzamsal ses, USB-C şarj kutusu, ter ve suya dayanıklı"
+  },
+  {
+    "id": "P059",
+    "ad": "Xiaomi Pad 6 128GB Wi-Fi + Cellular Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 10199,
+    "ozellikler": "11 inç 144Hz 2.8K ekran, Snapdragon 870, 8840mAh, dörtlü hoparlör"
+  },
+  {
+    "id": "P060",
+    "ad": "Dell P2425H 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 3099,
+    "ozellikler": "75Hz yenileme hızı, 1ms GtG tepki süresi, IPS panel, FHD, HDR10, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P061",
+    "ad": "Huawei MatePad 11.5 128GB Wi-Fi + Cellular Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 10699,
+    "ozellikler": "11.5 inç 120Hz, Snapdragon 7 Gen 1, 7700mAh, PaperMatte opsiyon"
+  },
+  {
+    "id": "P062",
+    "ad": "JBL Tune 770NC Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 3399,
+    "ozellikler": "Uyarlanabilir ANC, 70 saat pil ömrü, JBL Pure Bass, çoklu bağlantı"
+  },
+  {
+    "id": "P063",
+    "ad": "MSI MAG G244F 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 8599,
+    "ozellikler": "75Hz yenileme hızı, 0.5ms tepki süresi, IPS panel, QHD, dahili hoparlör, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P064",
+    "ad": "HyperX Cloud II Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 3799,
+    "ozellikler": "Oyuncu kulaklığı, sanal 7.1 surround, çıkarılabilir mikrofon, bellek köpüğü"
+  },
+  {
+    "id": "P065",
+    "ad": "Apple iPad Pro M4 256GB Wi-Fi Mavi",
+    "kategori": "Tablet",
+    "fiyat": 55399,
+    "ozellikler": "11 inç Ultra Retina XDR OLED, M4 çip, Face ID, ultra ince tasarım"
+  },
+  {
+    "id": "P066",
+    "ad": "Huawei Watch Fit 3 Pembe Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 3999,
+    "ozellikler": "1.82 inç AMOLED, 10 gün pil, 100+ antrenman modu, ultra ince"
+  },
+  {
+    "id": "P067",
+    "ad": "Dell Vostro 3520 i7-13700H",
+    "kategori": "Laptop",
+    "fiyat": 22099,
+    "ozellikler": "i7-13700H, 16GB RAM, 256GB SSD, 14 inç FHD ekran, günlük kullanım"
+  },
+  {
+    "id": "P068",
+    "ad": "JBL Tune 770NC Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 3199,
+    "ozellikler": "Uyarlanabilir ANC, 70 saat pil ömrü, JBL Pure Bass, çoklu bağlantı"
+  },
+  {
+    "id": "P069",
+    "ad": "Apple MacBook Pro M4 14 16GB/512GB",
+    "kategori": "Laptop",
+    "fiyat": 49999,
+    "ozellikler": "16GB birleşik bellek, 512GB SSD, fansız sessiz tasarım, 15 saat pil ömrü"
+  },
+  {
+    "id": "P070",
+    "ad": "Xiaomi Redmi Buds 5 Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 1299,
+    "ozellikler": "46dB ANC, 40 saat toplam pil, Bluetooth 5.3, düşük gecikme"
+  },
+  {
+    "id": "P071",
+    "ad": "Honor X8b 128GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 9399,
+    "ozellikler": "6.7 inç AMOLED 120Hz, 8GB RAM, 64MP kamera, NFC desteği"
+  },
+  {
+    "id": "P072",
+    "ad": "Casper Nirvana C650 i5-13420H",
+    "kategori": "Laptop",
+    "fiyat": 24599,
+    "ozellikler": "i5-13420H, 16GB RAM, 512GB SSD, 14 inç FHD ekran, uzun pil ömrü"
+  },
+  {
+    "id": "P073",
+    "ad": "Marshall Major IV Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 4699,
+    "ozellikler": "80+ saat pil ömrü, kablosuz şarj, katlanabilir, ikonik tasarım"
+  },
+  {
+    "id": "P074",
+    "ad": "Apple iPhone 14 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 41799,
+    "ozellikler": "6.1 inç Super Retina XDR, A17 Pro işlemci, çift 12MP kamera, MagSafe şarj"
+  },
+  {
+    "id": "P075",
+    "ad": "Xiaomi Pad 6 128GB Wi-Fi + Cellular Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 10399,
+    "ozellikler": "11 inç 144Hz 2.8K ekran, Snapdragon 870, 8840mAh, dörtlü hoparlör"
+  },
+  {
+    "id": "P076",
+    "ad": "Anker 737 PowerCore 24K Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 4089,
+    "ozellikler": "24000mAh, 140W çıkış, akıllı ekran, laptop şarj desteği"
+  },
+  {
+    "id": "P077",
+    "ad": "Apple MacBook Air M3 13.6 16GB/256GB",
+    "kategori": "Laptop",
+    "fiyat": 60999,
+    "ozellikler": "16GB birleşik bellek, 256GB SSD, Liquid Retina ekran, 22 saat pil ömrü"
+  },
+  {
+    "id": "P078",
+    "ad": "Logitech MX Keys S Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 5229,
+    "ozellikler": "Arkadan aydınlatmalı akıllı tuşlar, çoklu cihaz, USB-C şarj, sessiz yazım"
+  },
+  {
+    "id": "P079",
+    "ad": "Razer Kiyo X Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 2039,
+    "ozellikler": "1080p 30fps / 720p 60fps, otomatik odak, yayıncılar için ideal"
+  },
+  {
+    "id": "P080",
+    "ad": "Samsung Galaxy Tab S9 FE 128GB Wi-Fi Mor",
+    "kategori": "Tablet",
+    "fiyat": 13899,
+    "ozellikler": "10.9 inç ekran, S Pen dahil, IP68, 8000mAh batarya"
+  },
+  {
+    "id": "P081",
+    "ad": "Xiaomi Smart Band 9 Gümüş Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 1299,
+    "ozellikler": "1.62 inç AMOLED, 21 gün pil, 150+ spor modu, kalp atış takibi"
+  },
+  {
+    "id": "P082",
+    "ad": "Dell XPS 13 i7-13620H",
+    "kategori": "Laptop",
+    "fiyat": 25599,
+    "ozellikler": "i7-13620H, 16GB RAM, 512GB SSD, 15.6 FHD ekran, iş ve güvenlik özellikleri"
+  },
+  {
+    "id": "P083",
+    "ad": "Samsung Galaxy Buds FE Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 2999,
+    "ozellikler": "ANC, kulak içi ergonomik tasarım, 21 saat pil, Galaxy entegrasyonu"
+  },
+  {
+    "id": "P084",
+    "ad": "Apple iPad 10. Nesil 64GB Wi-Fi + Cellular Mavi",
+    "kategori": "Tablet",
+    "fiyat": 16599,
+    "ozellikler": "10.9 inç Liquid Retina, A14 Bionic, USB-C, Apple Pencil desteği"
+  },
+  {
+    "id": "P085",
+    "ad": "ASUS Vivobook 15 Ryzen 5 7520U",
+    "kategori": "Laptop",
+    "fiyat": 32099,
+    "ozellikler": "Ryzen 5 7520U, 32GB RAM, 512GB SSD, 15.6 FHD ekran, hafif kasa"
+  },
+  {
+    "id": "P086",
+    "ad": "Google Pixel 8a 512GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 41699,
+    "ozellikler": "6.7 inç IPS LCD 90Hz, 8GB RAM, 50MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P087",
+    "ad": "Razer Kiyo X Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 2189,
+    "ozellikler": "1080p 30fps / 720p 60fps, otomatik odak, yayıncılar için ideal"
+  },
+  {
+    "id": "P088",
+    "ad": "Honor Magic6 Lite 512GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 29899,
+    "ozellikler": "6.6 inç OLED 144Hz, 8GB RAM, 200MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P089",
+    "ad": "TCL 50 5G 128GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 8499,
+    "ozellikler": "6.5 inç IPS LCD 90Hz, 8GB RAM, 108MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P090",
+    "ad": "Google Pixel 8a 256GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 30699,
+    "ozellikler": "6.6 inç AMOLED 120Hz, 8GB RAM, 108MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P091",
+    "ad": "Acer Swift Go 14 Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 27499,
+    "ozellikler": "Core Ultra 7 155H, 16GB RAM, 512GB SSD, 15.6 FHD ekran, hafif kasa"
+  },
+  {
+    "id": "P092",
+    "ad": "Xiaomi Xiaomi 14T Pro 128GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 35199,
+    "ozellikler": "6.5 inç OLED 144Hz, 6GB RAM, 64MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P093",
+    "ad": "Apple iPhone 16 256GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 58099,
+    "ozellikler": "6.3 inç Super Retina XDR, A15 Bionic işlemci, üçlü 48MP kamera sistemi, Dynamic Island"
+  },
+  {
+    "id": "P094",
+    "ad": "Dell Vostro 3520 i5-13420H",
+    "kategori": "Laptop",
+    "fiyat": 34399,
+    "ozellikler": "i5-13420H, 32GB RAM, 1024GB SSD, 15.6 FHD IPS ekran, uzun pil ömrü"
+  },
+  {
+    "id": "P095",
+    "ad": "Dell Latitude 5440 i7-13700H",
+    "kategori": "Laptop",
+    "fiyat": 22799,
+    "ozellikler": "i7-13700H, 16GB RAM, 256GB SSD, 14 inç FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P096",
+    "ad": "Dell Inspiron 15 Core Ultra 5 125H",
+    "kategori": "Laptop",
+    "fiyat": 21799,
+    "ozellikler": "Core Ultra 5 125H, 16GB RAM, 256GB SSD, 15.6 FHD ekran, iş ve güvenlik özellikleri"
+  },
+  {
+    "id": "P097",
+    "ad": "Keychron K2 Pro Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 4649,
+    "ozellikler": "Hot-swap mekanik klavye, QMK/VIA, Bluetooth ve kablolu, Mac/Windows uyumlu"
+  },
+  {
+    "id": "P098",
+    "ad": "Xiaomi Poco X6 Pro 512GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 28899,
+    "ozellikler": "6.5 inç Dynamic AMOLED 2X, 12GB RAM, 64MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P099",
+    "ad": "JBL Tune 520BT Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 1599,
+    "ozellikler": "57 saat pil ömrü, Bluetooth 5.3, hızlı şarj, katlanabilir tasarım"
+  },
+  {
+    "id": "P100",
+    "ad": "Logitech MX Master 3S Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 4189,
+    "ozellikler": "8000 DPI sensör, sessiz tıklama, Bluetooth ve Logi Bolt, ergonomik yazılım geliştirici faresi"
+  },
+  {
+    "id": "P101",
+    "ad": "MSI MAG 274UPF 34 inç",
+    "kategori": "Monitör",
+    "fiyat": 17399,
+    "ozellikler": "100Hz yenileme hızı, 0.5ms tepki süresi, IPS panel, UWQHD, pivot ayak, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P102",
+    "ad": "Huawei MatePad 11.5 128GB Wi-Fi Mavi",
+    "kategori": "Tablet",
+    "fiyat": 9399,
+    "ozellikler": "11.5 inç 120Hz, Snapdragon 7 Gen 1, 7700mAh, PaperMatte opsiyon"
+  },
+  {
+    "id": "P103",
+    "ad": "Monster Abra A5 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 45799,
+    "ozellikler": "Core Ultra 7 155H, RTX 4060 8GB, 16GB RAM, 256GB SSD, 165Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P104",
+    "ad": "Xiaomi Redmi 13C 64GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 1899,
+    "ozellikler": "6.6 inç AMOLED 120Hz, 6GB RAM, 108MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P105",
+    "ad": "Acer Aspire 5 i7-13620H",
+    "kategori": "Laptop",
+    "fiyat": 24199,
+    "ozellikler": "i7-13620H, 8GB RAM, 512GB SSD, 15.6 FHD IPS ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P106",
+    "ad": "Logitech G Pro X Superlight 2 Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 5119,
+    "ozellikler": "60g ultra hafif, HERO 2 sensör, Lightspeed kablosuz, e-spor faresi"
+  },
+  {
+    "id": "P107",
+    "ad": "Dell S2721DGF 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 3299,
+    "ozellikler": "100Hz yenileme hızı, 0.5ms tepki süresi, Fast IPS panel, FHD, AMD FreeSync Premium, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P108",
+    "ad": "HyperX Cloud II Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 3199,
+    "ozellikler": "Oyuncu kulaklığı, sanal 7.1 surround, çıkarılabilir mikrofon, bellek köpüğü"
+  },
+  {
+    "id": "P109",
+    "ad": "Apple iPad Air M2 128GB LTE Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 31399,
+    "ozellikler": "11 inç Liquid Retina, M2 çip, Touch ID, 12MP yatay ön kamera"
+  },
+  {
+    "id": "P110",
+    "ad": "BenQ GW2490 31.5 inç",
+    "kategori": "Monitör",
+    "fiyat": 12199,
+    "ozellikler": "180Hz yenileme hızı, 1ms tepki süresi, Fast IPS panel, QHD, G-Sync uyumlu, oyun için ideal"
+  },
+  {
+    "id": "P111",
+    "ad": "Xiaomi Mi 2K Gaming 27 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 9099,
+    "ozellikler": "165Hz yenileme hızı, 4ms tepki süresi, IPS panel, QHD, AMD FreeSync Premium, oyun için ideal"
+  },
+  {
+    "id": "P112",
+    "ad": "MSI Thin GF63 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 61099,
+    "ozellikler": "i5-12450H, RTX 4070 8GB, 32GB RAM, 512GB SSD, 240Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P113",
+    "ad": "Baseus 65W GaN Şarj Aleti Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 1219,
+    "ozellikler": "3 portlu GaN teknolojisi, laptop ve telefon şarjı, kompakt boyut"
+  },
+  {
+    "id": "P114",
+    "ad": "Honor 200 Lite 256GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 16799,
+    "ozellikler": "6.5 inç AMOLED 120Hz, 12GB RAM, 200MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P115",
+    "ad": "Honor Magic6 Lite 256GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 20699,
+    "ozellikler": "6.5 inç AMOLED 120Hz, 12GB RAM, 108MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P116",
+    "ad": "Casper Excalibur G770 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 51599,
+    "ozellikler": "Ryzen 5 7535HS, RTX 4070 8GB, 8GB RAM, 512GB SSD, 165Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P117",
+    "ad": "Ergonomik Alüminyum Laptop Standı Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 639,
+    "ozellikler": "6 kademe yükseklik, katlanabilir, ısı dağıtımı, taşınabilir"
+  },
+  {
+    "id": "P118",
+    "ad": "Apple MacBook Air M3 13.6 8GB/256GB",
+    "kategori": "Laptop",
+    "fiyat": 44999,
+    "ozellikler": "8GB birleşik bellek, 256GB SSD, Liquid Retina XDR ekran, 18 saat pil ömrü"
+  },
+  {
+    "id": "P119",
+    "ad": "Samsung Galaxy Buds3 Pro Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 9299,
+    "ozellikler": "Akıllı ANC, 24bit Hi-Fi ses, IP57, yapay zeka çeviri"
+  },
+  {
+    "id": "P120",
+    "ad": "TCL 50 5G 64GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 5399,
+    "ozellikler": "6.5 inç Dynamic AMOLED 2X, 8GB RAM, 64MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P121",
+    "ad": "Casper Nirvana X600 i5-13420H",
+    "kategori": "Laptop",
+    "fiyat": 19199,
+    "ozellikler": "i5-13420H, 8GB RAM, 256GB SSD, 15.6 FHD ekran, günlük kullanım"
+  },
+  {
+    "id": "P122",
+    "ad": "Apple MacBook Air M3 15 32GB/512GB",
+    "kategori": "Laptop",
+    "fiyat": 76999,
+    "ozellikler": "32GB birleşik bellek, 512GB SSD, Liquid Retina XDR ekran, 15 saat pil ömrü"
+  },
+  {
+    "id": "P123",
+    "ad": "ViewSonic VA2732-H 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 14299,
+    "ozellikler": "144Hz yenileme hızı, 1ms GtG tepki süresi, VA panel, 4K UHD, HDR10, oyun için ideal"
+  },
+  {
+    "id": "P124",
+    "ad": "Philips 24E1N1100A 34 inç",
+    "kategori": "Monitör",
+    "fiyat": 19599,
+    "ozellikler": "144Hz yenileme hızı, 4ms tepki süresi, VA panel, UWQHD, göz koruma teknolojisi, oyun için ideal"
+  },
+  {
+    "id": "P125",
+    "ad": "Xiaomi G24i 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 13799,
+    "ozellikler": "60Hz yenileme hızı, 1ms tepki süresi, IPS panel, 4K UHD, pivot ayak, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P126",
+    "ad": "Apple MacBook Pro M4 14 32GB/1024GB",
+    "kategori": "Laptop",
+    "fiyat": 58999,
+    "ozellikler": "32GB birleşik bellek, 1024GB SSD, Liquid Retina XDR ekran, 15 saat pil ömrü"
+  },
+  {
+    "id": "P127",
+    "ad": "Baseus 65W GaN Şarj Aleti Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 1269,
+    "ozellikler": "3 portlu GaN teknolojisi, laptop ve telefon şarjı, kompakt boyut"
+  },
+  {
+    "id": "P128",
+    "ad": "Razer DeathAdder V3 Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 3029,
+    "ozellikler": "30K DPI optik sensör, 59g hafif, ergonomik form, kablolu e-spor faresi"
+  },
+  {
+    "id": "P129",
+    "ad": "Apple AirPods 4 Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 7599,
+    "ozellikler": "H2 çip, uzamsal ses, USB-C şarj kutusu, ter ve suya dayanıklı"
+  },
+  {
+    "id": "P130",
+    "ad": "Apple Watch SE 2. Nesil 44mm Pembe Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 11099,
+    "ozellikler": "Retina ekran, kalp ritmi takibi, düşme algılama, suya dayanıklı 50m"
+  },
+  {
+    "id": "P131",
+    "ad": "Apple iPad Pro M4 256GB LTE Gümüş",
+    "kategori": "Tablet",
+    "fiyat": 50999,
+    "ozellikler": "11 inç Ultra Retina XDR OLED, M4 çip, Face ID, ultra ince tasarım"
+  },
+  {
+    "id": "P132",
+    "ad": "Huawei Watch Fit 3 Pembe Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 3799,
+    "ozellikler": "1.82 inç AMOLED, 10 gün pil, 100+ antrenman modu, ultra ince"
+  },
+  {
+    "id": "P133",
+    "ad": "Razer Kiyo X Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 1899,
+    "ozellikler": "1080p 30fps / 720p 60fps, otomatik odak, yayıncılar için ideal"
+  },
+  {
+    "id": "P134",
+    "ad": "Samsung Galaxy Buds FE Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 2799,
+    "ozellikler": "ANC, kulak içi ergonomik tasarım, 21 saat pil, Galaxy entegrasyonu"
+  },
+  {
+    "id": "P135",
+    "ad": "Xiaomi Redmi Buds 5 Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 1399,
+    "ozellikler": "46dB ANC, 40 saat toplam pil, Bluetooth 5.3, düşük gecikme"
+  },
+  {
+    "id": "P136",
+    "ad": "Logitech G102 Lightsync Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 779,
+    "ozellikler": "8000 DPI, RGB aydınlatma, 6 programlanabilir tuş, giriş seviyesi oyuncu faresi"
+  },
+  {
+    "id": "P137",
+    "ad": "Xiaomi Redmi Pad SE 128GB Wi-Fi + Cellular Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 5799,
+    "ozellikler": "11 inç 90Hz FHD+, 8000mAh batarya, Dolby Atmos, metal gövde"
+  },
+  {
+    "id": "P138",
+    "ad": "MSI MAG G244F 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 9599,
+    "ozellikler": "100Hz yenileme hızı, 4ms tepki süresi, IPS panel, QHD, USB-C 65W, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P139",
+    "ad": "Google Pixel 9 256GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 46099,
+    "ozellikler": "6.8 inç IPS LCD 90Hz, 8GB RAM, 64MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P140",
+    "ad": "Samsung Galaxy Watch7 44mm Titanyum Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 10499,
+    "ozellikler": "Super AMOLED, BioActive sensör, enerji skoru, safir kristal"
+  },
+  {
+    "id": "P141",
+    "ad": "Samsung Odyssey G5 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 5299,
+    "ozellikler": "75Hz yenileme hızı, 1ms tepki süresi, Fast IPS panel, FHD, USB-C 65W, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P142",
+    "ad": "Xiaomi Redmi Note 13 Pro 256GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 17599,
+    "ozellikler": "6.7 inç AMOLED 120Hz, 8GB RAM, 50MP kamera, NFC desteği"
+  },
+  {
+    "id": "P143",
+    "ad": "SteelSeries Arctis Nova 1 Siyah",
+    "kategori": "Kulaklık",
+    "fiyat": 3099,
+    "ozellikler": "Oyuncu kulaklığı, ClearCast mikrofon, çoklu platform, hafif çelik bant"
+  },
+  {
+    "id": "P144",
+    "ad": "Xiaomi Pad 6 128GB Wi-Fi + Cellular Mavi",
+    "kategori": "Tablet",
+    "fiyat": 10799,
+    "ozellikler": "11 inç 144Hz 2.8K ekran, Snapdragon 870, 8840mAh, dörtlü hoparlör"
+  },
+  {
+    "id": "P145",
+    "ad": "Garmin Forerunner 265 Pembe Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 15699,
+    "ozellikler": "AMOLED koşu saati, antrenman hazırlığı, HRV durumu, 13 gün pil"
+  },
+  {
+    "id": "P146",
+    "ad": "Google Pixel 8a 256GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 31299,
+    "ozellikler": "6.7 inç AMOLED 120Hz, 12GB RAM, 108MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P147",
+    "ad": "Xiaomi G24i 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 8599,
+    "ozellikler": "144Hz yenileme hızı, 0.5ms tepki süresi, IPS panel, QHD, pivot ayak, oyun için ideal"
+  },
+  {
+    "id": "P148",
+    "ad": "Apple iPad 10. Nesil 64GB Wi-Fi Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 19699,
+    "ozellikler": "10.9 inç Liquid Retina, A14 Bionic, USB-C, Apple Pencil desteği"
+  },
+  {
+    "id": "P149",
+    "ad": "Xiaomi Poco X6 Pro 256GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 21899,
+    "ozellikler": "6.7 inç OLED 144Hz, 12GB RAM, 108MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P150",
+    "ad": "Samsung Galaxy Z Flip6 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 56199,
+    "ozellikler": "6.7 inç OLED 144Hz, 8GB RAM, 50MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P151",
+    "ad": "Samsung Galaxy Tab A9+ 64GB Wi-Fi Gümüş",
+    "kategori": "Tablet",
+    "fiyat": 7899,
+    "ozellikler": "11 inç 90Hz ekran, dörtlü hoparlör, 7040mAh batarya, çocuk modu"
+  },
+  {
+    "id": "P152",
+    "ad": "Logitech Desk Mat Studio Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 759,
+    "ozellikler": "Kaymaz taban, su itici yüzey, geniş masa pedi, fare ve klavye için"
+  },
+  {
+    "id": "P153",
+    "ad": "AOC Q27G3XMN 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 7099,
+    "ozellikler": "75Hz yenileme hızı, 0.5ms tepki süresi, IPS panel, QHD, dahili hoparlör, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P154",
+    "ad": "Huawei Watch Fit 3 Titanyum Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 3799,
+    "ozellikler": "1.82 inç AMOLED, 10 gün pil, 100+ antrenman modu, ultra ince"
+  },
+  {
+    "id": "P155",
+    "ad": "MSI Thin GF63 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 39499,
+    "ozellikler": "i7-13700H, RTX 4050 6GB, 8GB RAM, 256GB SSD, 165Hz FHD ekran, gelişmiş soğutma sistemi"
+  },
+  {
+    "id": "P156",
+    "ad": "Amazfit GTR 4 Gece Yarısı Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 4699,
+    "ozellikler": "1.43 inç AMOLED, 14 gün pil, çift bant GPS, Alexa desteği"
+  },
+  {
+    "id": "P157",
+    "ad": "Acer Nitro V15 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 44199,
+    "ozellikler": "i7-13700H, RTX 4050 6GB, 32GB RAM, 512GB SSD, 240Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P158",
+    "ad": "Laptop Soğutucu Stand 6 Fanlı Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 779,
+    "ozellikler": "6 sessiz fan, ayarlanabilir yükseklik, LED aydınlatma, 17 inçe kadar"
+  },
+  {
+    "id": "P159",
+    "ad": "Samsung Galaxy Tab A9+ 64GB Wi-Fi + Cellular Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 8599,
+    "ozellikler": "11 inç 90Hz ekran, dörtlü hoparlör, 7040mAh batarya, çocuk modu"
+  },
+  {
+    "id": "P160",
+    "ad": "Dell G15 RTX 3050",
+    "kategori": "Laptop",
+    "fiyat": 38799,
+    "ozellikler": "i7-13700H, RTX 3050 4GB, 16GB RAM, 1024GB SSD, 240Hz FHD ekran, gelişmiş soğutma sistemi"
+  },
+  {
+    "id": "P161",
+    "ad": "BenQ MOBIUZ EX2710Q 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 13099,
+    "ozellikler": "144Hz yenileme hızı, 0.5ms tepki süresi, IPS panel, 4K UHD, AMD FreeSync Premium, oyun için ideal"
+  },
+  {
+    "id": "P162",
+    "ad": "Monster Huma H4 Ryzen 5 7535HS",
+    "kategori": "Laptop",
+    "fiyat": 30999,
+    "ozellikler": "Ryzen 5 7535HS, 32GB RAM, 512GB SSD, 15.6 FHD IPS ekran, günlük kullanım"
+  },
+  {
+    "id": "P163",
+    "ad": "HP Omen 16 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 56199,
+    "ozellikler": "Core Ultra 7 155H, RTX 4070 8GB, 8GB RAM, 512GB SSD, 144Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P164",
+    "ad": "ViewSonic VX2479-HD-PRO 34 inç",
+    "kategori": "Monitör",
+    "fiyat": 17499,
+    "ozellikler": "75Hz yenileme hızı, 1ms GtG tepki süresi, IPS panel, UWQHD, AMD FreeSync Premium, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P165",
+    "ad": "Dell P2425H 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 9499,
+    "ozellikler": "144Hz yenileme hızı, 1ms tepki süresi, IPS panel, QHD, HDR10, oyun için ideal"
+  },
+  {
+    "id": "P166",
+    "ad": "Garmin Forerunner 265 Siyah Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 16199,
+    "ozellikler": "AMOLED koşu saati, antrenman hazırlığı, HRV durumu, 13 gün pil"
+  },
+  {
+    "id": "P167",
+    "ad": "ASUS Vivobook 15 i5-13420H",
+    "kategori": "Laptop",
+    "fiyat": 33499,
+    "ozellikler": "i5-13420H, 32GB RAM, 1024GB SSD, 15.6 FHD IPS ekran, ofis ve öğrenci kullanımı"
+  },
+  {
+    "id": "P168",
+    "ad": "Dell Vostro 3520 Core Ultra 5 125H",
+    "kategori": "Laptop",
+    "fiyat": 22899,
+    "ozellikler": "Core Ultra 5 125H, 16GB RAM, 512GB SSD, 14 inç 2.8K OLED ekran, uzun pil ömrü"
+  },
+  {
+    "id": "P169",
+    "ad": "TCL 40 SE 64GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 1899,
+    "ozellikler": "6.5 inç OLED 144Hz, 6GB RAM, 108MP kamera, NFC desteği"
+  },
+  {
+    "id": "P170",
+    "ad": "Apple iPad Pro M4 256GB LTE Mor",
+    "kategori": "Tablet",
+    "fiyat": 52699,
+    "ozellikler": "11 inç Ultra Retina XDR OLED, M4 çip, Face ID, ultra ince tasarım"
+  },
+  {
+    "id": "P171",
+    "ad": "Acer Nitro V15 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 56599,
+    "ozellikler": "Ryzen 5 7535HS, RTX 4070 8GB, 16GB RAM, 256GB SSD, 144Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P172",
+    "ad": "Anker Soundcore Liberty 4 NC Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 2999,
+    "ozellikler": "Uyarlanabilir ANC, LDAC, 50 saat toplam pil, kablosuz şarj"
+  },
+  {
+    "id": "P173",
+    "ad": "Razer BlackWidow V4 Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 6829,
+    "ozellikler": "Mekanik yeşil switch, Chroma RGB, makro tuşlar, bilek desteği"
+  },
+  {
+    "id": "P174",
+    "ad": "Samsung Galaxy S24 Ultra 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 64199,
+    "ozellikler": "6.8 inç OLED 144Hz, 8GB RAM, 64MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P175",
+    "ad": "SteelSeries Arctis Nova 1 Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 2399,
+    "ozellikler": "Oyuncu kulaklığı, ClearCast mikrofon, çoklu platform, hafif çelik bant"
+  },
+  {
+    "id": "P176",
+    "ad": "Apple iPhone 15 256GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 51399,
+    "ozellikler": "6.3 inç Super Retina XDR, A15 Bionic işlemci, üçlü 48MP kamera sistemi, Dynamic Island"
+  },
+  {
+    "id": "P177",
+    "ad": "Anker Soundcore Q30 Siyah",
+    "kategori": "Kulaklık",
+    "fiyat": 2399,
+    "ozellikler": "Hibrit ANC, 40 saat pil ömrü, çift cihaz desteği, fiyat performans"
+  },
+  {
+    "id": "P178",
+    "ad": "JBL Wave Beam Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 1799,
+    "ozellikler": "Kulak içi TWS, IP54, 32 saat pil, Smart Ambient"
+  },
+  {
+    "id": "P179",
+    "ad": "Samsung Odyssey G5 34 inç",
+    "kategori": "Monitör",
+    "fiyat": 19199,
+    "ozellikler": "165Hz yenileme hızı, 1ms tepki süresi, IPS panel, UWQHD, pivot ayak, oyun için ideal"
+  },
+  {
+    "id": "P180",
+    "ad": "Apple iPad 10. Nesil 64GB LTE Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 19499,
+    "ozellikler": "10.9 inç Liquid Retina, A14 Bionic, USB-C, Apple Pencil desteği"
+  },
+  {
+    "id": "P181",
+    "ad": "Samsung Odyssey G3 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 3799,
+    "ozellikler": "144Hz yenileme hızı, 1ms tepki süresi, Fast IPS panel, FHD, göz koruma teknolojisi, oyun için ideal"
+  },
+  {
+    "id": "P182",
+    "ad": "Dell XPS 13 Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 25399,
+    "ozellikler": "Core Ultra 7 155H, 8GB RAM, 512GB SSD, 14 inç FHD ekran, iş ve güvenlik özellikleri"
+  },
+  {
+    "id": "P183",
+    "ad": "Oppo Reno 11 F 128GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 15599,
+    "ozellikler": "6.6 inç AMOLED 120Hz, 8GB RAM, 108MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P184",
+    "ad": "Samsung Galaxy S24 512GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 46599,
+    "ozellikler": "6.6 inç Dynamic AMOLED 2X, 8GB RAM, 50MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P185",
+    "ad": "Honor X8b 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 11999,
+    "ozellikler": "6.5 inç AMOLED 120Hz, 6GB RAM, 200MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P186",
+    "ad": "LG UltraGear 27GS60F 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 5199,
+    "ozellikler": "180Hz yenileme hızı, 0.5ms tepki süresi, IPS panel, FHD, G-Sync uyumlu, oyun için ideal"
+  },
+  {
+    "id": "P187",
+    "ad": "Casper Nirvana C650 Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 29699,
+    "ozellikler": "Core Ultra 7 155H, 32GB RAM, 512GB SSD, 15.6 FHD ekran, iş ve güvenlik özellikleri"
+  },
+  {
+    "id": "P188",
+    "ad": "ASUS ROG Strix G16 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 46199,
+    "ozellikler": "i7-13700H, RTX 4050 6GB, 32GB RAM, 256GB SSD, 144Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P189",
+    "ad": "SteelSeries Apex 3 TKL Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 2409,
+    "ozellikler": "IP32 suya dayanıklı, sessiz whisper switch, RGB, TKL tasarım"
+  },
+  {
+    "id": "P190",
+    "ad": "Ergonomik Alüminyum Laptop Standı Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 719,
+    "ozellikler": "6 kademe yükseklik, katlanabilir, ısı dağıtımı, taşınabilir"
+  },
+  {
+    "id": "P191",
+    "ad": "HyperX Cloud II Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 3099,
+    "ozellikler": "Oyuncu kulaklığı, sanal 7.1 surround, çıkarılabilir mikrofon, bellek köpüğü"
+  },
+  {
+    "id": "P192",
+    "ad": "Lenovo ThinkPad E14 Ryzen 5 7535HS",
+    "kategori": "Laptop",
+    "fiyat": 26199,
+    "ozellikler": "Ryzen 5 7535HS, 16GB RAM, 256GB SSD, 14 inç FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P193",
+    "ad": "Samsung Galaxy Z Flip6 256GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 55599,
+    "ozellikler": "6.8 inç OLED 144Hz, 6GB RAM, 200MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P194",
+    "ad": "Xiaomi Xiaomi 14T 128GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 27499,
+    "ozellikler": "6.7 inç AMOLED 120Hz, 12GB RAM, 50MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P195",
+    "ad": "JBL Tune 520BT Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 1599,
+    "ozellikler": "57 saat pil ömrü, Bluetooth 5.3, hızlı şarj, katlanabilir tasarım"
+  },
+  {
+    "id": "P196",
+    "ad": "Razer BlackWidow V4 Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 7459,
+    "ozellikler": "Mekanik yeşil switch, Chroma RGB, makro tuşlar, bilek desteği"
+  },
+  {
+    "id": "P197",
+    "ad": "TCL 40 SE 64GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 1199,
+    "ozellikler": "6.6 inç Dynamic AMOLED 2X, 8GB RAM, 64MP kamera, NFC desteği"
+  },
+  {
+    "id": "P198",
+    "ad": "Apple Watch SE 2. Nesil 44mm Yeşil Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 10399,
+    "ozellikler": "Retina ekran, kalp ritmi takibi, düşme algılama, suya dayanıklı 50m"
+  },
+  {
+    "id": "P199",
+    "ad": "Google Pixel 9 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 44499,
+    "ozellikler": "6.6 inç OLED 144Hz, 8GB RAM, 200MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P200",
+    "ad": "Xiaomi Poco X6 Pro 512GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 29899,
+    "ozellikler": "6.8 inç IPS LCD 90Hz, 6GB RAM, 108MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P201",
+    "ad": "TCL 40 SE 64GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 2599,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 8GB RAM, 50MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P202",
+    "ad": "Ugreen 9'u 1 Arada USB-C Hub Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 1559,
+    "ozellikler": "4K HDMI, 100W PD, SD kart okuyucu, Ethernet, 3x USB-A"
+  },
+  {
+    "id": "P203",
+    "ad": "Razer BlackWidow V4 Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 7669,
+    "ozellikler": "Mekanik yeşil switch, Chroma RGB, makro tuşlar, bilek desteği"
+  },
+  {
+    "id": "P204",
+    "ad": "Realme GT 6 256GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 26399,
+    "ozellikler": "6.8 inç IPS LCD 90Hz, 12GB RAM, 200MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P205",
+    "ad": "Garmin Venu Sq 2 Gümüş Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 9099,
+    "ozellikler": "AMOLED, Body Battery, uyku skoru, 11 gün pil ömrü"
+  },
+  {
+    "id": "P206",
+    "ad": "Acer Predator Helios Neo 16 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 50799,
+    "ozellikler": "i7-13700H, RTX 4060 8GB, 32GB RAM, 1024GB SSD, 165Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P207",
+    "ad": "Xiaomi Xiaomi 14T Pro 256GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 38199,
+    "ozellikler": "6.6 inç OLED 144Hz, 8GB RAM, 200MP kamera, NFC desteği"
+  },
+  {
+    "id": "P208",
+    "ad": "Razer DeathAdder V3 Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 2999,
+    "ozellikler": "30K DPI optik sensör, 59g hafif, ergonomik form, kablolu e-spor faresi"
+  },
+  {
+    "id": "P209",
+    "ad": "AOC 24G4X 34 inç",
+    "kategori": "Monitör",
+    "fiyat": 18499,
+    "ozellikler": "100Hz yenileme hızı, 1ms tepki süresi, IPS panel, UWQHD, AMD FreeSync Premium, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P210",
+    "ad": "Apple MacBook Air M3 15 16GB/256GB",
+    "kategori": "Laptop",
+    "fiyat": 53999,
+    "ozellikler": "16GB birleşik bellek, 256GB SSD, Liquid Retina ekran, 15 saat pil ömrü"
+  },
+  {
+    "id": "P211",
+    "ad": "Casper Nirvana C650 Ryzen 5 7535HS",
+    "kategori": "Laptop",
+    "fiyat": 26399,
+    "ozellikler": "Ryzen 5 7535HS, 8GB RAM, 1024GB SSD, 14 inç FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P212",
+    "ad": "Samsung Galaxy A25 128GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 9699,
+    "ozellikler": "6.5 inç Dynamic AMOLED 2X, 6GB RAM, 200MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P213",
+    "ad": "Dell Latitude 5440 Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 32299,
+    "ozellikler": "Core Ultra 7 155H, 32GB RAM, 512GB SSD, 14 inç 2.8K OLED ekran, hafif kasa"
+  },
+  {
+    "id": "P214",
+    "ad": "Baseus 65W GaN Şarj Aleti Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 1209,
+    "ozellikler": "3 portlu GaN teknolojisi, laptop ve telefon şarjı, kompakt boyut"
+  },
+  {
+    "id": "P215",
+    "ad": "Rampage KB-R59 Mekanik Klavye Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 869,
+    "ozellikler": "Mavi switch, gökkuşağı aydınlatma, metal gövde, Türkçe Q"
+  },
+  {
+    "id": "P216",
+    "ad": "Apple iPad Pro M4 256GB Wi-Fi Mor",
+    "kategori": "Tablet",
+    "fiyat": 55999,
+    "ozellikler": "11 inç Ultra Retina XDR OLED, M4 çip, Face ID, ultra ince tasarım"
+  },
+  {
+    "id": "P217",
+    "ad": "SteelSeries Apex 3 TKL Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 2119,
+    "ozellikler": "IP32 suya dayanıklı, sessiz whisper switch, RGB, TKL tasarım"
+  },
+  {
+    "id": "P218",
+    "ad": "Lenovo IdeaPad Slim 3 i5-13420H",
+    "kategori": "Laptop",
+    "fiyat": 21399,
+    "ozellikler": "i5-13420H, 8GB RAM, 512GB SSD, 14 inç 2.8K OLED ekran, uzun pil ömrü"
+  },
+  {
+    "id": "P219",
+    "ad": "Acer Nitro V15 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 39799,
+    "ozellikler": "Ryzen 7 7735HS, RTX 4060 8GB, 8GB RAM, 256GB SSD, 240Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P220",
+    "ad": "LG UltraGear 24GN60R 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 9199,
+    "ozellikler": "165Hz yenileme hızı, 1ms GtG tepki süresi, IPS panel, QHD, HDR10, oyun için ideal"
+  },
+  {
+    "id": "P221",
+    "ad": "Apple iPad Air M2 128GB Wi-Fi Mavi",
+    "kategori": "Tablet",
+    "fiyat": 32299,
+    "ozellikler": "11 inç Liquid Retina, M2 çip, Touch ID, 12MP yatay ön kamera"
+  },
+  {
+    "id": "P222",
+    "ad": "Anker Soundcore Q30 Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 2299,
+    "ozellikler": "Hibrit ANC, 40 saat pil ömrü, çift cihaz desteği, fiyat performans"
+  },
+  {
+    "id": "P223",
+    "ad": "Sony WH-CH720N Siyah",
+    "kategori": "Kulaklık",
+    "fiyat": 3699,
+    "ozellikler": "Aktif gürültü engelleme (ANC), Bluetooth 5.2, 35 saat pil ömrü, hafif kulak üstü"
+  },
+  {
+    "id": "P224",
+    "ad": "Ugreen 9'u 1 Arada USB-C Hub Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 1389,
+    "ozellikler": "4K HDMI, 100W PD, SD kart okuyucu, Ethernet, 3x USB-A"
+  },
+  {
+    "id": "P225",
+    "ad": "Dell Vostro 3520 Ryzen 7 7735HS",
+    "kategori": "Laptop",
+    "fiyat": 20699,
+    "ozellikler": "Ryzen 7 7735HS, 8GB RAM, 256GB SSD, 14 inç FHD ekran, günlük kullanım"
+  },
+  {
+    "id": "P226",
+    "ad": "Monster Semruk S4 i7-13620H",
+    "kategori": "Laptop",
+    "fiyat": 32599,
+    "ozellikler": "i7-13620H, 32GB RAM, 256GB SSD, 14 inç 2.8K OLED ekran, uzun pil ömrü"
+  },
+  {
+    "id": "P227",
+    "ad": "Realme GT 6 512GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 31899,
+    "ozellikler": "6.7 inç Dynamic AMOLED 2X, 8GB RAM, 64MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P228",
+    "ad": "Apple iPhone 13 512GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 47999,
+    "ozellikler": "6.1 inç Super Retina XDR, A17 Pro işlemci, 48MP ana kamera, Dynamic Island"
+  },
+  {
+    "id": "P229",
+    "ad": "Casper Nirvana X600 Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 20199,
+    "ozellikler": "Core Ultra 7 155H, 8GB RAM, 512GB SSD, 14 inç 2.8K OLED ekran, günlük kullanım"
+  },
+  {
+    "id": "P230",
+    "ad": "Baseus 65W GaN Şarj Aleti Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 1119,
+    "ozellikler": "3 portlu GaN teknolojisi, laptop ve telefon şarjı, kompakt boyut"
+  },
+  {
+    "id": "P231",
+    "ad": "SanDisk Extreme Portable SSD 2TB Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 6229,
+    "ozellikler": "1050 MB/s, IP65 toz ve su dayanıklı, 3 metre düşme koruması"
+  },
+  {
+    "id": "P232",
+    "ad": "Honor 200 Lite 256GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 15899,
+    "ozellikler": "6.5 inç AMOLED 120Hz, 12GB RAM, 108MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P233",
+    "ad": "Apple iPhone 14 512GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 51799,
+    "ozellikler": "6.1 inç Super Retina XDR, A16 Bionic işlemci, çift 12MP kamera, Dynamic Island"
+  },
+  {
+    "id": "P234",
+    "ad": "MSI Katana 15 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 38499,
+    "ozellikler": "i7-13700H, RTX 4050 6GB, 16GB RAM, 256GB SSD, 165Hz FHD ekran, rekabetçi oyun"
+  },
+  {
+    "id": "P235",
+    "ad": "Samsung Galaxy A15 256GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 9899,
+    "ozellikler": "6.7 inç IPS LCD 90Hz, 6GB RAM, 50MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P236",
+    "ad": "Apple Watch SE 2. Nesil 44mm Siyah Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 11799,
+    "ozellikler": "Retina ekran, kalp ritmi takibi, düşme algılama, suya dayanıklı 50m"
+  },
+  {
+    "id": "P237",
+    "ad": "TCL 40 SE 256GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 8899,
+    "ozellikler": "6.5 inç Dynamic AMOLED 2X, 8GB RAM, 50MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P238",
+    "ad": "Apple MacBook Air M3 13.6 32GB/512GB",
+    "kategori": "Laptop",
+    "fiyat": 78999,
+    "ozellikler": "32GB birleşik bellek, 512GB SSD, Liquid Retina ekran, 15 saat pil ömrü"
+  },
+  {
+    "id": "P239",
+    "ad": "Xiaomi Redmi 13C 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 7499,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 8GB RAM, 200MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P240",
+    "ad": "Xiaomi Redmi Watch 4 Gümüş Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 2499,
+    "ozellikler": "1.97 inç AMOLED, Bluetooth arama, GNSS, 20 gün pil ömrü"
+  },
+  {
+    "id": "P241",
+    "ad": "Monster Tulpar T5 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 43699,
+    "ozellikler": "Core Ultra 7 155H, RTX 4060 8GB, 8GB RAM, 512GB SSD, 144Hz FHD ekran, gelişmiş soğutma sistemi"
+  },
+  {
+    "id": "P242",
+    "ad": "Google Pixel 8a 256GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 31299,
+    "ozellikler": "6.6 inç AMOLED 120Hz, 12GB RAM, 50MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P243",
+    "ad": "Samsung Galaxy S24 Ultra 256GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 65099,
+    "ozellikler": "6.8 inç AMOLED 120Hz, 8GB RAM, 50MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P244",
+    "ad": "Garmin Venu Sq 2 Pembe Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 9399,
+    "ozellikler": "AMOLED, Body Battery, uyku skoru, 11 gün pil ömrü"
+  },
+  {
+    "id": "P245",
+    "ad": "Apple iPad Air M2 128GB LTE Gümüş",
+    "kategori": "Tablet",
+    "fiyat": 30399,
+    "ozellikler": "11 inç Liquid Retina, M2 çip, Touch ID, 12MP yatay ön kamera"
+  },
+  {
+    "id": "P246",
+    "ad": "Casper Nirvana X600 i7-13620H",
+    "kategori": "Laptop",
+    "fiyat": 24999,
+    "ozellikler": "i7-13620H, 16GB RAM, 256GB SSD, 15.6 FHD ekran, hafif kasa"
+  },
+  {
+    "id": "P247",
+    "ad": "Samsung Galaxy Tab S10+ 256GB Wi-Fi Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 42499,
+    "ozellikler": "12.4 inç Dynamic AMOLED 2X, S Pen dahil, Galaxy AI, IP68"
+  },
+  {
+    "id": "P248",
+    "ad": "ASUS TUF Gaming VG249Q1A 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 10999,
+    "ozellikler": "180Hz yenileme hızı, 0.5ms tepki süresi, IPS panel, QHD, USB-C 65W, oyun için ideal"
+  },
+  {
+    "id": "P249",
+    "ad": "Apple MacBook Air M2 13.6 8GB/256GB",
+    "kategori": "Laptop",
+    "fiyat": 48999,
+    "ozellikler": "8GB birleşik bellek, 256GB SSD, Liquid Retina ekran, 15 saat pil ömrü"
+  },
+  {
+    "id": "P250",
+    "ad": "Xiaomi Redmi Buds 5 Siyah",
+    "kategori": "Kulaklık",
+    "fiyat": 1199,
+    "ozellikler": "46dB ANC, 40 saat toplam pil, Bluetooth 5.3, düşük gecikme"
+  },
+  {
+    "id": "P251",
+    "ad": "Sony WF-C700N Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 3799,
+    "ozellikler": "Kulak içi TWS, ANC, IPX4, 20 saat toplam pil"
+  },
+  {
+    "id": "P252",
+    "ad": "JBL Tune 520BT Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 1799,
+    "ozellikler": "57 saat pil ömrü, Bluetooth 5.3, hızlı şarj, katlanabilir tasarım"
+  },
+  {
+    "id": "P253",
+    "ad": "Xiaomi Redmi 13C 128GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 5799,
+    "ozellikler": "6.6 inç Dynamic AMOLED 2X, 6GB RAM, 64MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P254",
+    "ad": "Apple Watch Ultra 2 49mm Yeşil Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 37799,
+    "ozellikler": "Titanyum kasa, 36 saat pil, çift frekans GPS, dalış bilgisayarı"
+  },
+  {
+    "id": "P255",
+    "ad": "Sony WF-C700N Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 3499,
+    "ozellikler": "Kulak içi TWS, ANC, IPX4, 20 saat toplam pil"
+  },
+  {
+    "id": "P256",
+    "ad": "MSI MAG 274UPF 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 13899,
+    "ozellikler": "60Hz yenileme hızı, 4ms tepki süresi, Fast IPS panel, 4K UHD, HDR10, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P257",
+    "ad": "Rampage KB-R59 Mekanik Klavye Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 919,
+    "ozellikler": "Mavi switch, gökkuşağı aydınlatma, metal gövde, Türkçe Q"
+  },
+  {
+    "id": "P258",
+    "ad": "Xiaomi Poco X6 Pro 128GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 16199,
+    "ozellikler": "6.6 inç IPS LCD 90Hz, 8GB RAM, 108MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P259",
+    "ad": "AOC C27G2ZE 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 10499,
+    "ozellikler": "165Hz yenileme hızı, 1ms GtG tepki süresi, IPS panel, QHD, AMD FreeSync Premium, oyun için ideal"
+  },
+  {
+    "id": "P260",
+    "ad": "Realme 12 Pro 512GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 22999,
+    "ozellikler": "6.8 inç IPS LCD 90Hz, 8GB RAM, 50MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P261",
+    "ad": "Samsung Galaxy Z Flip6 256GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 54299,
+    "ozellikler": "6.5 inç IPS LCD 90Hz, 12GB RAM, 200MP kamera, NFC desteği"
+  },
+  {
+    "id": "P262",
+    "ad": "Apple AirPods 4 Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 7299,
+    "ozellikler": "H2 çip, uzamsal ses, USB-C şarj kutusu, ter ve suya dayanıklı"
+  },
+  {
+    "id": "P263",
+    "ad": "MSI Katana 15 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 62799,
+    "ozellikler": "i5-13420H, RTX 4070 8GB, 32GB RAM, 512GB SSD, 240Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P264",
+    "ad": "JBL Wave Beam Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 1899,
+    "ozellikler": "Kulak içi TWS, IP54, 32 saat pil, Smart Ambient"
+  },
+  {
+    "id": "P265",
+    "ad": "Apple MacBook Air M3 15 8GB/1024GB",
+    "kategori": "Laptop",
+    "fiyat": 78999,
+    "ozellikler": "8GB birleşik bellek, 1024GB SSD, Liquid Retina XDR ekran, 18 saat pil ömrü"
+  },
+  {
+    "id": "P266",
+    "ad": "Keychron K2 Pro Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 3809,
+    "ozellikler": "Hot-swap mekanik klavye, QMK/VIA, Bluetooth ve kablolu, Mac/Windows uyumlu"
+  },
+  {
+    "id": "P267",
+    "ad": "MSI MAG 275QF 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 9199,
+    "ozellikler": "165Hz yenileme hızı, 4ms tepki süresi, VA panel, QHD, HDR10, oyun için ideal"
+  },
+  {
+    "id": "P268",
+    "ad": "Acer Aspire 5 Ryzen 7 7735HS",
+    "kategori": "Laptop",
+    "fiyat": 20499,
+    "ozellikler": "Ryzen 7 7735HS, 8GB RAM, 512GB SSD, 15.6 FHD IPS ekran, hafif kasa"
+  },
+  {
+    "id": "P269",
+    "ad": "AOC 24G4X 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 9799,
+    "ozellikler": "100Hz yenileme hızı, 0.5ms tepki süresi, IPS panel, QHD, USB-C 65W, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P270",
+    "ad": "Philips 27M1N3200ZA 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 8499,
+    "ozellikler": "180Hz yenileme hızı, 4ms tepki süresi, Fast IPS panel, QHD, pivot ayak, oyun için ideal"
+  },
+  {
+    "id": "P271",
+    "ad": "Acer Swift Go 14 i5-13420H",
+    "kategori": "Laptop",
+    "fiyat": 27399,
+    "ozellikler": "i5-13420H, 8GB RAM, 1024GB SSD, 14 inç 2.8K OLED ekran, günlük kullanım"
+  },
+  {
+    "id": "P272",
+    "ad": "Apple Watch Ultra 2 49mm Siyah Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 34599,
+    "ozellikler": "Titanyum kasa, 36 saat pil, çift frekans GPS, dalış bilgisayarı"
+  },
+  {
+    "id": "P273",
+    "ad": "TCL 40 SE 128GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 4499,
+    "ozellikler": "6.8 inç OLED 144Hz, 6GB RAM, 64MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P274",
+    "ad": "Samsung Galaxy Buds3 Pro Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 9699,
+    "ozellikler": "Akıllı ANC, 24bit Hi-Fi ses, IP57, yapay zeka çeviri"
+  },
+  {
+    "id": "P275",
+    "ad": "BenQ GW2490 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 8499,
+    "ozellikler": "100Hz yenileme hızı, 1ms tepki süresi, IPS panel, QHD, göz koruma teknolojisi, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P276",
+    "ad": "Xiaomi Redmi Note 13 Pro 128GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 15899,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 8GB RAM, 64MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P277",
+    "ad": "Samsung Galaxy Buds FE Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 3199,
+    "ozellikler": "ANC, kulak içi ergonomik tasarım, 21 saat pil, Galaxy entegrasyonu"
+  },
+  {
+    "id": "P278",
+    "ad": "Apple iPhone 13 256GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 39199,
+    "ozellikler": "6.7 inç Super Retina XDR, A17 Pro işlemci, çift 12MP kamera, Face ID"
+  },
+  {
+    "id": "P279",
+    "ad": "Anker Soundcore Liberty 4 NC Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 3499,
+    "ozellikler": "Uyarlanabilir ANC, LDAC, 50 saat toplam pil, kablosuz şarj"
+  },
+  {
+    "id": "P280",
+    "ad": "ASUS Vivobook S14 i7-13620H",
+    "kategori": "Laptop",
+    "fiyat": 21699,
+    "ozellikler": "i7-13620H, 8GB RAM, 512GB SSD, 14 inç 2.8K OLED ekran, ofis ve öğrenci kullanımı"
+  },
+  {
+    "id": "P281",
+    "ad": "Huawei Watch GT 5 46mm Pembe Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 7699,
+    "ozellikler": "14 gün pil ömrü, AMOLED, TruSense sağlık sistemi, çift frekans GPS"
+  },
+  {
+    "id": "P282",
+    "ad": "Xiaomi Redmi Buds 5 Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 1499,
+    "ozellikler": "46dB ANC, 40 saat toplam pil, Bluetooth 5.3, düşük gecikme"
+  },
+  {
+    "id": "P283",
+    "ad": "Casper Nirvana C650 Core Ultra 5 125H",
+    "kategori": "Laptop",
+    "fiyat": 25299,
+    "ozellikler": "Core Ultra 5 125H, 8GB RAM, 512GB SSD, 15.6 FHD ekran, uzun pil ömrü"
+  },
+  {
+    "id": "P284",
+    "ad": "Apple MacBook Pro M4 14 16GB/256GB",
+    "kategori": "Laptop",
+    "fiyat": 41999,
+    "ozellikler": "16GB birleşik bellek, 256GB SSD, fansız sessiz tasarım, 15 saat pil ömrü"
+  },
+  {
+    "id": "P285",
+    "ad": "Casper Excalibur G770 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 35099,
+    "ozellikler": "Ryzen 7 7735HS, RTX 4050 6GB, 8GB RAM, 512GB SSD, 240Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P286",
+    "ad": "Dell Inspiron 15 Ryzen 7 7735HS",
+    "kategori": "Laptop",
+    "fiyat": 34899,
+    "ozellikler": "Ryzen 7 7735HS, 32GB RAM, 1024GB SSD, 14 inç 2.8K OLED ekran, uzun pil ömrü"
+  },
+  {
+    "id": "P287",
+    "ad": "TCL 50 5G 256GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 10499,
+    "ozellikler": "6.7 inç Dynamic AMOLED 2X, 8GB RAM, 108MP kamera, NFC desteği"
+  },
+  {
+    "id": "P288",
+    "ad": "ASUS TUF Gaming F15 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 47399,
+    "ozellikler": "i5-12450H, RTX 4060 8GB, 16GB RAM, 256GB SSD, 144Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P289",
+    "ad": "Realme C67 64GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 3199,
+    "ozellikler": "6.5 inç IPS LCD 90Hz, 8GB RAM, 50MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P290",
+    "ad": "Xiaomi Redmi 13C 256GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 9599,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 8GB RAM, 200MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P291",
+    "ad": "Samsung Galaxy S24 512GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 46699,
+    "ozellikler": "6.7 inç OLED 144Hz, 8GB RAM, 50MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P292",
+    "ad": "Lenovo LOQ 15 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 60999,
+    "ozellikler": "i7-13700H, RTX 4070 8GB, 32GB RAM, 512GB SSD, 165Hz FHD ekran, rekabetçi oyun"
+  },
+  {
+    "id": "P293",
+    "ad": "Honor X8b 128GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 8899,
+    "ozellikler": "6.8 inç OLED 144Hz, 8GB RAM, 108MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P294",
+    "ad": "Xiaomi Redmi Note 13 128GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 9899,
+    "ozellikler": "6.6 inç OLED 144Hz, 8GB RAM, 64MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P295",
+    "ad": "MSI Modern 15 Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 26499,
+    "ozellikler": "Core Ultra 7 155H, 16GB RAM, 1024GB SSD, 14 inç 2.8K OLED ekran, ofis ve öğrenci kullanımı"
+  },
+  {
+    "id": "P296",
+    "ad": "SanDisk Extreme Portable SSD 2TB Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 6229,
+    "ozellikler": "1050 MB/s, IP65 toz ve su dayanıklı, 3 metre düşme koruması"
+  },
+  {
+    "id": "P297",
+    "ad": "Dell S2721DGF 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 9799,
+    "ozellikler": "144Hz yenileme hızı, 4ms tepki süresi, IPS panel, QHD, AMD FreeSync Premium, oyun için ideal"
+  },
+  {
+    "id": "P298",
+    "ad": "Oppo Reno 12 256GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 24499,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 12GB RAM, 200MP kamera, NFC desteği"
+  },
+  {
+    "id": "P299",
+    "ad": "Razer DeathAdder V3 Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 2779,
+    "ozellikler": "30K DPI optik sensör, 59g hafif, ergonomik form, kablolu e-spor faresi"
+  },
+  {
+    "id": "P300",
+    "ad": "Apple iPhone 16 256GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 59499,
+    "ozellikler": "6.3 inç Super Retina XDR, A16 Bionic işlemci, çift 12MP kamera, USB-C bağlantı"
+  },
+  {
+    "id": "P301",
+    "ad": "ASUS ROG Strix G16 RTX 3050",
+    "kategori": "Laptop",
+    "fiyat": 37299,
+    "ozellikler": "Ryzen 7 7735HS, RTX 3050 4GB, 16GB RAM, 1024GB SSD, 144Hz FHD ekran, gelişmiş soğutma sistemi"
+  },
+  {
+    "id": "P302",
+    "ad": "Xiaomi Pad 6 128GB Wi-Fi Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 10499,
+    "ozellikler": "11 inç 144Hz 2.8K ekran, Snapdragon 870, 8840mAh, dörtlü hoparlör"
+  },
+  {
+    "id": "P303",
+    "ad": "Oppo A79 128GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 9699,
+    "ozellikler": "6.7 inç IPS LCD 90Hz, 12GB RAM, 108MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P304",
+    "ad": "HP Pavilion 15 Ryzen 5 7520U",
+    "kategori": "Laptop",
+    "fiyat": 27699,
+    "ozellikler": "Ryzen 5 7520U, 16GB RAM, 1024GB SSD, 15.6 FHD IPS ekran, ofis ve öğrenci kullanımı"
+  },
+  {
+    "id": "P305",
+    "ad": "Huawei Watch Fit 3 Gece Yarısı Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 3799,
+    "ozellikler": "1.82 inç AMOLED, 10 gün pil, 100+ antrenman modu, ultra ince"
+  },
+  {
+    "id": "P306",
+    "ad": "Monster Abra A5 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 56199,
+    "ozellikler": "i5-13420H, RTX 4070 8GB, 16GB RAM, 512GB SSD, 240Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P307",
+    "ad": "Samsung Galaxy S24 FE 256GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 27499,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 12GB RAM, 64MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P308",
+    "ad": "Casper Nirvana C650 i7-13700H",
+    "kategori": "Laptop",
+    "fiyat": 24599,
+    "ozellikler": "i7-13700H, 8GB RAM, 1024GB SSD, 15.6 FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P309",
+    "ad": "Apple iPad Pro M4 256GB Wi-Fi + Cellular Gümüş",
+    "kategori": "Tablet",
+    "fiyat": 58799,
+    "ozellikler": "11 inç Ultra Retina XDR OLED, M4 çip, Face ID, ultra ince tasarım"
+  },
+  {
+    "id": "P310",
+    "ad": "Xiaomi Redmi Pad SE 128GB Wi-Fi Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 6099,
+    "ozellikler": "11 inç 90Hz FHD+, 8000mAh batarya, Dolby Atmos, metal gövde"
+  },
+  {
+    "id": "P311",
+    "ad": "Xiaomi Smart Band 9 Titanyum Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 1299,
+    "ozellikler": "1.62 inç AMOLED, 21 gün pil, 150+ spor modu, kalp atış takibi"
+  },
+  {
+    "id": "P312",
+    "ad": "TCL 50 5G 128GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 7299,
+    "ozellikler": "6.7 inç IPS LCD 90Hz, 8GB RAM, 50MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P313",
+    "ad": "Honor X8b 64GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 5899,
+    "ozellikler": "6.7 inç Dynamic AMOLED 2X, 12GB RAM, 50MP kamera, NFC desteği"
+  },
+  {
+    "id": "P314",
+    "ad": "Sony WH-CH720N Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 3699,
+    "ozellikler": "Aktif gürültü engelleme (ANC), Bluetooth 5.2, 35 saat pil ömrü, hafif kulak üstü"
+  },
+  {
+    "id": "P315",
+    "ad": "Apple iPhone 16 512GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 63899,
+    "ozellikler": "6.3 inç Super Retina XDR, A18 işlemci, 48MP ana kamera, USB-C bağlantı"
+  },
+  {
+    "id": "P316",
+    "ad": "Logitech C920 HD Pro Webcam Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 2469,
+    "ozellikler": "1080p 30fps, stereo mikrofon, otomatik ışık düzeltme, video konferans"
+  },
+  {
+    "id": "P317",
+    "ad": "Dell Inspiron 15 i7-13700H",
+    "kategori": "Laptop",
+    "fiyat": 30299,
+    "ozellikler": "i7-13700H, 32GB RAM, 512GB SSD, 14 inç FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P318",
+    "ad": "Anker Soundcore Q30 Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 2799,
+    "ozellikler": "Hibrit ANC, 40 saat pil ömrü, çift cihaz desteği, fiyat performans"
+  },
+  {
+    "id": "P319",
+    "ad": "Garmin Venu Sq 2 Titanyum Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 9199,
+    "ozellikler": "AMOLED, Body Battery, uyku skoru, 11 gün pil ömrü"
+  },
+  {
+    "id": "P320",
+    "ad": "Sony WH-CH720N Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 3899,
+    "ozellikler": "Aktif gürültü engelleme (ANC), Bluetooth 5.2, 35 saat pil ömrü, hafif kulak üstü"
+  },
+  {
+    "id": "P321",
+    "ad": "Lenovo Tab M11 128GB Wi-Fi + Cellular Gümüş",
+    "kategori": "Tablet",
+    "fiyat": 7799,
+    "ozellikler": "11 inç 90Hz, Lenovo Tab Pen dahil, 7040mAh, aile kullanımı"
+  },
+  {
+    "id": "P322",
+    "ad": "Huawei MatePad 11.5 128GB LTE Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 9499,
+    "ozellikler": "11.5 inç 120Hz, Snapdragon 7 Gen 1, 7700mAh, PaperMatte opsiyon"
+  },
+  {
+    "id": "P323",
+    "ad": "JBL Wave Beam Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 2199,
+    "ozellikler": "Kulak içi TWS, IP54, 32 saat pil, Smart Ambient"
+  },
+  {
+    "id": "P324",
+    "ad": "Dell G2724D 31.5 inç",
+    "kategori": "Monitör",
+    "fiyat": 8799,
+    "ozellikler": "165Hz yenileme hızı, 1ms GtG tepki süresi, IPS panel, FHD, göz koruma teknolojisi, oyun için ideal"
+  },
+  {
+    "id": "P325",
+    "ad": "Razer BlackWidow V4 Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 6549,
+    "ozellikler": "Mekanik yeşil switch, Chroma RGB, makro tuşlar, bilek desteği"
+  },
+  {
+    "id": "P326",
+    "ad": "MSI Modern 15 Core Ultra 5 125H",
+    "kategori": "Laptop",
+    "fiyat": 23299,
+    "ozellikler": "Core Ultra 5 125H, 16GB RAM, 512GB SSD, 14 inç FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P327",
+    "ad": "Oppo Reno 12 512GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 31599,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 8GB RAM, 50MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P328",
+    "ad": "Ugreen 9'u 1 Arada USB-C Hub Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 1379,
+    "ozellikler": "4K HDMI, 100W PD, SD kart okuyucu, Ethernet, 3x USB-A"
+  },
+  {
+    "id": "P329",
+    "ad": "Xiaomi Xiaomi 14T Pro 512GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 49699,
+    "ozellikler": "6.6 inç Dynamic AMOLED 2X, 8GB RAM, 64MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P330",
+    "ad": "Dell Inspiron 15 Ryzen 5 7535HS",
+    "kategori": "Laptop",
+    "fiyat": 27099,
+    "ozellikler": "Ryzen 5 7535HS, 16GB RAM, 512GB SSD, 15.6 FHD ekran, iş ve güvenlik özellikleri"
+  },
+  {
+    "id": "P331",
+    "ad": "Monster Huma H4 i7-13620H",
+    "kategori": "Laptop",
+    "fiyat": 23299,
+    "ozellikler": "i7-13620H, 16GB RAM, 512GB SSD, 15.6 FHD IPS ekran, günlük kullanım"
+  },
+  {
+    "id": "P332",
+    "ad": "TCL 50 5G 256GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 9599,
+    "ozellikler": "6.6 inç IPS LCD 90Hz, 8GB RAM, 50MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P333",
+    "ad": "Lenovo ThinkPad E14 i5-12450H",
+    "kategori": "Laptop",
+    "fiyat": 34799,
+    "ozellikler": "i5-12450H, 32GB RAM, 1024GB SSD, 15.6 FHD ekran, iş ve güvenlik özellikleri"
+  },
+  {
+    "id": "P334",
+    "ad": "MSI MAG 274UPF 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 9999,
+    "ozellikler": "144Hz yenileme hızı, 1ms tepki süresi, VA panel, QHD, G-Sync uyumlu, oyun için ideal"
+  },
+  {
+    "id": "P335",
+    "ad": "Google Pixel 8a 128GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 27099,
+    "ozellikler": "6.5 inç Dynamic AMOLED 2X, 8GB RAM, 108MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P336",
+    "ad": "AOC Q27G3XMN 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 8899,
+    "ozellikler": "100Hz yenileme hızı, 1ms GtG tepki süresi, Fast IPS panel, QHD, dahili hoparlör, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P337",
+    "ad": "Samsung Galaxy S24 Ultra 512GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 71499,
+    "ozellikler": "6.7 inç OLED 144Hz, 8GB RAM, 108MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P338",
+    "ad": "Samsung Galaxy Buds3 Pro Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 8099,
+    "ozellikler": "Akıllı ANC, 24bit Hi-Fi ses, IP57, yapay zeka çeviri"
+  },
+  {
+    "id": "P339",
+    "ad": "Xiaomi Pad 6 128GB LTE Mor",
+    "kategori": "Tablet",
+    "fiyat": 11299,
+    "ozellikler": "11 inç 144Hz 2.8K ekran, Snapdragon 870, 8840mAh, dörtlü hoparlör"
+  },
+  {
+    "id": "P340",
+    "ad": "HyperX QuadCast S Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 5669,
+    "ozellikler": "USB kondenser mikrofon, RGB, 4 kutup deseni, titreşim önleyici"
+  },
+  {
+    "id": "P341",
+    "ad": "LG UltraGear 27GR75Q 31.5 inç",
+    "kategori": "Monitör",
+    "fiyat": 10799,
+    "ozellikler": "75Hz yenileme hızı, 1ms GtG tepki süresi, Fast IPS panel, QHD, göz koruma teknolojisi, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P342",
+    "ad": "TCL 50 5G 128GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 8899,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 8GB RAM, 64MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P343",
+    "ad": "Lenovo IdeaPad Slim 3 i7-13620H",
+    "kategori": "Laptop",
+    "fiyat": 29599,
+    "ozellikler": "i7-13620H, 32GB RAM, 256GB SSD, 14 inç 2.8K OLED ekran, ofis ve öğrenci kullanımı"
+  },
+  {
+    "id": "P344",
+    "ad": "Honor 200 Lite 128GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 12899,
+    "ozellikler": "6.7 inç AMOLED 120Hz, 12GB RAM, 200MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P345",
+    "ad": "Samsung Galaxy Watch FE 40mm Gümüş Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 5599,
+    "ozellikler": "AMOLED ekran, uyku koçu, vücut kompozisyonu analizi, Bluetooth"
+  },
+  {
+    "id": "P346",
+    "ad": "Huawei Watch GT 5 46mm Gece Yarısı Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 6999,
+    "ozellikler": "14 gün pil ömrü, AMOLED, TruSense sağlık sistemi, çift frekans GPS"
+  },
+  {
+    "id": "P347",
+    "ad": "Xiaomi Pad 6 128GB LTE Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 10699,
+    "ozellikler": "11 inç 144Hz 2.8K ekran, Snapdragon 870, 8840mAh, dörtlü hoparlör"
+  },
+  {
+    "id": "P348",
+    "ad": "Samsung Galaxy Buds FE Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 2999,
+    "ozellikler": "ANC, kulak içi ergonomik tasarım, 21 saat pil, Galaxy entegrasyonu"
+  },
+  {
+    "id": "P349",
+    "ad": "Logitech G Pro X Superlight 2 Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 5199,
+    "ozellikler": "60g ultra hafif, HERO 2 sensör, Lightspeed kablosuz, e-spor faresi"
+  },
+  {
+    "id": "P350",
+    "ad": "Apple MacBook Air M2 13.6 16GB/512GB",
+    "kategori": "Laptop",
+    "fiyat": 69999,
+    "ozellikler": "16GB birleşik bellek, 512GB SSD, fansız sessiz tasarım, 15 saat pil ömrü"
+  },
+  {
+    "id": "P351",
+    "ad": "HyperX Cloud II Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 3099,
+    "ozellikler": "Oyuncu kulaklığı, sanal 7.1 surround, çıkarılabilir mikrofon, bellek köpüğü"
+  },
+  {
+    "id": "P352",
+    "ad": "Xiaomi Redmi Pad SE 128GB LTE Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 5999,
+    "ozellikler": "11 inç 90Hz FHD+, 8000mAh batarya, Dolby Atmos, metal gövde"
+  },
+  {
+    "id": "P353",
+    "ad": "Huawei Watch GT 5 46mm Gece Yarısı Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 7099,
+    "ozellikler": "14 gün pil ömrü, AMOLED, TruSense sağlık sistemi, çift frekans GPS"
+  },
+  {
+    "id": "P354",
+    "ad": "Acer Nitro V15 RTX 3050",
+    "kategori": "Laptop",
+    "fiyat": 32299,
+    "ozellikler": "i5-12450H, RTX 3050 4GB, 8GB RAM, 256GB SSD, 240Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P355",
+    "ad": "JBL Wave Beam Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 1899,
+    "ozellikler": "Kulak içi TWS, IP54, 32 saat pil, Smart Ambient"
+  },
+  {
+    "id": "P356",
+    "ad": "Apple Watch SE 2. Nesil 44mm Pembe Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 12199,
+    "ozellikler": "Retina ekran, kalp ritmi takibi, düşme algılama, suya dayanıklı 50m"
+  },
+  {
+    "id": "P357",
+    "ad": "Apple Watch SE 2. Nesil 44mm Yeşil Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 11699,
+    "ozellikler": "Retina ekran, kalp ritmi takibi, düşme algılama, suya dayanıklı 50m"
+  },
+  {
+    "id": "P358",
+    "ad": "Xiaomi Redmi Pad SE 128GB Wi-Fi Mor",
+    "kategori": "Tablet",
+    "fiyat": 5999,
+    "ozellikler": "11 inç 90Hz FHD+, 8000mAh batarya, Dolby Atmos, metal gövde"
+  },
+  {
+    "id": "P359",
+    "ad": "LG UltraGear 27GS60F 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 13199,
+    "ozellikler": "60Hz yenileme hızı, 1ms GtG tepki süresi, Fast IPS panel, 4K UHD, G-Sync uyumlu, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P360",
+    "ad": "ViewSonic VX2479-HD-PRO 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 5399,
+    "ozellikler": "75Hz yenileme hızı, 4ms tepki süresi, IPS panel, FHD, G-Sync uyumlu, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P361",
+    "ad": "Huawei Watch Fit 3 Siyah Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 4199,
+    "ozellikler": "1.82 inç AMOLED, 10 gün pil, 100+ antrenman modu, ultra ince"
+  },
+  {
+    "id": "P362",
+    "ad": "Philips 24E1N1100A 31.5 inç",
+    "kategori": "Monitör",
+    "fiyat": 15499,
+    "ozellikler": "60Hz yenileme hızı, 0.5ms tepki süresi, Fast IPS panel, 4K UHD, dahili hoparlör, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P363",
+    "ad": "AOC Q27G3XMN 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 14199,
+    "ozellikler": "144Hz yenileme hızı, 4ms tepki süresi, Fast IPS panel, 4K UHD, USB-C 65W, oyun için ideal"
+  },
+  {
+    "id": "P364",
+    "ad": "Samsung Galaxy S24 FE 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 29599,
+    "ozellikler": "6.8 inç OLED 144Hz, 6GB RAM, 108MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P365",
+    "ad": "Monster Huma H4 Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 34099,
+    "ozellikler": "Core Ultra 7 155H, 32GB RAM, 1024GB SSD, 15.6 FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P366",
+    "ad": "Marshall Major IV Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 5699,
+    "ozellikler": "80+ saat pil ömrü, kablosuz şarj, katlanabilir, ikonik tasarım"
+  },
+  {
+    "id": "P367",
+    "ad": "Logitech G102 Lightsync Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 779,
+    "ozellikler": "8000 DPI, RGB aydınlatma, 6 programlanabilir tuş, giriş seviyesi oyuncu faresi"
+  },
+  {
+    "id": "P368",
+    "ad": "Realme C67 128GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 6599,
+    "ozellikler": "6.7 inç AMOLED 120Hz, 8GB RAM, 108MP kamera, NFC desteği"
+  },
+  {
+    "id": "P369",
+    "ad": "Apple 20W USB-C Güç Adaptörü Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 859,
+    "ozellikler": "Hızlı şarj, iPhone ve iPad uyumlu, kompakt tasarım"
+  },
+  {
+    "id": "P370",
+    "ad": "Oppo A79 64GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 5199,
+    "ozellikler": "6.8 inç IPS LCD 90Hz, 12GB RAM, 50MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P371",
+    "ad": "Apple Watch Series 10 46mm Titanyum Silikon Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 18899,
+    "ozellikler": "Geniş açılı OLED, uyku apnesi bildirimi, EKG, hızlı şarj"
+  },
+  {
+    "id": "P372",
+    "ad": "Acer Swift Go 14 Ryzen 5 7535HS",
+    "kategori": "Laptop",
+    "fiyat": 26599,
+    "ozellikler": "Ryzen 5 7535HS, 32GB RAM, 256GB SSD, 15.6 FHD ekran, uzun pil ömrü"
+  },
+  {
+    "id": "P373",
+    "ad": "Samsung Galaxy Tab A9+ 64GB Wi-Fi Mavi",
+    "kategori": "Tablet",
+    "fiyat": 8399,
+    "ozellikler": "11 inç 90Hz ekran, dörtlü hoparlör, 7040mAh batarya, çocuk modu"
+  },
+  {
+    "id": "P374",
+    "ad": "Logitech MX Master 3S Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 3979,
+    "ozellikler": "8000 DPI sensör, sessiz tıklama, Bluetooth ve Logi Bolt, ergonomik yazılım geliştirici faresi"
+  },
+  {
+    "id": "P375",
+    "ad": "Oppo A79 64GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 5999,
+    "ozellikler": "6.7 inç Dynamic AMOLED 2X, 6GB RAM, 64MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P376",
+    "ad": "ASUS Vivobook S14 Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 32199,
+    "ozellikler": "Core Ultra 7 155H, 32GB RAM, 512GB SSD, 15.6 FHD IPS ekran, ofis ve öğrenci kullanımı"
+  },
+  {
+    "id": "P377",
+    "ad": "SteelSeries Arctis Nova 1 Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 2899,
+    "ozellikler": "Oyuncu kulaklığı, ClearCast mikrofon, çoklu platform, hafif çelik bant"
+  },
+  {
+    "id": "P378",
+    "ad": "Oppo Reno 12 256GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 24799,
+    "ozellikler": "6.6 inç Dynamic AMOLED 2X, 8GB RAM, 50MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P379",
+    "ad": "ViewSonic VX2479-HD-PRO 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 13899,
+    "ozellikler": "144Hz yenileme hızı, 1ms GtG tepki süresi, Fast IPS panel, 4K UHD, HDR10, oyun için ideal"
+  },
+  {
+    "id": "P380",
+    "ad": "Xiaomi Redmi Note 13 128GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 10299,
+    "ozellikler": "6.6 inç Dynamic AMOLED 2X, 8GB RAM, 200MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P381",
+    "ad": "Samsung Galaxy Tab S10+ 256GB Wi-Fi + Cellular Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 38499,
+    "ozellikler": "12.4 inç Dynamic AMOLED 2X, S Pen dahil, Galaxy AI, IP68"
+  },
+  {
+    "id": "P382",
+    "ad": "Ugreen 9'u 1 Arada USB-C Hub Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 1649,
+    "ozellikler": "4K HDMI, 100W PD, SD kart okuyucu, Ethernet, 3x USB-A"
+  },
+  {
+    "id": "P383",
+    "ad": "MSI Cyborg 15 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 61699,
+    "ozellikler": "i7-13620H, RTX 4070 8GB, 32GB RAM, 512GB SSD, 144Hz FHD ekran, rekabetçi oyun"
+  },
+  {
+    "id": "P384",
+    "ad": "HP Victus 16 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 55799,
+    "ozellikler": "Ryzen 7 7735HS, RTX 4070 8GB, 16GB RAM, 512GB SSD, 144Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P385",
+    "ad": "Sony WF-C700N Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 3799,
+    "ozellikler": "Kulak içi TWS, ANC, IPX4, 20 saat toplam pil"
+  },
+  {
+    "id": "P386",
+    "ad": "ASUS TUF Gaming F15 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 56399,
+    "ozellikler": "i7-13620H, RTX 4070 8GB, 16GB RAM, 1024GB SSD, 240Hz FHD ekran, rekabetçi oyun"
+  },
+  {
+    "id": "P387",
+    "ad": "Acer Predator Helios Neo 16 RTX 4070",
+    "kategori": "Laptop",
+    "fiyat": 61999,
+    "ozellikler": "Ryzen 5 7520U, RTX 4070 8GB, 32GB RAM, 512GB SSD, 240Hz FHD ekran, rekabetçi oyun"
+  },
+  {
+    "id": "P388",
+    "ad": "Xiaomi Poco X6 Pro 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 20999,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 8GB RAM, 64MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P389",
+    "ad": "Philips 24E1N1100A 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 4999,
+    "ozellikler": "100Hz yenileme hızı, 0.5ms tepki süresi, Fast IPS panel, FHD, pivot ayak, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P390",
+    "ad": "Anker 737 PowerCore 24K Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 3919,
+    "ozellikler": "24000mAh, 140W çıkış, akıllı ekran, laptop şarj desteği"
+  },
+  {
+    "id": "P391",
+    "ad": "HyperX QuadCast S Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 4749,
+    "ozellikler": "USB kondenser mikrofon, RGB, 4 kutup deseni, titreşim önleyici"
+  },
+  {
+    "id": "P392",
+    "ad": "ASUS Vivobook 15 Core Ultra 5 125H",
+    "kategori": "Laptop",
+    "fiyat": 27799,
+    "ozellikler": "Core Ultra 5 125H, 16GB RAM, 512GB SSD, 15.6 FHD ekran, günlük kullanım"
+  },
+  {
+    "id": "P393",
+    "ad": "Acer Predator Helios Neo 16 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 42299,
+    "ozellikler": "Core Ultra 7 155H, RTX 4050 6GB, 32GB RAM, 512GB SSD, 240Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P394",
+    "ad": "ASUS Zenbook 14 OLED i7-13620H",
+    "kategori": "Laptop",
+    "fiyat": 26999,
+    "ozellikler": "i7-13620H, 16GB RAM, 512GB SSD, 15.6 FHD ekran, ofis ve öğrenci kullanımı"
+  },
+  {
+    "id": "P395",
+    "ad": "Bose QuietComfort Ultra Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 13199,
+    "ozellikler": "Birinci sınıf ANC, Immersive Audio, 24 saat pil, premium konfor"
+  },
+  {
+    "id": "P396",
+    "ad": "Xiaomi Redmi Note 13 Pro 512GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 23799,
+    "ozellikler": "6.6 inç IPS LCD 90Hz, 6GB RAM, 50MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P397",
+    "ad": "MSI MAG G244F 34 inç",
+    "kategori": "Monitör",
+    "fiyat": 18299,
+    "ozellikler": "180Hz yenileme hızı, 1ms GtG tepki süresi, VA panel, UWQHD, AMD FreeSync Premium, oyun için ideal"
+  },
+  {
+    "id": "P398",
+    "ad": "Huawei MatePad 11.5 128GB Wi-Fi Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 10499,
+    "ozellikler": "11.5 inç 120Hz, Snapdragon 7 Gen 1, 7700mAh, PaperMatte opsiyon"
+  },
+  {
+    "id": "P399",
+    "ad": "ASUS Vivobook S14 i5-12450H",
+    "kategori": "Laptop",
+    "fiyat": 17899,
+    "ozellikler": "i5-12450H, 8GB RAM, 256GB SSD, 14 inç 2.8K OLED ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P400",
+    "ad": "Huawei Watch Fit 3 Gümüş Spor Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 4499,
+    "ozellikler": "1.82 inç AMOLED, 10 gün pil, 100+ antrenman modu, ultra ince"
+  },
+  {
+    "id": "P401",
+    "ad": "Bose QuietComfort Ultra Siyah",
+    "kategori": "Kulaklık",
+    "fiyat": 14199,
+    "ozellikler": "Birinci sınıf ANC, Immersive Audio, 24 saat pil, premium konfor"
+  },
+  {
+    "id": "P402",
+    "ad": "Amazfit GTR 4 Gece Yarısı Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 4899,
+    "ozellikler": "1.43 inç AMOLED, 14 gün pil, çift bant GPS, Alexa desteği"
+  },
+  {
+    "id": "P403",
+    "ad": "MSI Cyborg 15 RTX 3050",
+    "kategori": "Laptop",
+    "fiyat": 42199,
+    "ozellikler": "Ryzen 7 7735HS, RTX 3050 4GB, 32GB RAM, 1024GB SSD, 165Hz FHD ekran, gelişmiş soğutma sistemi"
+  },
+  {
+    "id": "P404",
+    "ad": "Realme GT 6 512GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 34699,
+    "ozellikler": "6.8 inç AMOLED 120Hz, 12GB RAM, 50MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P405",
+    "ad": "Logitech MX Keys S Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 4069,
+    "ozellikler": "Arkadan aydınlatmalı akıllı tuşlar, çoklu cihaz, USB-C şarj, sessiz yazım"
+  },
+  {
+    "id": "P406",
+    "ad": "Samsung T7 Taşınabilir SSD 1TB Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 4399,
+    "ozellikler": "1050 MB/s okuma, USB 3.2 Gen2, alüminyum kasa, şifre koruması"
+  },
+  {
+    "id": "P407",
+    "ad": "Monster Tulpar T5 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 42799,
+    "ozellikler": "i7-13620H, RTX 4050 6GB, 16GB RAM, 512GB SSD, 144Hz FHD ekran, oyun ve yapay zeka geliştirme"
+  },
+  {
+    "id": "P408",
+    "ad": "Razer Kiyo X Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 2349,
+    "ozellikler": "1080p 30fps / 720p 60fps, otomatik odak, yayıncılar için ideal"
+  },
+  {
+    "id": "P409",
+    "ad": "SteelSeries Apex 3 TKL Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 2389,
+    "ozellikler": "IP32 suya dayanıklı, sessiz whisper switch, RGB, TKL tasarım"
+  },
+  {
+    "id": "P410",
+    "ad": "Apple iPhone 13 256GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 37599,
+    "ozellikler": "6.1 inç Super Retina XDR, A16 Bionic işlemci, 48MP ana kamera, MagSafe şarj"
+  },
+  {
+    "id": "P411",
+    "ad": "Rampage KB-R59 Mekanik Klavye Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 949,
+    "ozellikler": "Mavi switch, gökkuşağı aydınlatma, metal gövde, Türkçe Q"
+  },
+  {
+    "id": "P412",
+    "ad": "Honor 200 Lite 256GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 14299,
+    "ozellikler": "6.6 inç OLED 144Hz, 12GB RAM, 108MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P413",
+    "ad": "Dell S2721DGF 34 inç",
+    "kategori": "Monitör",
+    "fiyat": 20099,
+    "ozellikler": "240Hz yenileme hızı, 1ms GtG tepki süresi, IPS panel, UWQHD, AMD FreeSync Premium, oyun için ideal"
+  },
+  {
+    "id": "P414",
+    "ad": "Lenovo IdeaPad Slim 5 Ryzen 5 7520U",
+    "kategori": "Laptop",
+    "fiyat": 25799,
+    "ozellikler": "Ryzen 5 7520U, 16GB RAM, 256GB SSD, 14 inç FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P415",
+    "ad": "Google Pixel 8a 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 32499,
+    "ozellikler": "6.5 inç IPS LCD 90Hz, 12GB RAM, 50MP kamera, NFC desteği"
+  },
+  {
+    "id": "P416",
+    "ad": "Anker Soundcore Liberty 4 NC Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 2899,
+    "ozellikler": "Uyarlanabilir ANC, LDAC, 50 saat toplam pil, kablosuz şarj"
+  },
+  {
+    "id": "P417",
+    "ad": "Dell Inspiron 15 Core Ultra 7 155H",
+    "kategori": "Laptop",
+    "fiyat": 31899,
+    "ozellikler": "Core Ultra 7 155H, 32GB RAM, 1024GB SSD, 15.6 FHD IPS ekran, iş ve güvenlik özellikleri"
+  },
+  {
+    "id": "P418",
+    "ad": "Apple AirPods Pro 2 Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 9999,
+    "ozellikler": "Aktif gürültü engelleme, şeffaf mod, MagSafe kutu, kişiselleştirilmiş uzamsal ses"
+  },
+  {
+    "id": "P419",
+    "ad": "Samsung Galaxy S24 FE 256GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 27899,
+    "ozellikler": "6.6 inç OLED 144Hz, 8GB RAM, 64MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P420",
+    "ad": "Apple iPad Air M2 128GB Wi-Fi Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 32199,
+    "ozellikler": "11 inç Liquid Retina, M2 çip, Touch ID, 12MP yatay ön kamera"
+  },
+  {
+    "id": "P421",
+    "ad": "Samsung Galaxy Z Flip6 256GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 55599,
+    "ozellikler": "6.8 inç AMOLED 120Hz, 8GB RAM, 108MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P422",
+    "ad": "Lenovo LOQ 15 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 37499,
+    "ozellikler": "Ryzen 5 7535HS, RTX 4050 6GB, 8GB RAM, 256GB SSD, 165Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P423",
+    "ad": "ViewSonic VX2479-HD-PRO 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 4399,
+    "ozellikler": "144Hz yenileme hızı, 1ms tepki süresi, Fast IPS panel, FHD, AMD FreeSync Premium, oyun için ideal"
+  },
+  {
+    "id": "P424",
+    "ad": "Realme GT 6 512GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 31799,
+    "ozellikler": "6.5 inç IPS LCD 90Hz, 8GB RAM, 64MP kamera, NFC desteği"
+  },
+  {
+    "id": "P425",
+    "ad": "Apple Watch SE 2. Nesil 44mm Gümüş Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 10299,
+    "ozellikler": "Retina ekran, kalp ritmi takibi, düşme algılama, suya dayanıklı 50m"
+  },
+  {
+    "id": "P426",
+    "ad": "HP 250 G9 Ryzen 5 7535HS",
+    "kategori": "Laptop",
+    "fiyat": 31499,
+    "ozellikler": "Ryzen 5 7535HS, 32GB RAM, 1024GB SSD, 14 inç 2.8K OLED ekran, iş ve güvenlik özellikleri"
+  },
+  {
+    "id": "P427",
+    "ad": "Philips 27M1N3200ZA 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 6299,
+    "ozellikler": "144Hz yenileme hızı, 1ms GtG tepki süresi, VA panel, FHD, USB-C 65W, oyun için ideal"
+  },
+  {
+    "id": "P428",
+    "ad": "Samsung Galaxy Watch7 44mm Gümüş Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 10599,
+    "ozellikler": "Super AMOLED, BioActive sensör, enerji skoru, safir kristal"
+  },
+  {
+    "id": "P429",
+    "ad": "Logitech G435 Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 2299,
+    "ozellikler": "Kablosuz oyuncu kulaklığı, 165g hafif, Bluetooth ve Lightspeed, 18 saat pil"
+  },
+  {
+    "id": "P430",
+    "ad": "HP ProBook 450 Core Ultra 5 125H",
+    "kategori": "Laptop",
+    "fiyat": 19699,
+    "ozellikler": "Core Ultra 5 125H, 16GB RAM, 256GB SSD, 15.6 FHD ekran, ofis ve öğrenci kullanımı"
+  },
+  {
+    "id": "P431",
+    "ad": "SanDisk Extreme Portable SSD 2TB Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 7379,
+    "ozellikler": "1050 MB/s, IP65 toz ve su dayanıklı, 3 metre düşme koruması"
+  },
+  {
+    "id": "P432",
+    "ad": "Samsung T7 Taşınabilir SSD 1TB Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 3949,
+    "ozellikler": "1050 MB/s okuma, USB 3.2 Gen2, alüminyum kasa, şifre koruması"
+  },
+  {
+    "id": "P433",
+    "ad": "MSI MAG 274UPF 31.5 inç",
+    "kategori": "Monitör",
+    "fiyat": 16599,
+    "ozellikler": "60Hz yenileme hızı, 0.5ms tepki süresi, Fast IPS panel, 4K UHD, göz koruma teknolojisi, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P434",
+    "ad": "Sony WH-1000XM5 Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 13499,
+    "ozellikler": "Sektör lideri ANC, 30 saat pil ömrü, LDAC desteği, çoklu mikrofon"
+  },
+  {
+    "id": "P435",
+    "ad": "HyperX Cloud II Siyah",
+    "kategori": "Kulaklık",
+    "fiyat": 3099,
+    "ozellikler": "Oyuncu kulaklığı, sanal 7.1 surround, çıkarılabilir mikrofon, bellek köpüğü"
+  },
+  {
+    "id": "P436",
+    "ad": "Garmin Forerunner 265 Siyah Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 14899,
+    "ozellikler": "AMOLED koşu saati, antrenman hazırlığı, HRV durumu, 13 gün pil"
+  },
+  {
+    "id": "P437",
+    "ad": "Realme C67 128GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 7299,
+    "ozellikler": "6.7 inç OLED 144Hz, 8GB RAM, 50MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P438",
+    "ad": "Acer Aspire 5 Ryzen 5 7535HS",
+    "kategori": "Laptop",
+    "fiyat": 30199,
+    "ozellikler": "Ryzen 5 7535HS, 32GB RAM, 512GB SSD, 15.6 FHD IPS ekran, günlük kullanım"
+  },
+  {
+    "id": "P439",
+    "ad": "Razer BlackWidow V4 Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 6829,
+    "ozellikler": "Mekanik yeşil switch, Chroma RGB, makro tuşlar, bilek desteği"
+  },
+  {
+    "id": "P440",
+    "ad": "Lenovo ThinkBook 15 i7-13700H",
+    "kategori": "Laptop",
+    "fiyat": 19399,
+    "ozellikler": "i7-13700H, 8GB RAM, 512GB SSD, 15.6 FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P441",
+    "ad": "Samsung Galaxy Buds FE Pembe",
+    "kategori": "Kulaklık",
+    "fiyat": 3099,
+    "ozellikler": "ANC, kulak içi ergonomik tasarım, 21 saat pil, Galaxy entegrasyonu"
+  },
+  {
+    "id": "P442",
+    "ad": "ASUS Vivobook S14 i5-13420H",
+    "kategori": "Laptop",
+    "fiyat": 19099,
+    "ozellikler": "i5-13420H, 8GB RAM, 512GB SSD, 14 inç 2.8K OLED ekran, hafif kasa"
+  },
+  {
+    "id": "P443",
+    "ad": "Samsung Galaxy S24 128GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 37299,
+    "ozellikler": "6.8 inç OLED 144Hz, 6GB RAM, 108MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P444",
+    "ad": "Samsung Galaxy A15 64GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 3299,
+    "ozellikler": "6.5 inç Dynamic AMOLED 2X, 12GB RAM, 50MP kamera, 67W hızlı şarj"
+  },
+  {
+    "id": "P445",
+    "ad": "Marshall Major IV Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 4999,
+    "ozellikler": "80+ saat pil ömrü, kablosuz şarj, katlanabilir, ikonik tasarım"
+  },
+  {
+    "id": "P446",
+    "ad": "Logitech G435 Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 2199,
+    "ozellikler": "Kablosuz oyuncu kulaklığı, 165g hafif, Bluetooth ve Lightspeed, 18 saat pil"
+  },
+  {
+    "id": "P447",
+    "ad": "Sony WH-CH720N Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 3799,
+    "ozellikler": "Aktif gürültü engelleme (ANC), Bluetooth 5.2, 35 saat pil ömrü, hafif kulak üstü"
+  },
+  {
+    "id": "P448",
+    "ad": "SanDisk Extreme Portable SSD 2TB Grafit",
+    "kategori": "Aksesuar",
+    "fiyat": 6199,
+    "ozellikler": "1050 MB/s, IP65 toz ve su dayanıklı, 3 metre düşme koruması"
+  },
+  {
+    "id": "P449",
+    "ad": "Anker Soundcore Q30 Lacivert",
+    "kategori": "Kulaklık",
+    "fiyat": 2799,
+    "ozellikler": "Hibrit ANC, 40 saat pil ömrü, çift cihaz desteği, fiyat performans"
+  },
+  {
+    "id": "P450",
+    "ad": "Ergonomik Alüminyum Laptop Standı Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 589,
+    "ozellikler": "6 kademe yükseklik, katlanabilir, ısı dağıtımı, taşınabilir"
+  },
+  {
+    "id": "P451",
+    "ad": "Anker Soundcore Q30 Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 2799,
+    "ozellikler": "Hibrit ANC, 40 saat pil ömrü, çift cihaz desteği, fiyat performans"
+  },
+  {
+    "id": "P452",
+    "ad": "BenQ MOBIUZ EX2710Q 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 6099,
+    "ozellikler": "240Hz yenileme hızı, 1ms tepki süresi, VA panel, FHD, pivot ayak, oyun için ideal"
+  },
+  {
+    "id": "P453",
+    "ad": "Apple Watch Ultra 2 49mm Gece Yarısı Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 35799,
+    "ozellikler": "Titanyum kasa, 36 saat pil, çift frekans GPS, dalış bilgisayarı"
+  },
+  {
+    "id": "P454",
+    "ad": "Keychron K2 Pro Beyaz",
+    "kategori": "Aksesuar",
+    "fiyat": 4389,
+    "ozellikler": "Hot-swap mekanik klavye, QMK/VIA, Bluetooth ve kablolu, Mac/Windows uyumlu"
+  },
+  {
+    "id": "P455",
+    "ad": "Sony WF-C700N Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 2999,
+    "ozellikler": "Kulak içi TWS, ANC, IPX4, 20 saat toplam pil"
+  },
+  {
+    "id": "P456",
+    "ad": "Baseus 65W GaN Şarj Aleti Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 1269,
+    "ozellikler": "3 portlu GaN teknolojisi, laptop ve telefon şarjı, kompakt boyut"
+  },
+  {
+    "id": "P457",
+    "ad": "Oppo Reno 11 F 512GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 25999,
+    "ozellikler": "6.6 inç IPS LCD 90Hz, 8GB RAM, 64MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P458",
+    "ad": "Baseus 65W GaN Şarj Aleti Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 1279,
+    "ozellikler": "3 portlu GaN teknolojisi, laptop ve telefon şarjı, kompakt boyut"
+  },
+  {
+    "id": "P459",
+    "ad": "Casper Nirvana C650 Ryzen 7 7735HS",
+    "kategori": "Laptop",
+    "fiyat": 26399,
+    "ozellikler": "Ryzen 7 7735HS, 16GB RAM, 512GB SSD, 15.6 FHD ekran, günlük kullanım"
+  },
+  {
+    "id": "P460",
+    "ad": "LG UltraGear 27GR75Q 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 5499,
+    "ozellikler": "180Hz yenileme hızı, 1ms GtG tepki süresi, IPS panel, FHD, göz koruma teknolojisi, oyun için ideal"
+  },
+  {
+    "id": "P461",
+    "ad": "Laptop Soğutucu Stand 6 Fanlı Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 869,
+    "ozellikler": "6 sessiz fan, ayarlanabilir yükseklik, LED aydınlatma, 17 inçe kadar"
+  },
+  {
+    "id": "P462",
+    "ad": "Samsung Galaxy Tab A9+ 64GB Wi-Fi Uzay Grisi",
+    "kategori": "Tablet",
+    "fiyat": 8199,
+    "ozellikler": "11 inç 90Hz ekran, dörtlü hoparlör, 7040mAh batarya, çocuk modu"
+  },
+  {
+    "id": "P463",
+    "ad": "Xiaomi Redmi Note 13 Pro 256GB Yeşil",
+    "kategori": "Telefon",
+    "fiyat": 18499,
+    "ozellikler": "6.6 inç AMOLED 120Hz, 6GB RAM, 64MP kamera, 45W süper hızlı şarj"
+  },
+  {
+    "id": "P464",
+    "ad": "Philips 24E1N1100A 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 14499,
+    "ozellikler": "60Hz yenileme hızı, 4ms tepki süresi, VA panel, 4K UHD, HDR10, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P465",
+    "ad": "MSI MAG G244F 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 3199,
+    "ozellikler": "75Hz yenileme hızı, 4ms tepki süresi, VA panel, FHD, pivot ayak, ofis ve multimedya için ideal"
+  },
+  {
+    "id": "P466",
+    "ad": "Huawei Watch GT 5 46mm Gümüş Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 8299,
+    "ozellikler": "14 gün pil ömrü, AMOLED, TruSense sağlık sistemi, çift frekans GPS"
+  },
+  {
+    "id": "P467",
+    "ad": "MSI Cyborg 15 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 40699,
+    "ozellikler": "Ryzen 5 7535HS, RTX 4050 6GB, 16GB RAM, 256GB SSD, 165Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P468",
+    "ad": "Samsung Galaxy S24 128GB Beyaz",
+    "kategori": "Telefon",
+    "fiyat": 38599,
+    "ozellikler": "6.5 inç IPS LCD 90Hz, 8GB RAM, 200MP kamera, 5000mAh batarya"
+  },
+  {
+    "id": "P469",
+    "ad": "Keychron K2 Pro Mavi",
+    "kategori": "Aksesuar",
+    "fiyat": 3949,
+    "ozellikler": "Hot-swap mekanik klavye, QMK/VIA, Bluetooth ve kablolu, Mac/Windows uyumlu"
+  },
+  {
+    "id": "P470",
+    "ad": "Samsung Odyssey G6 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 8999,
+    "ozellikler": "180Hz yenileme hızı, 1ms GtG tepki süresi, IPS panel, QHD, USB-C 65W, oyun için ideal"
+  },
+  {
+    "id": "P471",
+    "ad": "Samsung Odyssey G3 27 inç",
+    "kategori": "Monitör",
+    "fiyat": 5999,
+    "ozellikler": "144Hz yenileme hızı, 4ms tepki süresi, IPS panel, FHD, USB-C 65W, oyun için ideal"
+  },
+  {
+    "id": "P472",
+    "ad": "Razer Kiyo X Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 2319,
+    "ozellikler": "1080p 30fps / 720p 60fps, otomatik odak, yayıncılar için ideal"
+  },
+  {
+    "id": "P473",
+    "ad": "Lenovo Tab M11 128GB LTE Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 8199,
+    "ozellikler": "11 inç 90Hz, Lenovo Tab Pen dahil, 7040mAh, aile kullanımı"
+  },
+  {
+    "id": "P474",
+    "ad": "Monster Abra A5 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 46699,
+    "ozellikler": "i7-13620H, RTX 4050 6GB, 32GB RAM, 512GB SSD, 144Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P475",
+    "ad": "Samsung Galaxy Tab S10+ 256GB Wi-Fi + Cellular Mor",
+    "kategori": "Tablet",
+    "fiyat": 38799,
+    "ozellikler": "12.4 inç Dynamic AMOLED 2X, S Pen dahil, Galaxy AI, IP68"
+  },
+  {
+    "id": "P476",
+    "ad": "Casper Excalibur G770 RTX 3050",
+    "kategori": "Laptop",
+    "fiyat": 41299,
+    "ozellikler": "Core Ultra 7 155H, RTX 3050 4GB, 32GB RAM, 1024GB SSD, 165Hz FHD ekran, gelişmiş soğutma sistemi"
+  },
+  {
+    "id": "P477",
+    "ad": "Anker Soundcore Q30 Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 2299,
+    "ozellikler": "Hibrit ANC, 40 saat pil ömrü, çift cihaz desteği, fiyat performans"
+  },
+  {
+    "id": "P478",
+    "ad": "Samsung Odyssey G5 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 9999,
+    "ozellikler": "165Hz yenileme hızı, 1ms tepki süresi, Fast IPS panel, QHD, HDR10, oyun için ideal"
+  },
+  {
+    "id": "P479",
+    "ad": "Oppo Reno 12 256GB Siyah",
+    "kategori": "Telefon",
+    "fiyat": 24499,
+    "ozellikler": "6.7 inç Dynamic AMOLED 2X, 6GB RAM, 200MP kamera, NFC desteği"
+  },
+  {
+    "id": "P480",
+    "ad": "SteelSeries Arctis Nova 1 Mavi",
+    "kategori": "Kulaklık",
+    "fiyat": 2499,
+    "ozellikler": "Oyuncu kulaklığı, ClearCast mikrofon, çoklu platform, hafif çelik bant"
+  },
+  {
+    "id": "P481",
+    "ad": "Apple Watch SE 2. Nesil 44mm Pembe Metal Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 11199,
+    "ozellikler": "Retina ekran, kalp ritmi takibi, düşme algılama, suya dayanıklı 50m"
+  },
+  {
+    "id": "P482",
+    "ad": "Logitech G435 Beyaz",
+    "kategori": "Kulaklık",
+    "fiyat": 2399,
+    "ozellikler": "Kablosuz oyuncu kulaklığı, 165g hafif, Bluetooth ve Lightspeed, 18 saat pil"
+  },
+  {
+    "id": "P483",
+    "ad": "Apple MacBook Air M3 13.6 16GB/512GB",
+    "kategori": "Laptop",
+    "fiyat": 41999,
+    "ozellikler": "16GB birleşik bellek, 512GB SSD, Liquid Retina ekran, 18 saat pil ömrü"
+  },
+  {
+    "id": "P484",
+    "ad": "Casper Nirvana C650 i5-12450H",
+    "kategori": "Laptop",
+    "fiyat": 25299,
+    "ozellikler": "i5-12450H, 16GB RAM, 1024GB SSD, 14 inç FHD ekran, parmak izi okuyucu"
+  },
+  {
+    "id": "P485",
+    "ad": "Logitech C920 HD Pro Webcam Gri",
+    "kategori": "Aksesuar",
+    "fiyat": 2879,
+    "ozellikler": "1080p 30fps, stereo mikrofon, otomatik ışık düzeltme, video konferans"
+  },
+  {
+    "id": "P486",
+    "ad": "Oppo Reno 12 256GB Gri",
+    "kategori": "Telefon",
+    "fiyat": 25999,
+    "ozellikler": "6.8 inç OLED 144Hz, 12GB RAM, 50MP kamera, IP68 suya dayanıklı"
+  },
+  {
+    "id": "P487",
+    "ad": "Apple iPad 10. Nesil 64GB Wi-Fi + Cellular Yeşil",
+    "kategori": "Tablet",
+    "fiyat": 17199,
+    "ozellikler": "10.9 inç Liquid Retina, A14 Bionic, USB-C, Apple Pencil desteği"
+  },
+  {
+    "id": "P488",
+    "ad": "Samsung Galaxy A55 512GB Mor",
+    "kategori": "Telefon",
+    "fiyat": 26099,
+    "ozellikler": "6.5 inç Dynamic AMOLED 2X, 12GB RAM, 200MP kamera, yapay zeka destekli kamera"
+  },
+  {
+    "id": "P489",
+    "ad": "BenQ GW2490 24 inç",
+    "kategori": "Monitör",
+    "fiyat": 9299,
+    "ozellikler": "240Hz yenileme hızı, 0.5ms tepki süresi, VA panel, QHD, pivot ayak, oyun için ideal"
+  },
+  {
+    "id": "P490",
+    "ad": "SteelSeries Arctis Nova 1 Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 2499,
+    "ozellikler": "Oyuncu kulaklığı, ClearCast mikrofon, çoklu platform, hafif çelik bant"
+  },
+  {
+    "id": "P491",
+    "ad": "Monster Abra A5 RTX 3050",
+    "kategori": "Laptop",
+    "fiyat": 33099,
+    "ozellikler": "Ryzen 5 7535HS, RTX 3050 4GB, 8GB RAM, 512GB SSD, 144Hz FHD ekran, gelişmiş soğutma sistemi"
+  },
+  {
+    "id": "P492",
+    "ad": "JBL Tune 520BT Gri",
+    "kategori": "Kulaklık",
+    "fiyat": 1499,
+    "ozellikler": "57 saat pil ömrü, Bluetooth 5.3, hızlı şarj, katlanabilir tasarım"
+  },
+  {
+    "id": "P493",
+    "ad": "Logitech MX Master 3S Siyah",
+    "kategori": "Aksesuar",
+    "fiyat": 4199,
+    "ozellikler": "8000 DPI sensör, sessiz tıklama, Bluetooth ve Logi Bolt, ergonomik yazılım geliştirici faresi"
+  },
+  {
+    "id": "P494",
+    "ad": "TCL 40 SE 64GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 999,
+    "ozellikler": "6.8 inç Dynamic AMOLED 2X, 6GB RAM, 200MP kamera, NFC desteği"
+  },
+  {
+    "id": "P495",
+    "ad": "Logitech Desk Mat Studio Gümüş",
+    "kategori": "Aksesuar",
+    "fiyat": 799,
+    "ozellikler": "Kaymaz taban, su itici yüzey, geniş masa pedi, fare ve klavye için"
+  },
+  {
+    "id": "P496",
+    "ad": "ViewSonic VA2732-H 23.8 inç",
+    "kategori": "Monitör",
+    "fiyat": 4099,
+    "ozellikler": "144Hz yenileme hızı, 0.5ms tepki süresi, VA panel, FHD, AMD FreeSync Premium, oyun için ideal"
+  },
+  {
+    "id": "P497",
+    "ad": "Casper Excalibur G770 RTX 4060",
+    "kategori": "Laptop",
+    "fiyat": 43399,
+    "ozellikler": "Core Ultra 7 155H, RTX 4060 8GB, 8GB RAM, 512GB SSD, 240Hz FHD ekran, rekabetçi oyun"
+  },
+  {
+    "id": "P498",
+    "ad": "Oppo Reno 11 F 256GB Mavi",
+    "kategori": "Telefon",
+    "fiyat": 19699,
+    "ozellikler": "6.6 inç IPS LCD 90Hz, 8GB RAM, 64MP kamera, NFC desteği"
+  },
+  {
+    "id": "P499",
+    "ad": "HP Victus 16 RTX 4050",
+    "kategori": "Laptop",
+    "fiyat": 37599,
+    "ozellikler": "Ryzen 7 7735HS, RTX 4050 6GB, 16GB RAM, 512GB SSD, 240Hz FHD ekran, oyun ve içerik üretimi"
+  },
+  {
+    "id": "P500",
+    "ad": "Xiaomi Smart Band 9 Gümüş Örgü Kordon",
+    "kategori": "Akıllı Saat",
+    "fiyat": 1199,
+    "ozellikler": "1.62 inç AMOLED, 21 gün pil, 150+ spor modu, kalp atış takibi"
+  }
 ]
