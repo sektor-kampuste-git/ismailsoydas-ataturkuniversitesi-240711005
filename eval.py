@@ -296,7 +296,7 @@ class TechnoAgentEvaluator:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Techno Agent AI Eval Runner")
-    parser.add_argument("--dataset", default="eval_dataset_2.json", help="Eval veri seti JSON yolu")
+    parser.add_argument("--dataset", default="eval_dataset.json", help="Eval veri seti JSON yolu")
     parser.add_argument("--model", default="gemini-3.5-flash-lite", help="Test edilecek Gemini modeli")
     parser.add_argument("--delay", type=float, default=2.0, help="İstekler arası bekleme süresi (saniye)")
     parser.add_argument("--limit", type=int, default=None, help="İlk N örneği çalıştır (hızlı test için)")
