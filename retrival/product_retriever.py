@@ -1,6 +1,6 @@
 from supabase import create_client
 from pydantic_some_data import SupabaseConfig, ModelConfig, ThresholdConfig, GeminiConfig, GeminiPayload
-
+import math
 
 class ProductRetriever(object):
     def __init__(self, sc: SupabaseConfig, mc: ModelConfig, tc: ThresholdConfig, search_size: str = "orta"):
@@ -36,8 +36,13 @@ class ProductRetriever(object):
         except Exception as err:
             raise RuntimeError(f"Supabase vektör arama hatası: {err}")
 
-        if resp.data and len(resp.data) > 0:
-            best_row = resp.data[0]
+        valid_rows = [
+            row for row in (resp.data or [])
+            if row.get("similarity") is not None and math.isfinite(float(row["similarity"])) #sonsuz eleman veya nan değer varsa False dönderir
+        ]
+        
+        if valid_rows:
+            best_row = valid_rows[0]
             top_scores = round(float(best_row["similarity"]), 4)
             query_inf = best_row["query"] if top_scores >= threshold_val else None
         else:
