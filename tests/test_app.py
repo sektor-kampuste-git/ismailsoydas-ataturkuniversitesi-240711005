@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 sys.modules["sentence_transformers"] = MagicMock()
 sys.modules["retrival.local_retriever"] = MagicMock()
 sys.modules["supabase"] = MagicMock()
+sys.modules["ethical_system.ethical_control"] = MagicMock()
 
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
