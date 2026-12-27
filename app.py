@@ -1,6 +1,6 @@
+import spaces
 import gradio as gr
 from main import main as run_recommend, QueryRequest
-import spaces
 
 @spaces.GPU
 def _dummy_gpu():
