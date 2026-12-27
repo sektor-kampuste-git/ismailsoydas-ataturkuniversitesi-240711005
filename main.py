@@ -33,7 +33,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# --- Tek seferlik (Global) yüklemeler ---
 model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+lang_object = Translate_Prompt(None)
+local_retriever = LocalProductRetriever(model=model, json_path="products.json")
 
 SYSTEM_INSTRUCTIONS = [
     "Sen teknik ürün ve donanım önerileri sunan uzman bir yapay zeka asistanısın.",
@@ -41,7 +44,28 @@ SYSTEM_INSTRUCTIONS = [
     "Sadece sana verilen ürün listesindeki ürünleri öner ve her önerinin sonunda mutlaka [Kaynak: <id> - <ad>] şeklinde kaynak göster.",
 ]
 
-local_retriever = LocalProductRetriever(model=model, json_path="products.json")
+supabase_url = os.getenv("SUPABASE_URL", "").strip()
+supabase_key = os.getenv("SUPABASE_KEY", "").strip()
+
+if supabase_url and supabase_key:
+    sc = SupabaseConfig(
+        supabase_url=SecretStr(supabase_url),
+        supabase_key=SecretStr(supabase_key),
+        table_name="Electronic_Tools_Table",
+    )
+    tc = ThresholdConfig(
+        main_threshold_value=SecretStr(os.getenv("MAIN_THRESHOLD_VALUE")),
+        threshold_value=SecretStr(os.getenv("THRESHOLD_VALUE_NEG")),
+        threshold_block=SecretStr(os.getenv("THRESHOLD_BLOCK")),
+        ethical_threshold=SecretStr(os.getenv("THRESHOLD_VALUE_NEG")),
+        sliding_window=30,
+        chunk_size=1000,
+    )
+    ethical_control = EthicalControl(sbc=sc, model=model)
+else:
+    sc = None
+    tc = None
+    ethical_control = None
 
 
 class QueryRequest(BaseModel):
@@ -57,7 +81,6 @@ def health_check():
 
 @app.post("/recommend", response_model=UserResponseSchema)
 def main(rec: QueryRequest):
-    lang_object = Translate_Prompt(None)
     top_lang, translated_prompt = lang_object.translate_query(rec.query)
 
     sys_instructions = "\n".join(SYSTEM_INSTRUCTIONS).format(top_lang)
@@ -79,23 +102,7 @@ def main(rec: QueryRequest):
         for p in top_products
     )
 
-    supabase_url = os.getenv("SUPABASE_URL", "").strip()
-    supabase_key = os.getenv("SUPABASE_KEY", "").strip()
-
-    if supabase_url and supabase_key:
-        sc = SupabaseConfig(
-            supabase_url=SecretStr(supabase_url),
-            supabase_key=SecretStr(supabase_key),
-            table_name="Electronic_Tools_Table",
-        )
-        tc = ThresholdConfig(
-            main_threshold_value=SecretStr(os.getenv("MAIN_THRESHOLD_VALUE")),
-            threshold_value=SecretStr(os.getenv("THRESHOLD_VALUE_NEG")),
-            threshold_block=SecretStr(os.getenv("THRESHOLD_BLOCK")),
-            ethical_threshold=SecretStr(os.getenv("THRESHOLD_VALUE_NEG")),
-            sliding_window=30,
-            chunk_size=1000,
-        )
+    if sc and tc and ethical_control:
         mc = ModelConfig(
             query=translated_prompt,
             search_size=rec.search_size,
@@ -104,8 +111,7 @@ def main(rec: QueryRequest):
             top_lang=top_lang,
         )
 
-        obj = EthicalControl(sbc=sc, model=model)
-        result = obj.check_query(mc=mc, thc=tc)
+        result = ethical_control.check_query(mc=mc, thc=tc)
 
         if result.status == "blocked":
             return gemini.generate_response(payload=None, ethic_schm=result)
