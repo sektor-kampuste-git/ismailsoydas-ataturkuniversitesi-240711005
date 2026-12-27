@@ -1,6 +1,10 @@
 import gradio as gr
 from main import main as run_recommend, QueryRequest
+import spaces
 
+@spaces.GPU
+def _dummy_gpu():
+    pass
 
 def ask_techno_agent(query: str, search_size: str,model_name:str):
     if not query or len(query.strip()) < 2:
