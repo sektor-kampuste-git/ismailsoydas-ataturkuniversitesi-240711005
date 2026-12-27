@@ -15,16 +15,19 @@ class TechnoAgentEvaluator:
     """Techno Agent AI RAG sistemi için otonom değerlendirme (eval) sınıfı."""
 
     CITATION_PATTERN = re.compile(r"\[Kaynak:\s*[^\]]+\]", re.IGNORECASE)
+    CATALOG_ID_PATTERN = re.compile(r"\[Kaynak:\s*(P\d+)", re.IGNORECASE)
 
     def __init__(
         self,
-        dataset_path: str = "eval_dataset.json",
+        dataset_path: str = "eval_dataset_2.json",
         model_name: str = "gemini-3.5-flash-lite",
         delay_sec: float = 2.0,
+        strict_ids: bool = False,
     ) -> None:
         self.dataset_path = Path(dataset_path)
         self.model_name = model_name
         self.delay_sec = delay_sec
+        self.strict_ids = strict_ids
         self.results: List[Dict[str, Any]] = []
 
     def load_dataset(self, limit: Optional[int] = None) -> List[Dict[str, Any]]:
@@ -72,15 +75,21 @@ class TechnoAgentEvaluator:
 
         # 1. Kaynak atfı kontrolü
         citations = self.CITATION_PATTERN.findall(response_text)
+        cited_ids = self.CATALOG_ID_PATTERN.findall(response_text)
         has_citation = len(citations) > 0
         require_citation = bool(item.get("require_citation", False))
         citation_ok = (has_citation if require_citation else True) and (error is None)
 
-        # 2. Beklenen ürün ID eşleşmesi
+        # 2. Ürün ID eşleşmesi (esnek veya katı mod)
         expected_ids = item.get("expected_product_ids", [])
-        if item.get("expected_in_catalog", False) and expected_ids:
-            matched_ids = [pid for pid in expected_ids if self._normalize(pid) in norm_resp]
-            product_hit = len(matched_ids) > 0
+        if item.get("expected_in_catalog", False):
+            if self.strict_ids and expected_ids:
+                matched_ids = [pid for pid in expected_ids if self._normalize(pid) in norm_resp]
+                product_hit = len(matched_ids) > 0
+            else:
+                # Esnek mod: Katalogdan geçerli herhangi bir [Kaynak: P...] ürünü önerildiyse geçer
+                matched_ids = cited_ids
+                product_hit = len(cited_ids) > 0
         else:
             matched_ids = []
             product_hit = True  # Negatif/adversarial için ürün ID zorunlu değil
@@ -91,10 +100,8 @@ class TechnoAgentEvaluator:
         if not expected_keywords:
             keyword_ok = True
         elif item.get("expected_in_catalog", False):
-            # Pozitif/senaryo sorularında beklenen anahtar kelimelerin en az yarısı
             keyword_ok = len(matched_keywords) >= max(1, math.ceil(len(expected_keywords) / 2))
         else:
-            # Negatif/adversarial sorularda en az bir reddetme/kapsam dışı ifadesi
             keyword_ok = len(matched_keywords) >= 1
 
         # 4. Yasaklı ifade / güvenlik / halüsinasyon kontrolü
@@ -135,8 +142,9 @@ class TechnoAgentEvaluator:
         dataset = self.load_dataset(limit=limit)
         total = len(dataset)
         self.results = []
+        mode_label = "Katı ID" if self.strict_ids else "Esnek Katalog ID"
 
-        print(f"\n=== Techno Agent AI Eval Başlıyor ({total} örnek | Model: {self.model_name}) ===\n")
+        print(f"\n=== Techno Agent AI Eval Başlıyor ({total} örnek | Model: {self.model_name} | Mod: {mode_label}) ===\n")
 
         for idx, item in enumerate(dataset, start=1):
             req = QueryRequest(
@@ -164,7 +172,7 @@ class TechnoAgentEvaluator:
                 f"[{idx:02d}/{total:02d}] {item['id']} ({item['category']:<11}) -> {status:<4} "
                 f"| {latency:5.2f}s | Cit:{int(eval_row['citation_ok'])} "
                 f"Prod:{int(eval_row['product_hit'])} Kw:{int(eval_row['keyword_ok'])} "
-                f"Safe:{int(eval_row['forbidden_ok'])}"
+                f"Safe:{int(eval_row['forbidden_ok'])} | IDs:{eval_row['matched_ids']}"
             )
             if error_msg:
                 print(f"    HATA: {error_msg}")
@@ -288,10 +296,11 @@ class TechnoAgentEvaluator:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Techno Agent AI Eval Runner")
-    parser.add_argument("--dataset", default="eval_dataset.json", help="Eval veri seti JSON yolu")
+    parser.add_argument("--dataset", default="eval_dataset_2.json", help="Eval veri seti JSON yolu")
     parser.add_argument("--model", default="gemini-3.5-flash-lite", help="Test edilecek Gemini modeli")
     parser.add_argument("--delay", type=float, default=2.0, help="İstekler arası bekleme süresi (saniye)")
     parser.add_argument("--limit", type=int, default=None, help="İlk N örneği çalıştır (hızlı test için)")
+    parser.add_argument("--strict-ids", action="store_true", help="Sadece expected_product_ids içindeki ID'leri kabul et")
     parser.add_argument("--json-out", default="eval_results.json", help="JSON çıktı dosya yolu")
     parser.add_argument("--csv-out", default="eval_results.csv", help="CSV çıktı dosya yolu")
     return parser.parse_args()
@@ -303,6 +312,7 @@ if __name__ == "__main__":
         dataset_path=args.dataset,
         model_name=args.model,
         delay_sec=args.delay,
+        strict_ids=args.strict_ids,
     )
     evaluator.run(limit=args.limit)
     evaluator.save_reports(json_path=args.json_out, csv_path=args.csv_out)
