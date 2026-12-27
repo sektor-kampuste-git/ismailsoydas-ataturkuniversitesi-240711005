@@ -19,7 +19,7 @@ class TechnoAgentEvaluator:
 
     def __init__(
         self,
-        dataset_path: str = "eval_dataset_2.json",
+        dataset_path: str = "eval_dataset.json",
         model_name: str = "gemini-3.5-flash-lite",
         delay_sec: float = 2.0,
         strict_ids: bool = False,
