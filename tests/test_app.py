@@ -8,6 +8,9 @@ from fastapi.testclient import TestClient
 sys.modules["sentence_transformers"] = MagicMock()
 sys.modules["retrival.local_retriever"] = MagicMock()
 
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from main import app, QueryRequest
 from eval import TechnoAgentEvaluator
 
