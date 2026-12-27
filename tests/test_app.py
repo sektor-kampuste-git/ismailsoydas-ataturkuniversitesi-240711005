@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 # CI ortamında internetten model indirmemek için ağır dış bağımlılıkları mock'luyoruz
 sys.modules["sentence_transformers"] = MagicMock()
 sys.modules["retrival.local_retriever"] = MagicMock()
+sys.modules["supabase"] = MagicMock()
 
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
