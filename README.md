@@ -99,3 +99,10 @@ maliyet_hesapla.py ile gerçek değerlendirme çıktıları üzerinden (sistem/b
 3. **Yerel Ön Filtre:** Tüm modellerde en yüksek maliyetli kategori adversarial (red açıklamalarının uzunluğu nedeniyle) çıkmıştır. Saldırı sorgularını yerel filtreyle kesmek ve max_tokens sınırı koymak doğrudan maliyet tasarrufu sağlar.
 
 
+## Ekran Görüntüleri 
+
+### 1. Doğrudan Teknik Özellik Sorgusu (Kaynak Gösterimi)
+![Techno Agent AI Örnek Yanıt 1-](docs/ekran_goruntusu_1.png)
+
+### 2. Kullanım Senaryosu ve Esnek Kriterli Tavsiye
+![Techno Agent AI Örnek Yanıt 2-](docs/ekran_goruntusu_2.png)
