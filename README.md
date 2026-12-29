@@ -1,15 +1,3 @@
----
-title: Techno Agent AI
-emoji: 🤖
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-sdk_version: "5.9.1"
-app_file: app.py
-pinned: false
----
-
-
 
 # Techno Agent AI — RAG Tabanlı Teknoloji Ürün Öneri Asistanı
 
