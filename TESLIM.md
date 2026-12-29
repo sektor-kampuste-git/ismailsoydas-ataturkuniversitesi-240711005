@@ -45,6 +45,7 @@ Techno Agent AI, kullanıcı sorgularını yerel embedding modeli (`paraphrase-m
 
 * `adversarial` kategorisinin her 3 modelde de en pahalı kategori olması, saldırı/kapsam dışı sorguların LLM'e ulaşmadan yerel filtre (`ethical_control`) ile kesilmesinin doğrudan maliyet avantajı sağladığını kanıtlamaktadır.
 
+
 ## 4. Teslim Kontrol Listesi
 
 * [x] Çalışan FastAPI + RAG uygulaması
